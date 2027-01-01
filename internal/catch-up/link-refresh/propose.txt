@@ -1,0 +1,122 @@
+PROPOSED 71
+/featured => /the-community/featured-sparkys  |  Featured Sparkys
+/quick-hits/2026-branch-circuits/afci-protection-of-branch-circuits-nec => /quick-hits/chapter-2/2026-branch-circuits/afci-protection-of-branch-circuits-nec  |  AFCI Protection of Branch Circuits NEC
+/quick-hits/2026-branch-circuits/branch-circuit-receptacles-and-loads => /quick-hits/chapter-2/2026-branch-circuits/branch-circuit-receptacles-and-loads  |  Branch Circuit Receptacles and Loads
+/quick-hits/2026-branch-circuits/branch-circuits-dwelling-receptacles => /quick-hits/chapter-2/2026-branch-circuits/branch-circuits-dwelling-receptacles  |  Branch Circuits Dwelling Receptacles
+/quick-hits/2026-branch-circuits/gfci-protection-of-branch-circuits-nec => /quick-hits/chapter-2/2026-branch-circuits/gfci-protection-of-branch-circuits-nec  |  GFCI Protection of Branch Circuits NEC
+/quick-hits/2026-branch-circuits/protection-of-branch-circuit-conductors-nec => /quick-hits/chapter-2/2026-branch-circuits/protection-of-branch-circuit-conductors-nec  |  Protection of Branch Circuit Conductors NEC
+/quick-hits/2026-branch-circuits/special-locations-for-branch-circuits-nec => /quick-hits/chapter-2/2026-branch-circuits/special-locations-for-branch-circuits-nec  |  Special Locations for Branch Circuits NEC
+/quick-hits/2026-branch-circuits/the-core-branch-circuit-rules-nec => /quick-hits/chapter-2/2026-branch-circuits/the-core-branch-circuit-rules-nec  |  The Core Branch Circuit Rules NEC
+/quick-hits/2026-fire-alarms-hub/4-16-install-rules => /quick-hits/chapter-7/2026-fire-alarms-hub/4-16-install-rules  |  4-16 Install Rules
+/quick-hits/2026-fire-alarms-hub/4-17-nac-circuits => /quick-hits/chapter-7/2026-fire-alarms-hub/4-17-nac-circuits  |  4-17 NAC circuits
+/quick-hits/2026-fire-alarms-hub/4-18-pull-stations-and-smokes => /quick-hits/chapter-7/2026-fire-alarms-hub/4-18-pull-stations-and-smokes  |  4-18 Pull stations and smokes
+/quick-hits/2026-fire-alarms-hub/4-19-fire-alarm-inputs => /quick-hits/chapter-7/2026-fire-alarms-hub/4-19-fire-alarm-inputs  |  4-29 Fire
+/quick-hits/2026-fire-alarms-hub/4-30-fire-alarm-circuit-wiring-methods-nec-760 => /quick-hits/chapter-7/2026-fire-alarms-hub/4-30-fire-alarm-circuit-wiring-methods-nec-760  |  4-30
+/quick-hits/2026-grounding-and-bonding/bonding-enclosures-and-isolated-grounds => /quick-hits/chapter-2/2026-grounding-and-bonding/bonding-enclosures-and-isolated-grounds  |  (5/25) bonding enclosures and isolated grounds
+/quick-hits/2026-grounding-and-bonding/bonding-is-the-fault-path => /quick-hits/chapter-2/2026-grounding-and-bonding/bonding-is-the-fault-path  |  (5/25) bonding is the fault path
+/quick-hits/2026-grounding-and-bonding/current-transformer-and-potential-transformer-secondary-grounding-in-the-ne => /quick-hits/chapter-2/2026-grounding-and-bonding/current-transformer-and-potential-transformer-secondary-grounding-in-the-ne  |  (5/29) current transformer and potential transformer secondary grounding in the nec
+/quick-hits/2026-grounding-and-bonding/direct-current-grounding-systems-explained => /quick-hits/chapter-2/2026-grounding-and-bonding/direct-current-grounding-systems-explained  |  (5/28) direct current grounding systems explained
+/quick-hits/2026-grounding-and-bonding/egc-sizing-made-simple => /quick-hits/chapter-2/2026-grounding-and-bonding/egc-sizing-made-simple  |  (5/30) egc sizing made simple
+/quick-hits/2026-grounding-and-bonding/ground-rods-do-not-clear-faults => /quick-hits/chapter-2/2026-grounding-and-bonding/ground-rods-do-not-clear-faults  |  Ground Rods do not Clear faults
+/quick-hits/2026-grounding-and-bonding/grounding-electrode-systems-explained-in-the-nec => /quick-hits/chapter-2/2026-grounding-and-bonding/grounding-electrode-systems-explained-in-the-nec  |  Grounding electrode systems explained in the NEC (5/19)
+/quick-hits/2026-grounding-and-bonding/gunite-pools => /quick-hits/chapter-2/2026-grounding-and-bonding/gunite-pools  |  gunite pools (5/20)
+/quick-hits/2026-grounding-and-bonding/higher-the-voltage-stricter-the-bonding-requirements => /quick-hits/chapter-2/2026-grounding-and-bonding/higher-the-voltage-stricter-the-bonding-requirements  |  (5/26) higher the voltage stricter the bonding requirements
+/quick-hits/2026-grounding-and-bonding/intersystem-bonding-termination-explained => /quick-hits/chapter-2/2026-grounding-and-bonding/intersystem-bonding-termination-explained  |  (5/28) intersystem bonding termination explained
+/quick-hits/2026-grounding-and-bonding/locknuts-and-effective-bonding => /quick-hits/chapter-2/2026-grounding-and-bonding/locknuts-and-effective-bonding  |  (5/27) locknuts and effective bonding
+/quick-hits/2026-grounding-and-bonding/low-voltage-does-not-mean-its-safe => /quick-hits/chapter-2/2026-grounding-and-bonding/low-voltage-does-not-mean-its-safe  |  Low voltage does not mean it's safe (5/17)
+/quick-hits/2026-grounding-and-bonding/missing-links-in-separately-derived-systems => /quick-hits/chapter-2/2026-grounding-and-bonding/missing-links-in-separately-derived-systems  |  missing links in separately derived systems (5/23)
+/quick-hits/2026-grounding-and-bonding/neutral-termination-rules => /quick-hits/chapter-2/2026-grounding-and-bonding/neutral-termination-rules  |  (5/24) The neutral bond only happens once
+/quick-hits/2026-grounding-and-bonding/neutral-vs-ground-confusion => /quick-hits/chapter-2/2026-grounding-and-bonding/neutral-vs-ground-confusion  |  Neutral vs Ground confusion (5/10)
+/quick-hits/2026-grounding-and-bonding/not-everything-in-dirt-is-a-ground => /quick-hits/chapter-2/2026-grounding-and-bonding/not-everything-in-dirt-is-a-ground  |  not everything in dirt is a ground (5/19)
+/quick-hits/2026-grounding-and-bonding/service-bonding-what-do-we-bond => /quick-hits/chapter-2/2026-grounding-and-bonding/service-bonding-what-do-we-bond  |  (5/26) service bonding what do we bond
+/quick-hits/2026-grounding-and-bonding/sizing-your-supply-side-bonding-jumper => /quick-hits/chapter-2/2026-grounding-and-bonding/sizing-your-supply-side-bonding-jumper  |  sizing your supply side bonding jumper (5/22)
+/quick-hits/2026-grounding-and-bonding/the-ground-rod-and-grounding-electrode-system => /quick-hits/chapter-2/2026-grounding-and-bonding/the-ground-rod-and-grounding-electrode-system  |  the ground rod and grounding electrode system (5/21)
+/quick-hits/2026-grounding-and-bonding/the-main-bonding-jumper => /quick-hits/chapter-2/2026-grounding-and-bonding/the-main-bonding-jumper  |  (5/24) the main bonding jumper
+/quick-hits/2026-grounding-and-bonding/the-neutral-bond-only-happens-once => /quick-hits/chapter-2/2026-grounding-and-bonding/the-neutral-bond-only-happens-once  |  The neutral bond only happens once (5/23)
+/quick-hits/2026-grounding-and-bonding/understanding-the-definitions-of-grounding-and-bonding-in-the-nec => /quick-hits/chapter-2/2026-grounding-and-bonding/understanding-the-definitions-of-grounding-and-bonding-in-the-nec  |  Understanding the definitions of grounding and bonding in the NEC
+/quick-hits/2026-grounding-and-bonding/what-is-the-best-grounding-electrode => /quick-hits/chapter-2/2026-grounding-and-bonding/what-is-the-best-grounding-electrode  |  what is the best grounding electrode (5/20)
+/quick-hits/2026-grounding-and-bonding/when-alternating-current-systems-must-be-grounded => /quick-hits/chapter-2/2026-grounding-and-bonding/when-alternating-current-systems-must-be-grounded  |  When alternating current systems must be grounded (5/18)
+/quick-hits/2026-grounding-and-bonding/why-fault-paths-fail => /quick-hits/chapter-2/2026-grounding-and-bonding/why-fault-paths-fail  |  (5/27) why fault paths fail
+/quick-hits/2026-outlet-device-pull-and-junction-boxes/box-fill-counting-made-easy => /quick-hits/chapter-3/2026-outlet-device-pull-and-junction-boxes/box-fill-counting-made-easy  |  box fill counting made easy (6/1)
+/quick-hits/2026-outlet-device-pull-and-junction-boxes/box-fill-violations-why-they-fail => /quick-hits/chapter-3/2026-outlet-device-pull-and-junction-boxes/box-fill-violations-why-they-fail  |  box fill violations why they fail (6/3)
+/quick-hits/2026-outlet-device-pull-and-junction-boxes/box-protection-and-supports-in-the-nec => /quick-hits/chapter-3/2026-outlet-device-pull-and-junction-boxes/box-protection-and-supports-in-the-nec  |  box protection and supports in the nec (6/4)
+/quick-hits/2026-outlet-device-pull-and-junction-boxes/box-rules-electricians-must-know => /quick-hits/chapter-3/2026-outlet-device-pull-and-junction-boxes/box-rules-electricians-must-know  |  Box Rules electricians must know
+/quick-hits/2026-outlet-device-pull-and-junction-boxes/common-misuse-of-conduit-bodies => /quick-hits/chapter-3/2026-outlet-device-pull-and-junction-boxes/common-misuse-of-conduit-bodies  |  (6/12) / common misuse of conduit bodies (6/11)
+/quick-hits/2026-outlet-device-pull-and-junction-boxes/damaging-conductors-at-entry => /quick-hits/chapter-3/2026-outlet-device-pull-and-junction-boxes/damaging-conductors-at-entry  |  damaging conductors at entry (6/10)
+/quick-hits/2026-outlet-device-pull-and-junction-boxes/hidden-junction-boxes => /quick-hits/chapter-3/2026-outlet-device-pull-and-junction-boxes/hidden-junction-boxes  |  hidden junction boxes (6/8)
+/quick-hits/2026-outlet-device-pull-and-junction-boxes/one-supply-outlet-box-rule => /quick-hits/chapter-3/2026-outlet-device-pull-and-junction-boxes/one-supply-outlet-box-rule  |  one supply outlet box rule (6/15)
+/quick-hits/2026-outlet-device-pull-and-junction-boxes/outlet-box-protection-and-installation-rules => /quick-hits/chapter-3/2026-outlet-device-pull-and-junction-boxes/outlet-box-protection-and-installation-rules  |  outlet box protection and installation rules (6/14)
+/quick-hits/2026-outlet-device-pull-and-junction-boxes/pull-box-and-junction-box-sizing => /quick-hits/chapter-3/2026-outlet-device-pull-and-junction-boxes/pull-box-and-junction-box-sizing  |  pull box and junction box sizing (6/6)
+/quick-hits/2026-outlet-device-pull-and-junction-boxes/spot-box-fill-violations-before-they-happen => /quick-hits/chapter-3/2026-outlet-device-pull-and-junction-boxes/spot-box-fill-violations-before-they-happen  |  spot box fill violations before they happen (6/7)
+/quick-hits/2026-outlet-device-pull-and-junction-boxes/wet-location-violations => /quick-hits/chapter-3/2026-outlet-device-pull-and-junction-boxes/wet-location-violations  |  wet location violations (6/2)
+/quick-hits/2026-outlet-device-pull-and-junction-boxes/wet-location-violations-of-conduit-bodies-and-boxes => /quick-hits/chapter-3/2026-outlet-device-pull-and-junction-boxes/wet-location-violations-of-conduit-bodies-and-boxes  |  wet location violations of conduit bodies and boxes
+/quick-hits/2026-outlet-device-pull-and-junction-boxes/when-conductors-are-damaged-at-entry => /quick-hits/chapter-3/2026-outlet-device-pull-and-junction-boxes/when-conductors-are-damaged-at-entry  |  when conductors are damaged at entry (6/9)
+/quick-hits/2026-outside-branch-circuits-hub/clearance-rules-for-225-nec-feeders => /quick-hits/chapter-2/2026-outside-branch-circuits-hub/clearance-rules-for-225-nec-feeders  |  Clearance Rules for 225 NEC Feeders
+/quick-hits/2026-outside-branch-circuits-hub/outside-wiring-for-feeders-and-branch-circuits-225-nec => /quick-hits/chapter-2/2026-outside-branch-circuits-hub/outside-wiring-for-feeders-and-branch-circuits-225-nec  |  Outside Wiring for Feeders and Branch Circuits 225 NEC
+/quick-hits/2026-outside-branch-circuits-hub/spacing-and-support-rules-for-225-nec-feeders => /quick-hits/chapter-2/2026-outside-branch-circuits-hub/spacing-and-support-rules-for-225-nec-feeders  |  Spacing and Support Rules for 225 NEC Feeders
+/quick-hits/2026-outside-branch-circuits-hub/wiring-methods-for-225-nec-feeders => /quick-hits/chapter-2/2026-outside-branch-circuits-hub/wiring-methods-for-225-nec-feeders  |  Wiring Methods for 225 NEC Feeders
+/quick-hits/2026-swimming-pools-hub/4-13-pool-bonding => /quick-hits/chapter-6/2026-swimming-pools-hub/4-13-pool-bonding  |  4-13 Pool bonding
+/quick-hits/2026-swimming-pools-hub/4-13-pool-pump-motors => /quick-hits/chapter-6/2026-swimming-pools-hub/4-13-pool-pump-motors  |  4-13 pool pump motors
+/quick-hits/2026-swimming-pools-hub/4-14-pool-heaters => /quick-hits/chapter-6/2026-swimming-pools-hub/4-14-pool-heaters  |  4-14 Pool heaters
+/quick-hits/2026-swimming-pools-hub/4-14-pool-receptacles => /quick-hits/chapter-6/2026-swimming-pools-hub/4-14-pool-receptacles  |  4-14 Pool receptacles
+/quick-hits/2026-swimming-pools-hub/4-15-hydromassage => /quick-hits/chapter-6/2026-swimming-pools-hub/4-15-hydromassage  |  4-15 hydromassage
+/quick-hits/2026-swimming-pools-hub/4-16-inspection-approval-for-pools => /quick-hits/chapter-6/2026-swimming-pools-hub/4-16-inspection-approval-for-pools  |  4-16 Inspection approval for pools
+/quick-hits/2026-swimming-pools-hub/4-16-pool-bonding-explained => /quick-hits/chapter-6/2026-swimming-pools-hub/4-16-pool-bonding-explained  |  4-16 pool bonding explained
+/quick-hits/2026-swimming-pools-hub/4-25-gfci-receptacles => /quick-hits/chapter-6/2026-swimming-pools-hub/4-25-gfci-receptacles  |  4-25 GFCI receptacles
+/quick-hits/2026-swimming-pools-hub/4-25-pool-disconnects => /quick-hits/chapter-6/2026-swimming-pools-hub/4-25-pool-disconnects  |  4-25 Pool Disconnects
+/quick-hits/2026-swimming-pools-hub/4-26-grounding-and-bonding => /quick-hits/chapter-6/2026-swimming-pools-hub/4-26-grounding-and-bonding  |  4-26 Grounding and Bonding
+/quick-hits/2026-swimming-pools-hub/4-28-pool-lighting => /quick-hits/chapter-6/2026-swimming-pools-hub/4-28-pool-lighting  |  4-28 Pool Lighting
+/quick-hits/2026-swimming-pools-hub/grounding-vs-bonding-fundamentals-for-swimming-pools => /quick-hits/chapter-6/2026-swimming-pools-hub/grounding-vs-bonding-fundamentals-for-swimming-pools  |  Grounding Vs Bonding Fundamentals for Swimming Pools (5/2) / 4-28 Importance of Grounding and Bonding Above-Ground Pools
+/quick-hits/2026-swimming-pools-hub/overhead-conductors-near-swimming-pools => /quick-hits/chapter-6/2026-swimming-pools-hub/overhead-conductors-near-swimming-pools  |  Overhead conductors near swimming pools  (5/5)
+/quick-hits/2026-swimming-pools-hub/spas-and-hot-tub-rules-in-the-nec => /quick-hits/chapter-6/2026-swimming-pools-hub/spas-and-hot-tub-rules-in-the-nec  |  Spas and Hot Tub Rules in the NEC  (5/3)
+/quick-hits/ev-charging-systems-in-the-nec/ev-charging-cords-and-cables => /quick-hits/chapter-6/ev-charging-systems-in-the-nec/ev-charging-cords-and-cables  |  EV Charging Cords and Cables (6/5)
+
+UNCERTAIN 8
+
+/ai | 404  | weeks 26 | joshthesparky.com/ai
+   0.50 /learn/supported-ai | Supported AI / [ Supported AI ]
+   0.38 /learn/supported-ai/tradehog-ai-demo | TRADEHOG AI Demo / TradeHog AI Demo
+   0.32 /sparkys-journal/using-ai-as-a-tool | Using AI as a TOOL
+   0.26 /radio | Radio
+
+/courses | 404  | weeks 30 | JoshTheSparky Courses
+   0.70 /learn/mind-courses | Mind Courses / [ Mind Courses ]
+   0.32 /learn/sources | Sources / [ SOURCES ]
+   0.24 /learn/investment-learning/business | Business
+   0.23 /sparkys-journal/who-cares | Who Cares
+
+/latest | 404  | weeks 28 | Latest page
+   1.00 /start-here/latest | Latest
+   0.25 /quick-hits/chapter-6/2026-swimming-pools-hub/4-14-pool-heaters | 4-14 pool heaters
+   0.25 /tunes | Tunes
+   0.25 /learn/investment-learning/taxes | Taxes
+
+/radio | 404  | weeks 26 | joshthesparky.com/radio
+   0.46 /radio-podcast-and-audio | Radio Podcast and Audio
+   0.28 /learn/investment-learning/business/branding | Branding
+   0.27 /quick-hits/chapter-8/community-antenna-television-and-radio-distribution-systems/coaxial-cable-distribution-of-radio-frequencies | Coaxial cable distribution of radio frequencies
+   0.26 /ai | Ai
+
+/schedule | 404  | weeks 9 | joshthesparky.com/schedule
+   0.59 /quick-hits/chapter-9/conduit-fill/pvc-schedule-80 | PVC Schedule 80
+   0.48 /sparkytube/timeline | Content Schedule Timeline / SparkyTube Timeline
+   0.39 /quick-hits/chapter-9/conduit-fill/schedule-40-pvc-and-hdpe-conduit | Schedule 40 PVC and HDPE Conduit
+   0.23 /quick-hits/chapter-2/services/the-one-service-rule | The One-Service Rule
+
+/sources | 404  | weeks 28 | JoshTheSparky.com/sources
+   1.00 /learn/sources | Sources / [ SOURCES ]
+   0.53 /quick-hits/chapter-9/plfa-power-sources | PLFA Power Sources
+   0.52 /quick-hits/chapter-7/legally-required-standby-systems/power-sources-and-fuel | Power Sources and Fuel
+   0.50 /quick-hits/chapter-5/control-systems-for-permanent-amusement-attractions/control-power-sources | Control Power Sources
+
+/videos | 404  | weeks 30 | Josh The Sparky Video Hub
+   0.65 /sparkys-journal/josh-the-sparky | Josh The Sparky
+   0.65 /home | Home / Josh The Sparky
+   0.65 / | Josh The Sparky / JoshTheSparky.com
+   0.64 /videos/videos-archive | Videos ARCHIVE
+
+/videos/watch-page | 404  | weeks 30 | www.joshthesparky.com/videos/watch-page
+   0.51 /videos/videos-archive | Videos ARCHIVE
+   0.51 /videos | Videos
+   0.25 /quick-hits/chapter-4/switches | Switches
+   0.25 /sparkys-journal/why-all-the-changes | Why All the Changes?

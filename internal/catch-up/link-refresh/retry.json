@@ -1,0 +1,206 @@
+{
+ "https://fasttraxsystem.com/product/hatclipblack/aff/107": {
+  "status": 404,
+  "final": "https://fasttraxsystem.com/product/hatclipblack/aff/107",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://fasttraxsystem.com/product/hatclipblack/aff/107",
+  "title": "Page not found | Electrician Exam Prep | NEC Exam Training Courses"
+ },
+ "https://fasttraxsystem.com/product/buzzwatts-minimalist-wallet-random-color/aff/107": {
+  "status": 404,
+  "final": "https://fasttraxsystem.com/product/buzzwatts-minimalist-wallet-random-color/aff/107",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://fasttraxsystem.com/product/buzzwatts-minimalist-wallet-random-color/aff/107",
+  "title": "Page not found | Electrician Exam Prep | NEC Exam Training Courses"
+ },
+ "http://necchat.net": {
+  "status": 0,
+  "final": "https://necchat.net/",
+  "redirects": 0,
+  "exit": 35,
+  "error": "curl: (35) Send failure: Broken pipe",
+  "probe": "https://necchat.net",
+  "title": ""
+ },
+ "https://www.necanet.org": {
+  "status": 403,
+  "final": "https://www.necanet.org/",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.necanet.org",
+  "title": "Just a moment..."
+ },
+ "http://www.mikeholt.com/Pools": {
+  "status": 429,
+  "final": "https://www.google.com/sorry/index?continue=https://www.youtube.com/watch%3Fv%3DlvLXHSjR1M0&q=EhAqBE5BAIgYNQAAAAAde5M1GPTc2tkGIjCUXIZcw2v_QojdihPlS5Qf_BZBbqMfmiEbeNJr4xTicxDNjQgGyjHO-XuKzWl9c3kyAnJSWgFDYMOzyMvtseTVlAE",
+  "redirects": 2,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.mikeholt.com/Pools",
+  "title": "https://www.youtube.com/watch?v=lvLXHSjR1M0"
+ },
+ "https://www.youtube.com/watch?v=iJMxKup6RPA": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DiJMxKup6RPA&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DiJMxKup6RPA&format=json",
+  "title": "Fire Alarm System Components",
+  "author": "Fire Education and Prevention w/ Eng Osborne retd"
+ },
+ "https://www.gofundme.com/f/help-my-sisters-family-rebuild-after-the-fire-u74hd": {
+  "status": 404,
+  "final": "https://www.gofundme.com/f/help-my-sisters-family-rebuild-after-the-fire-u74hd",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.gofundme.com/f/help-my-sisters-family-rebuild-after-the-fire-u74hd",
+  "title": "Fundraiser not found"
+ },
+ "https://www.youtube.com/watch?v=i7gTYGviHvA": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Di7gTYGviHvA&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Di7gTYGviHvA&format=json",
+  "title": "Who is Josh The Sparky? (My First Video)",
+  "author": "Josh The Sparky"
+ },
+ "https://www.youtube.com/watch?v=Wl0IC429-es": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DWl0IC429-es&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DWl0IC429-es&format=json",
+  "title": "NEC Trivia Code Questions for Electrician Exam Prep",
+  "author": "NiteNerds™ | ECA, Inc."
+ },
+ "https://www.youtube.com/watch?v=do68pHMLpB8&list=WL&index=7": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Ddo68pHMLpB8%26list%3DWL%26index%3D7&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Ddo68pHMLpB8%26list%3DWL%26index%3D7&format=json",
+  "title": "How to write and think- what Universities and higher education demand today",
+  "author": "Professor Tim Wilson"
+ },
+ "https://www.youtube.com/watch?v=do68pHMLpB8&list=WL&index=6": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Ddo68pHMLpB8%26list%3DWL%26index%3D6&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Ddo68pHMLpB8%26list%3DWL%26index%3D6&format=json",
+  "title": "How to write and think- what Universities and higher education demand today",
+  "author": "Professor Tim Wilson"
+ },
+ "https://www.youtube.com/watch?v=l4Sc2QwQ-nc&list=WL&index=1": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dl4Sc2QwQ-nc%26list%3DWL%26index%3D1&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dl4Sc2QwQ-nc%26list%3DWL%26index%3D1&format=json",
+  "title": "Avoid These 7 Habits at All Costs",
+  "author": "GrindBuddy"
+ },
+ "https://www.youtube.com/watch?v=Du7g107yprs&list=WL&index=3": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DDu7g107yprs%26list%3DWL%26index%3D3&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DDu7g107yprs%26list%3DWL%26index%3D3&format=json",
+  "title": "MATHEMATICIANS ARE NEAR DIVINE!  A discussion on the reals",
+  "author": "Pure Mathematics"
+ },
+ "https://www.youtube.com/watch?v=-OlskwSr1ts": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D-OlskwSr1ts&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D-OlskwSr1ts&format=json",
+  "title": "NEC 2026 Chapter 4 Final",
+  "author": "IAEI - The Electrical Enforcement Authority"
+ },
+ "https://www.youtube.com/watch?v=zEIBGKDqGso": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DzEIBGKDqGso&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DzEIBGKDqGso&format=json",
+  "title": "Places To Go",
+  "author": "50 Cent - Topic"
+ },
+ "https://www.youtube.com/watch?v=-T5I__Jdl3w": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D-T5I__Jdl3w&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D-T5I__Jdl3w&format=json",
+  "title": "8 Mile",
+  "author": "Eminem - Topic"
+ },
+ "https://www.youtube.com/watch?v=9Pqo7TqmcXg&list=RDsZ0Wyrtu4e4&index=18": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D9Pqo7TqmcXg%26list%3DRDsZ0Wyrtu4e4%26index%3D18&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D9Pqo7TqmcXg%26list%3DRDsZ0Wyrtu4e4%26index%3D18&format=json",
+  "title": "Bones - 281-330-8004 (Official Video)",
+  "author": "TeamSESH"
+ },
+ "https://youtu.be/XtOfr42EyX8": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fyoutu.be%2FXtOfr42EyX8&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fyoutu.be%2FXtOfr42EyX8&format=json",
+  "title": "DEEP NEC WEB BROWSING - EPISODE 2",
+  "author": "Josh The Sparky"
+ },
+ "https://www.youtube.com/watch?v=3JTLkJVDDE4": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D3JTLkJVDDE4&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D3JTLkJVDDE4&format=json",
+  "title": "Renegade",
+  "author": "JAŸ-Z - Topic"
+ },
+ "https://youtu.be/NolCAt6xF_I": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fyoutu.be%2FNolCAt6xF_I&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fyoutu.be%2FNolCAt6xF_I&format=json",
+  "title": "DEEP NEC WEB BROWSING - EPISODE 4",
+  "author": "Josh The Sparky"
+ },
+ "https://www.youtube.com/watch?v=82lB-gI-uuQ": {
+  "status": 200,
+  "final": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D82lB-gI-uuQ&format=json",
+  "redirects": 0,
+  "exit": 0,
+  "error": "",
+  "probe": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D82lB-gI-uuQ&format=json",
+  "title": "The Way I Am",
+  "author": "Eminem - Topic"
+ }
+}

@@ -1,0 +1,833 @@
+import { Page, Section, Text, Table, TableOfContents, Callout, BulletList, NumberedList, Steps, ProsCons, LinkCards, CodeBlock } from "grok/canvas";
+
+export default function App() {
+  return (
+    <Page
+      title="Sparky Access 2027: V2 of the JoshTheSparky Network"
+      summary="An open library on Google Sites that anyone can browse, print, or download with no login, plus optional ways to support it. Substack handles the optional membership, and Google Drive holds the files. Everything from the first version is kept below."
+      width="column"
+    >
+      <TableOfContents
+        items={[
+          { label: "Josh's lane", id: "lane" },
+          { label: "Phase 1 setup you can run yourself", id: "phase1" },
+          { label: "The recommendation", id: "rec" },
+          { label: "One front door", id: "door" },
+          { label: "Member journey", id: "journey" },
+          { label: "Your weekly operating rhythm", id: "rhythm" },
+          { label: "Automate vs do by hand", id: "automate" },
+          { label: "Runs without me", id: "runs" },
+          { label: "What a subdomain is", id: "subdomain" },
+          { label: "Portals and Ghost (not the plan)", id: "later" },
+          { label: "Hub and spokes", id: "hub" },
+          { label: "Names and tiers", id: "tiers" },
+          { label: "Free vs paid", id: "free" },
+          { label: "Is email the right delivery?", id: "email" },
+          { label: "Platform fees compared", id: "fees" },
+          { label: "Support anywhere, get access", id: "anywhere" },
+          { label: "If a platform nukes me", id: "lifeboat" },
+          { label: "Support on any platform", id: "cross" },
+          { label: "Keeping joshthesparky.com", id: "site" },
+          { label: "The forever plan", id: "forever" },
+          { label: "Sparky Vault: physical archives", id: "vault" },
+          { label: "Sparky Demo Tape and Sparky Bootleg drops", id: "drops" },
+          { label: "Affiliates and partners", id: "affiliates" },
+          { label: "Tax and legal basics", id: "tax" },
+          { label: "2027 roadmap", id: "roadmap" },
+          { label: "This week", id: "week" },
+          { label: "Risks and what makes people pay", id: "risks" },
+          { label: "Sources", id: "sources" },
+        ]}
+      />
+
+      <Section heading="Josh's lane" id="lane">
+        <Callout lead="Accessibility is the lane.">
+          Everything lives on Google Sites at https://www.joshthesparky.com. It is free and open, and nobody needs a login. People can browse, print, or download. Readers who want email can still get the newsletter, and anyone can read without signing up.
+        </Callout>
+        <Table
+          columns={["Part", "How it works"]}
+          rows={[
+            ["Structured learning", "Anyone who wants a structured learning portal gets referred to Paul Abernathy's FastTrax. Building your own learning portal or a Ghost members site is not the plan; don't compete with Paul."],
+            ["Monday reviews", "Sparky Reviews post every Monday. Label each one at the top as promo or not promo."],
+            ["Ads to cover the domain", "The newer Google Sites doesn't officially support AdSense: embedded ad code is generally blocked or against policy. Put AdSense ads on Blogger (https://joshthesparky.blogspot.com), which supports AdSense natively."],
+            ["Public Sparky Feed", "The public Sparky Feed stays on www.joshthesparky.com, open to everyone."],
+            ["Members' live text feed", "Paid-only Substack Chat, for optional Sparky Access members."],
+            ["Support anywhere", "Supporting you on any one eligible platform unlocks the monthly member drop there. See Support anywhere, get access."],
+          ]}
+        />
+        <Section heading="Supporting without an account">
+          <Text>
+            Email sign-ups feel a bit off to you, so people can also support the network without creating an account. Nobody has to join, subscribe, or pay to use the free content.
+          </Text>
+          <Table
+            columns={["Support option", "How it works"]}
+            rows={[
+              ["Tip button", "A Ko-fi or Buy Me a Coffee link on the site for one-time tips."],
+              ["Print bundles", "One-time purchase of PDF packets through Gumroad or Lemon Squeezy. The buyer gets the download and only a receipt, with no account to create."],
+              ["Sparky Access on Substack", "Stays optional for people who want the paid membership, including Early Access and the members' live text feed in Substack Chat."],
+            ]}
+          />
+          <Text>Free content is never moved behind a paywall.</Text>
+        </Section>
+        <Text>
+          The weekly system is five daily slots at 6 AM, 9 AM, 12 PM, 3 PM, and 6 PM ET, all scheduled during the Sunday batch from 1 to 4 PM ET. These are already recurring events in your Google Calendar; the details are in Your weekly operating rhythm.
+        </Text>
+      </Section>
+
+      <Section heading="Phase 1 setup you can run yourself" id="phase1">
+        <Callout lead="Nothing moves. Google Sites stays the home.">
+          Google Sites stays exactly as it is, free and open. Tips and one-time print bundles give people a way to support you without an account. Substack can turn on optional paid subscriptions and handles checkout, logins, emails, receipts, and cancellations for those members. Google Drive holds your master copies of every PDF. No migration, no portal to build.
+        </Callout>
+        <Table
+          columns={["Tool", "Its job", "Your work"]}
+          rows={[
+            ["Google Sites (www.joshthesparky.com)", "Public home. A Get Sparky Access button on pages and in the footer", "Add one page and one button"],
+            ["Substack paid", "Payments, member logins, paid posts, welcome emails, receipts, cancellations", "Write and publish"],
+            ["Google Drive", "Master copies and backups of every packet, report, and newsletter PDF", "Save files in one folder"],
+            ["Ko-fi or Buy Me a Coffee", "Tip button with no account for the supporter", "Add the link to the site"],
+            ["Gumroad or Lemon Squeezy", "One-time print bundles (PDF packets); buyer gets a receipt and no account", "Upload each bundle and link it"],
+            ["Blogger (joshthesparky.blogspot.com)", "AdSense ads to help cover the domain", "Mirror posts and turn on AdSense"],
+          ]}
+        />
+        <Steps
+          steps={[
+            { title: "Add the button", detail: "Put a Get Sparky Access button on every site page or in the footer. It links to your Sparky Access page, which links to the Substack subscribe page." },
+            { title: "Add no-account support", detail: "Add a Ko-fi or Buy Me a Coffee tip button, and link one-time print bundles sold through Gumroad or Lemon Squeezy." },
+            { title: "Turn on paid on Substack", detail: "In Substack Settings, open Payments, connect Stripe, and set monthly, annual, and founding prices." },
+            { title: "Put files in paid posts", detail: "Substack lets you drag a PDF straight into a post, up to 700 MB, and readers can download it. Put optional paid extras in posts set to paid subscribers only. Everything published as free content stays free and open on Google Sites." },
+            { title: "Write the welcome emails", detail: "Substack has separate welcome emails for free, paid, and founding subscribers. A sample is in the Member journey section." },
+          ]}
+        />
+        <Text>
+          About Drive links: a Google Drive link set to anyone with the link can be opened by anyone who gets that link, so it can be passed around. Attaching the PDF directly in a paid Substack post is the better default. If a file is too big or awkward to attach, a Drive link works, but accept that some copies may leak. Either way, a downloaded PDF can always be shared by the person who downloaded it.
+        </Text>
+        <Text>
+          One thing I could not confirm: Substack's help page explains file embeds but does not say in so many words that a file inside a paid-only post is blocked for non-paying readers. Before launch, open a paid test post with a PDF while signed out, or from a free account, and check that the file can't be downloaded.
+        </Text>
+      </Section>
+
+      <Section heading="The recommendation" id="rec">
+        <Callout lead="Stay on Google Sites, and launch optional ways to support you in January.">
+          Add a tip button and one-time print bundles first. Then turn on optional Substack paid subscriptions with monthly, annual, and a Founding tier, and make the first paid drop the Brain Buster packet on NEC Definitions. Keep the email list and the Stripe account as the system of record. Add a Discord server just for downloads later, only if members want it. Supporters on YouTube, Twitch, X, Instagram, Facebook, TikTok, Substack, or Ko-fi get the same monthly member drop as a members-only post on the platform where they pay, once you are eligible there. Discord downloads can still use account linking or proof if you add them later. A separate member portal is not the plan. Anyone who wants a structured learning portal goes to Paul Abernathy's FastTrax.
+        </Callout>
+        <Text>
+          Use both names. Sparky Access is the membership. Early Access is a perk inside it: members get each packet, report, or drop before everyone else. That way the names never compete, and Early Access can later become the name of a higher tier if you want one.
+        </Text>
+        <Text>
+          Why start on Substack: your roughly 150 subscribers are already there, paid plans take minutes to switch on, and Substack lets you export the list and keeps payments in a Stripe account you control. You pay 10% for that convenience. Ghost members on your own subdomain is not the plan, even though Ghost drops the platform cut to 0%. Those notes are kept below for reference only.
+        </Text>
+      </Section>
+
+      <Section heading="One front door" id="door">
+        <Text>
+          The main front door is www.joshthesparky.com, where anyone can read, print, or download without signing up. Every support ask in bios, links, and descriptions points to one address: www.joshthesparky.com/sparky-access. That page lives on your Google Site, links to tips and print bundles, explains the optional tiers, and links to the Substack checkout.
+        </Text>
+        <BulletList
+          items={[
+            "TikTok, Instagram, YouTube, X, Snapchat, Twitch, Blogger, and Substack all link to the same Sparky Access page.",
+            "If the checkout ever moves later, you change one link on that page. Every platform link keeps working.",
+            "Always write the address with www. The bare joshthesparky.com address fails over HTTPS.",
+            "Use plain URLs in Buffer posts. Markdown links broke on Bluesky and showed raw brackets on X before.",
+          ]}
+        />
+        <Text>Suggested page contents:</Text>
+        <BulletList
+          items={[
+            "One sentence: what Sparky Access is.",
+            "A short free vs paid list.",
+            "A Ko-fi or Buy Me a Coffee tip button.",
+            "Print bundles: one-time PDF packets on Gumroad or Lemon Squeezy, with only a receipt and no account.",
+            "A note that the open library is free, and that anyone who wants a structured learning portal can go to Paul Abernathy's FastTrax.",
+            "The optional membership tiers and prices, with a Join button for each that goes to Substack.",
+            "Support anywhere, get access: YouTube channel memberships, Twitch subs, X Subscriptions, Instagram and Facebook subscriptions, TikTok subscriptions, Substack paid, and Ko-fi. List each one once you are eligible, and say that supporters get the monthly drop on the platform where they pay.",
+            "A contact line for questions.",
+          ]}
+        />
+      </Section>
+
+      <Section heading="Member journey" id="journey">
+        <Steps
+          steps={[
+            { title: "1. Discovers your content", detail: "A Short, TikTok, weekly report, or NECChat post. Every one points to the Sparky Access page." },
+            { title: "2. Lands on the Sparky Access page", detail: "Sees what's free, what's paid, and the prices. One Join button per tier." },
+            { title: "3. Checks out on Substack", detail: "Picks monthly, annual, or founding and pays. Substack creates the login and sends the receipt." },
+            { title: "4. Gets the welcome email", detail: "Sent automatically. Tells them where everything is and what to download first." },
+            { title: "5. Downloads the first packet", detail: "The welcome email links straight to the paid post holding the Definitions Brain Buster PDF." },
+            { title: "6. Settles into the weekly rhythm", detail: "Sparky Weekly on Mondays, the newsletter by the 4th, packets as they come out." },
+            { title: "7. Discord downloads, later", detail: "Optional. Only add it once the basics run smoothly, and link it from the welcome email." },
+          ]}
+        />
+        <Table
+          columns={["Where confusion can happen", "How to prevent it"]}
+          rows={[
+            ["Not sure where to click", "One front door, one button label: Get Sparky Access"],
+            ["Paid but can't find the files", "Welcome email links directly to the first packet and a library index post"],
+            ["Can't tell free from paid emails", "Start paid post titles with [Sparky Access]"],
+            ["Wants to cancel or change card", "Welcome email says: manage or cancel anytime at substack.com/settings"],
+            ["Paid on Twitch or elsewhere", "Find the monthly member drop in that platform's members-only posts; no need to send proof"],
+            ["Link without www fails", "Always use https://www.joshthesparky.com"],
+          ]}
+        />
+        <Section heading="Sample welcome email for paid members">
+          <CodeBlock>{`Subject: Welcome to Sparky Access ⚡
+
+Hey, thanks for joining Sparky Access. You're in.
+
+Start here:
+1. Download your first packet, the Brain Buster on NEC Definitions: [link to paid post]
+2. See everything in the member library: [link to library index post]
+3. Watch for Sparky Weekly every Monday and the Sparky Newsletter by the 4th of each month.
+
+What you get:
+- Brain Buster packets with answer keys and NEC references
+- Early Access to new reports and packets
+- Downloadable PDFs of reports, notes, and study guides
+- Members' live text feed in paid-only Substack Chat
+
+Need to change your card or cancel? Go to substack.com/settings, open Subscriptions, and pick JoshTheSparky.
+
+Questions? Just reply to this email.
+
+Stay grounded,
+JoshTheSparky`}</CodeBlock>
+          <Text>
+            Substack lets you attach files to welcome emails too, so the first packet can ride along in the email itself. Replace the bracketed links before saving.
+          </Text>
+        </Section>
+      </Section>
+
+      <Section heading="Your weekly operating rhythm" id="rhythm">
+        <Text>
+          Built on your pipeline: Study, Journal, Weekly Report on Monday, Monthly Newsletter by the 4th, Brain Buster packets. Except for the daily slots, the Sunday batch, and Monday reviews, days are suggestions that leave room for full-time work and Module 6 night classes starting January 11.
+        </Text>
+        <Text>
+          All times are ET. These five daily slots and the Sunday batch are already recurring events in your Google Calendar: the daily ones start December 31, 2026, and the Sunday batch starts January 3, 2027.
+        </Text>
+        <Table
+          columns={["Daily slot (ET)", "What goes out"]}
+          rows={[
+            ["6 AM drop", "Short, Quick Hit, or Brain Buster"],
+            ["9 AM feed post", "Journal entry or feed post on X, Bluesky, and Mastodon, plus the public Sparky Feed on www.joshthesparky.com"],
+            ["12 PM Theory Hour / Learning", "Theory and general learning from journal entries. Question of the Week, the weekly Brain Buster, goes out on Fridays"],
+            ["3 PM video", "Main video. Saturdays are the Deep NEC Web Browsing premiere"],
+            ["6 PM drop", "Evening Short, Quick Hit, or series post"],
+          ]}
+        />
+        <Text>
+          Sunday batch, 1 to 4 PM ET: load the whole week into free scheduling tools. During the week, answer comments, write journal entries, and type in the Sparky Feed.
+        </Text>
+        <Table
+          columns={["Platform", "Free scheduling tool"]}
+          rows={[
+            ["YouTube videos and Shorts", "YouTube Studio"],
+            ["TikTok", "TikTok desktop, up to about 10 days ahead"],
+            ["Instagram and Facebook", "Meta Business Suite"],
+            ["X, Bluesky, and Mastodon", "Buffer free plan; use plain URLs"],
+            ["Sparky Weekly and newsletter", "Substack scheduling"],
+            ["Monday reviews", "Prepare and schedule during the Sunday batch, each labeled promo or not"],
+          ]}
+        />
+        <Text>
+          The members' live text feed is paid-only Substack Chat. The public Sparky Feed stays on www.joshthesparky.com.
+        </Text>
+        <Text>The rest of the weekly and monthly rhythm:</Text>
+        <Table
+          columns={["When", "Task", "Free or paid", "Automated?"]}
+          rows={[
+            ["Any day", "Study and add notes to Sparky's Journal", "Highlights free", "Manual"],
+            ["Sunday, 1–4 PM", "Batch the whole week and finish and schedule Monday's Sparky Weekly", "Free; PDF archive paid", "Substack scheduling, web only, up to 3 months ahead"],
+            ["Monday", "Sparky Weekly goes out; cross-post to X, Blogger, Sites", "Free", "Buffer can schedule cross-posts; use plain URLs"],
+            ["Monday", "Sparky Reviews, labeled promo or not", "Free", "Prepare during the Sunday batch"],
+            ["Friday", "Question of the Week: the weekly Brain Buster", "Free", "Prepare during the Sunday batch"],
+            ["Saturday, 3 PM", "Deep NEC Web Browsing premiere", "Free", "YouTube Studio"],
+            ["Midweek", "Shorts, Quick Hits, X articles", "Free", "Schedule ahead where possible"],
+            ["Once a month", "Build or update one Brain Buster packet", "Paid", "Manual; schedule the paid post"],
+            ["By the 4th", "Monthly newsletter", "Free, bonus section paid", "Substack scheduling"],
+            ["Monthly", "Post the same member drop (packet links, schedule, bundles) as a members-only post on every eligible platform", "Supporters on any one platform", "Each platform controls who sees its post"],
+            ["First weekend of month", "Export subscriber list, back up Drive folder", "Internal", "Manual, about 10 minutes"],
+          ]}
+        />
+        <Text>
+          Batch when you can: write two weekly reports in one sitting and schedule the second. Packets can be built from journal notes you already have.
+        </Text>
+      </Section>
+
+      <Section heading="Automate vs do by hand" id="automate">
+        <Table
+          columns={["Job", "Automated", "By hand"]}
+          rows={[
+            ["Billing, renewals, receipts", "Substack and Stripe", "Nothing"],
+            ["Cancellations and card updates", "Members do it at substack.com/settings", "Nothing"],
+            ["Welcome emails", "Sent by Substack", "Write once"],
+            ["Publishing posts", "Substack scheduling on the web", "Write the post"],
+            ["Cross-posting", "Buffer scheduling", "Check formatting; plain URLs"],
+            ["Making packets and reports", "No", "You"],
+            ["Monthly member drop on every platform", "Each platform shows its members-only post to its own supporters", "Write the drop once and post it on each eligible platform; no manual tracking"],
+            ["Optional Discord downloads", "Only where Discord role sync is available", "Manual check otherwise"],
+            ["Backups and exports", "No", "Monthly, about 10 minutes"],
+            ["Video and social publishing", "YouTube Studio, TikTok desktop, Meta Business Suite, and Buffer free", "Load them during the Sunday batch"],
+            ["Tips and print bundles", "Ko-fi or Buy Me a Coffee; Gumroad or Lemon Squeezy receipts and downloads", "Upload each bundle"],
+          ]}
+        />
+      </Section>
+
+      <Section heading="Runs without me" id="runs">
+        <Text>These keep working with zero help while you work, study, or sleep:</Text>
+        <BulletList
+          items={[
+            "Substack billing: sign-ups, renewals, failed-payment retries, receipts, cancellations.",
+            "Welcome emails to free, paid, and founding subscribers.",
+            "Scheduled Substack posts, up to three months ahead, set on the web.",
+            "Scheduled Buffer posts, if written with plain URLs.",
+            "The Sparky Access page and buttons on Google Sites.",
+            "Videos and Shorts scheduled in YouTube Studio, TikTok desktop scheduled posts, and Instagram and Facebook posts scheduled in Meta Business Suite.",
+            "Recurring Google Calendar reminders for the five daily slots and the Sunday batch, each with a checklist in its notes.",
+          ]}
+        />
+        <Section heading="Templates to reuse">
+          <Text>Weekly report template:</Text>
+          <CodeBlock>{`SPARKY WEEKLY #[number] — [date]
+
+This week in the trade
+- 
+
+NEC study notes
+- 
+
+Massachusetts updates
+- 
+
+From the JoshTheSparky network
+- 
+
+Sparky Access: [www.joshthesparky.com/sparky-access]`}</CodeBlock>
+          <Text>Brain Buster packet template:</Text>
+          <CodeBlock>{`BRAIN BUSTER: [topic] — [NEC edition]
+
+1. Cover and how to use this packet
+2. Key definitions or rules, in plain words
+3. Practice questions (multiple choice and fill-in)
+4. Answer key with NEC section references
+5. Study calendar for the week
+6. Sources and affiliate disclosure`}</CodeBlock>
+          <Text>Paid post template:</Text>
+          <CodeBlock>{`[Sparky Access] [Packet or report name]
+
+What's inside: [one or two lines]
+Who it's for: [apprentices, exam prep]
+
+[Attach PDF here]
+
+Next up: [what comes next and when]`}</CodeBlock>
+        </Section>
+      </Section>
+
+      <Section heading="What a subdomain is" id="subdomain">
+        <Text>
+          access.joshthesparky.com would just be an extra address under your domain. You create it with one DNS record at Namecheap, your registrar, and that record points the address at a separate app such as a member portal. The Google Site at www.joshthesparky.com stays untouched. This is kept as an explanation only; a portal subdomain is not the plan.
+        </Text>
+      </Section>
+
+      <Section heading="Portals and Ghost (not the plan)" id="later">
+        <Callout lead="Not the plan.">
+          You are not building a learning portal or a Ghost members site. Stay on Google Sites and refer anyone who wants a structured learning portal to Paul Abernathy's FastTrax. If the library gets hard to search, improve the index on Google Sites. The earlier notes below are kept for reference only.
+        </Callout>
+        <Text>Earlier version of this plan: consider a portal or Ghost only if one of these happened:</Text>
+        <BulletList
+          items={[
+            "You have enough paying members that Substack's 10% costs more than a monthly platform fee.",
+            "The library gets too big to find things through Substack posts.",
+            "You want features Substack doesn't offer, like member-only file folders.",
+            "You want the 0% platform fee Ghost offers.",
+          ]}
+        />
+        <Section heading="If Paul builds it (not the plan)">
+          <Text>Paul Abernathy offered to build a system for a fee. This is not the plan. If you ever picked it up, these are the questions to ask first:</Text>
+          <BulletList
+            items={[
+              "What is the total cost, and are there monthly fees for hosting, software, or support?",
+              "Whose name is on the domain, hosting, and Stripe account?",
+              "Who owns the member list and files, and can I export everything myself?",
+              "Can it link from my Google Site without moving it?",
+              "What happens if you stop supporting it? Is there documentation or another person who can maintain it?",
+              "How do members log in, cancel, and get receipts?",
+              "Can it handle supporters who pay on Twitch, YouTube, or X?",
+            ]}
+          />
+        </Section>
+      </Section>
+
+      <Section heading="Hub and spokes" id="hub">
+        <Text>
+          One hub you own, with every platform acting as a spoke that sends people to it. If a spoke disappears, the hub still has the members, their emails, and the files.
+        </Text>
+        <Table
+          columns={["Part", "Role", "Who controls it"]}
+          rows={[
+            ["www.joshthesparky.com", "Public front door. The free, open library to browse, print, or download; the public Sparky Feed; optional support links and disclosure page", "You (domain at Namecheap)"],
+            ["Blogger", "Mirror posts and AdSense ads to help cover the domain", "You"],
+            ["Email list", "The master list of every member and free subscriber", "You, exported monthly"],
+            ["Stripe account", "The master record of who pays for the optional Substack membership", "You"],
+            ["Member library", "Master copies of every PDF, packet, and bundle", "You, backed up to Google Drive"],
+            ["Substack", "Newsletter delivery and first checkout", "Spoke"],
+            ["Discord downloads server", "Role-gated file channels", "Spoke"],
+            ["Twitch, YouTube, X, TikTok, Instagram", "Discovery and alternate ways to pay", "Spokes"],
+            ["NECChat.com", "The community. Keep it separate from downloads", "Partner community"],
+          ]}
+        />
+        <Text>
+          Rule of thumb: every spoke points people to the open hub at www.joshthesparky.com. An email sign-up or membership is optional, for followers who want to be reached if that platform changes.
+        </Text>
+      </Section>
+
+      <Section heading="Names and tiers" id="tiers">
+        <Text>
+          Prices below are starting suggestions for a niche apprentice and NEC-study audience, not market data. Substack's minimums are $5 a month and $30 a year, and a Founding plan must be priced above the annual plan.
+        </Text>
+        <Table
+          columns={["Tier", "Suggested price", "What they get"]}
+          rows={[
+            ["Free Sparky", "$0", "Everything on the open site to browse, print, or download with no login: Sparky Weekly, monthly newsletter, public Sparky Feed, Monday reviews, Shorts, some Quick Hits"],
+            ["Sparky Access (monthly)", "$5–7 / month", "Everything paid: Brain Buster packets, answer keys, download library, Discord downloads, Early Access window"],
+            ["Sparky Access (annual)", "$48–60 / year", "Same as monthly, plus the annual Sparky Vault bundle download"],
+            ["Founding Sparky", "$100–150 / year, or one-time", "Everything, name in the credits, vote on packet topics, founder-numbered Vault drive when physical products launch"],
+          ]}
+        />
+        <Section heading="The one-time founder fee" id="founder">
+          <Text>
+            Substack's Founding plan is a yearly subscription that renews, not a one-time payment. For a true one-time founder fee, sell it as a separate product on Gumroad or Lemon Squeezy, then give those buyers a complimentary Substack subscription and keep their names on a founder list you maintain yourself.
+          </Text>
+          <ProsCons
+            pros={[
+              "Cash up front to fund packets, printing, and tools",
+              "Rewards the people who believed early",
+              "A capped number (for example the first 25) makes it a real collector item",
+            ]}
+            cons={[
+              "You owe lifetime founders content for years with no more payments",
+              "Hard to promise forever if your costs or platforms change",
+              "Two payment systems to track, since you keep the separate services rather than combining them into one portal",
+            ]}
+          />
+          <Text>
+            Safer wording: "Founding Sparky, lifetime access to the Sparky Access library as long as it runs," capped at a set number, with a clear list of what is included. Avoid promising things you can't control, like a specific platform staying online.
+          </Text>
+        </Section>
+      </Section>
+
+      <Section heading="Free vs paid" id="free">
+        <Text>
+          The Google Site is free and open to everyone. Free content is never gated. Paid options below are optional extras, and some printable extras can also be bought once as print bundles with no account.
+        </Text>
+        <Table
+          columns={["Content", "Free", "Sparky Access"]}
+          rows={[
+            ["Sparky Weekly reports", "Yes, the main funnel", "Early Access a few days ahead, plus PDF archive"],
+            ["Monthly newsletter", "Yes", "Bonus member section and PDF edition"],
+            ["Brain Buster packets", "Sample page or one free question set", "Full printable packet, answer key with NEC references"],
+            ["NEC Definitions A–Z", "Posts and Shorts", "Complete A–Z PDF, flashcards, quiz sheets"],
+            ["Sparky's Journal", "Highlights", "Full study notes and downloads"],
+            ["Quick Hits", "Mostly free", "Compiled Quick Hits booklets"],
+            ["Deep NEC Web Browsing streams", "Live and replays", "Timestamped notes and resource sheets"],
+            ["Bible study", "Yes, keep free", "Optional printable study guides"],
+            ["Investment Learning hub", "Yes", "Optional worksheets later"],
+            ["Sparky Feed", "Public Sparky Feed on www.joshthesparky.com", "Members' live text feed in paid-only Substack Chat"],
+            ["Site layout / template", "No", "Founding or add-on: template plus setup guide"],
+            ["Guides, tutorials, reviews", "Summaries, plus every Monday review, labeled promo or not", "Full guides and checklists as PDFs"],
+          ]}
+        />
+        <Text>
+          Keep the weekly reports free. They bring people in, and the paid layer is the study material people can print, mark up, and use to pass exams.
+        </Text>
+      </Section>
+
+      <Section heading="Is email the right delivery?" id="email">
+        <Text>
+          The open Google Site is the main place people read, print, and download. Email is optional delivery for people who want it. Email is the one channel you can move between providers, and people already expect the newsletter there. The weak spot is downloads: attachments get lost in inboxes, links break, and nobody wants to search old emails for a packet.
+        </Text>
+        <Table
+          columns={["Job", "Best tool"]}
+          rows={[
+            ["Browse, print, or download free content", "Google Sites at www.joshthesparky.com, no login"],
+            ["Announce and deliver new issues", "Optional email through Substack"],
+            ["Find and download any past file", "Google Sites for free content; member library page, plus Discord download channels, for optional member extras"],
+            ["Prove someone is a member", "Paid subscription status, or a Discord role"],
+            ["Reach people if a platform dies", "Exported email list"],
+          ]}
+        />
+        <Text>
+          So the answer to the crossroads: the open Google Site is home, and optional email tells subscribers when something new is out. There is no portal. Every email links to the library, and the library never depends on one inbox. For Phase 1, the library can simply be one pinned Substack post, set to paid subscribers only, that lists every paid post and its PDF.
+        </Text>
+      </Section>
+
+      <Section heading="Platform fees compared" id="fees">
+        <Text>
+          Checked December 30, 2026 on each platform's own pages unless noted. Card processing is extra unless the row says otherwise.
+        </Text>
+        <Table
+          columns={["Platform", "Cost to you", "Fit for Sparky Access"]}
+          rows={[
+            ["Substack paid", "10% + Stripe 2.9% + $0.30, plus 0.7% Stripe Billing on recurring", "Optional membership: audience already there, exportable list"],
+            ["Ghost(Pro)", "0% platform fee; paid subscriptions are on the Publisher plan, $29/mo billed yearly; Stripe fees only", "Not the plan; listed for comparison only"],
+            ["Patreon", "10% standard for pages published after Aug 4, 2025, plus processing", "Works, but adds another home for members"],
+            ["Ko-fi", "5% on memberships and shop sales; 0% on one-time tips in free mode", "Good for tips and small digital sales"],
+            ["Gumroad", "10% + $0.50 direct sales; 30% through Discover", "One-time founder fee, bundles, drops"],
+            ["Lemon Squeezy", "5% + $0.50, plus 0.5% on subscriptions; handles sales tax as merchant of record", "One-time products with tax handled"],
+            ["Memberful", "$49/mo + 4.9%", "Too costly at this size"],
+            ["LaunchPass (Discord gating)", "$29/mo + 3.5% + Stripe", "Only worth it once Discord has steady paid volume"],
+            ["Discord Server Subscriptions", "You keep 90% after applicable deductions", "Optional extra spoke"],
+            ["Whop", "Card processing 2.7% + $0.30; optional add-ons", "Possible all-in-one later; check current platform fee before choosing"],
+          ]}
+        />
+        <Text>
+          Podia, Kajabi, and Circle were not checked for this plan. They are course and community platforms and would overlap with NECChat as the community.
+        </Text>
+      </Section>
+
+      <Section heading="Support anywhere, get access" id="anywhere">
+        <Callout lead="Support Josh on any one platform and get the member perks.">
+          You accept monetization on every platform. Supporting you on any one of them unlocks the Sparky Access member perks, except for content during another platform's exclusive window. Supporters only need to pay once, on the platform they already use.
+        </Callout>
+        <Text>
+          Each month, post the same member drop as a members-only post on each platform. The drop includes packet links, the member schedule, and bundles. Whoever supports you on that platform sees the drop there, so you don't have to track supporters or check proof by hand. Attach the files directly where the platform allows it, or use download links that those supporters can open without needing a Substack subscription.
+        </Text>
+        <Table
+          columns={["Platform", "Supported tier", "Where they get the monthly drop"]}
+          rows={[
+            ["YouTube", "YouTube channel memberships", "Members-only post on YouTube"],
+            ["Twitch", "Twitch subs", "Subscriber-only post or feed on Twitch"],
+            ["X", "X Subscriptions", "Subscribers-only post on X"],
+            ["Instagram", "Instagram subscriptions", "Subscribers-only post on Instagram"],
+            ["Facebook", "Facebook subscriptions", "Subscribers-only post on Facebook"],
+            ["TikTok", "TikTok subscriptions", "Subscriber-only post on TikTok"],
+            ["Substack", "Substack paid", "Paid-subscriber post on Substack"],
+            ["Ko-fi", "Ko-fi", "Supporter-only post on Ko-fi"],
+          ]}
+        />
+        <Callout lead="Check eligibility before promising perks.">
+          Each platform has its own eligibility thresholds for paid tiers. Check each one, and confirm that it supports members-only posts with the files or links you need, before promising perks there. Turn on each platform as you become eligible.
+        </Callout>
+        <Text>
+          This is optional support. The open library at www.joshthesparky.com stays free with no login. A print bundle is still a one-time purchase of that bundle.
+        </Text>
+        <Section heading="Platform-exclusive windows" id="exclusive">
+          <Text>
+            A series can live on only one platform, or premiere there exclusively for a set time before going everywhere. Say which platform it's on and, for a timed exclusive, exactly when it goes everywhere, with the time zone.
+          </Text>
+          <Table
+            columns={["Option", "How it works"]}
+            rows={[
+              ["One platform only", "The series lives only on the platform you choose."],
+              ["Timed exclusive", "The series premieres exclusively on one platform, then goes to every platform and the open site when the window ends."],
+              ["Example", "A Sparky Demo Tape stays Twitch-subs only for 2 weeks, then it's free for everyone."],
+            ]}
+          />
+          <Text>
+            Exclusive windows apply to new releases. Anything already published as free content stays free and open.
+          </Text>
+        </Section>
+      </Section>
+
+      <Section heading="If a platform nukes me" id="lifeboat">
+        <Text>
+          If a platform bans or closes one of your accounts, this backup plan helps the people who support you find you again.
+        </Text>
+        <Section heading="The permalink is your domain">
+          <Text>
+            Every bio, description, and members-only post on every platform points to https://www.joshthesparky.com/sparky-access. That page always lists where everything currently lives: your platforms, accounts, series, and member content. If a platform bans you, update that one page with the new location. The address itself never changes.
+          </Text>
+        </Section>
+        <Section heading="Optional lifeboat list">
+          <Text>
+            Supporters on any platform get a one-time invite inside their members-only post to add their email to your free Substack list. This is completely optional, both for them and as part of your setup. Anyone can keep supporting you and get their perks without giving an email. You can export this list from Substack anytime and keep your own copy.
+          </Text>
+          <Text>Sample one-time invite:</Text>
+          <CodeBlock>{`Optional lifeboat list: if you'd like, add your email to my free Substack list: [free Substack sign-up link]
+This isn't a login. You don't need it to get your member perks. It's only so I can reach you if I ever lose an account on this platform.
+You can always find everything at https://www.joshthesparky.com/sparky-access`}</CodeBlock>
+        </Section>
+        <Section heading="If you lose an account">
+          <Steps
+            steps={[
+              { title: "Update the permanent page", detail: "On https://www.joshthesparky.com/sparky-access, say which account is gone and where that content and those members now live." },
+              { title: "Post the member drop elsewhere", detail: "Use your Drive master copies to publish the current member drop on your remaining platforms." },
+              { title: "Reach the lifeboat list", detail: "Send the people who opted in a note from Substack pointing to the permanent page, and update the link on your other platforms." },
+            ]}
+          />
+        </Section>
+      </Section>
+
+      <Section heading="Support on any platform" id="cross">
+        <Text>
+          This table keeps the earlier notes and creator shares for reference. The current delivery method is the one in Support anywhere, get access: publish the same monthly member drop on every platform, with no manual verification.
+        </Text>
+        <Table
+          columns={["Where they pay", "Creator share", "How to verify", "What they get"]}
+          rows={[
+            ["Ko-fi or Buy Me a Coffee one-time tip", "Depends on the platform", "Nothing to verify", "A thank-you for a simple no-account tip; Ko-fi is also one of the supported member platforms above"],
+            ["Print bundle on Gumroad or Lemon Squeezy", "Depends on the platform", "Purchase receipt", "The PDF packet they bought; no account needed"],
+            ["Substack paid", "90% minus Stripe fees", "Paid status on the subscriber list", "Full Sparky Access"],
+            ["Twitch sub", "50/50 standard split; Plus Program can raise it", "Discord's Twitch integration auto-assigns a Twitch Subscriber role, but only for Twitch Affiliates or Partners", "Full Sparky Access while subscribed"],
+            ["YouTube member", "70% of net membership revenue", "Discord's YouTube integration auto-assigns a member role, but only for YouTube Partners with memberships on", "Full Sparky Access while a member"],
+            ["X subscriber", "Up to about 97% of gross; X takes no revenue share", "No Discord integration found; subscriber sends a screenshot or uses a subscriber-only post with the library link", "Full Sparky Access while subscribed"],
+            ["Discord Server Subscription", "90% after deductions", "Role is assigned inside Discord", "Full Sparky Access"],
+            ["Ko-fi membership or tip", "95% of memberships minus processor fees", "Earlier options: manual check or Ko-fi Discord role, if connected", "Ko-fi supporter post with the monthly member drop; earlier tip-only option was a thank-you"],
+          ]}
+        />
+        <BulletList
+          items={[
+            "Check eligibility first. Twitch and YouTube role syncing need Affiliate/Partner status, and X Creator Subscriptions reportedly requires 2,000 verified followers and 5 million impressions in 3 months, per a secondary guide quoting X Help. With about 1,000 X followers and about 130 YouTube subscribers, some of these may not be open to you yet.",
+            "No manual check is needed for the monthly member drop; supporters see it on the platform where they pay. The earlier fallback, only for an exception, was a monthly manual check: supporters email or DM proof, and you add them to a comp list.",
+            "Put one page on the site, Sparky Access: Ways to Support, listing every available platform and where supporters find the monthly drop there.",
+          ]}
+        />
+      </Section>
+
+      <Section heading="Keeping joshthesparky.com" id="site">
+        <Text>
+          You don't need to leave Google Sites. Having no login is a benefit: anyone can browse, print, or download. Keep www.joshthesparky.com on Google Sites. A subdomain pointing to Ghost, Memberful, or another member platform is technically possible through a DNS record at Namecheap, but it is not the plan. The site only links to optional support options: tips, print bundles, and Substack.
+        </Text>
+        <BulletList
+          items={[
+            "Add a Sparky Access page and a button in the site menu that goes to the Substack subscribe page.",
+            "Always link with https://www.joshthesparky.com. The bare joshthesparky.com address fails over HTTPS.",
+            "Moving off Google Sites is not part of this plan. The site stays as your simple, deep-knowledge home.",
+            "For ads to cover the domain, use AdSense on Blogger (joshthesparky.blogspot.com), which supports it natively. The newer Google Sites doesn't officially support AdSense; embedded ad code is generally blocked or against policy.",
+            "Point readers who want a structured learning portal to Paul Abernathy's FastTrax.",
+          ]}
+        />
+      </Section>
+
+      <Section heading="The forever plan" id="forever">
+        <Steps
+          steps={[
+            { title: "Own the domain", detail: "Keep joshthesparky.com renewed for multiple years with auto-renew on, and keep the registrar login safe." },
+            { title: "Own the list", detail: "Export the Substack subscriber CSV monthly (Subscribers, All subscribers, three dots, Export). Keep a copy in Google Drive and one offline." },
+            { title: "Own the payments", detail: "Substack payments run through your own Stripe account. Ghost's migration guide says to reuse the same Stripe account when moving paid members from Substack." },
+            { title: "Own the files", detail: "Keep master copies of every PDF, image, and video in one Drive folder, mirrored to an external drive." },
+            { title: "Host files in two places", detail: "Library files live on the member platform and in Drive, so a broken link never means a lost file." },
+            { title: "Keep a plain backup site", detail: "Blogger or a static export can hold a public index of free content if the main site goes down." },
+            { title: "Make offline copies", detail: "Yearly Sparky Vault bundles, printed and on USB, are the last line of defense." },
+          ]}
+        />
+      </Section>
+
+      <Section heading="Sparky Vault: physical archives" id="vault">
+        <Text>
+          Offline copies are both a product and insurance. A yearly bundle of everything you made that year can be sold, given to founders, and kept as your own archive.
+        </Text>
+        <Table
+          columns={["Format", "Best use", "Notes"]}
+          rows={[
+            ["Printed packet books", "Bound Brain Buster and Definitions books people can study from", "Lulu prints on demand with no upfront cost and pays 80% of revenue after printing costs on its bookstore. Amazon KDP also prints on demand; its example is $4.60 to print a 300-page black-ink paperback."],
+            ["USB Sparky Vault drive", "Everything for the year: PDFs, reports, newsletters, video files", "TrepStar duplicates and ships custom USB drives with no minimum order, one at a time."],
+            ["DVD", "Collector or novelty edition, plays on older laptops and players", "TrepStar lists single on-demand DVDs at $10.98 in a DVD case or $4.85 in a sleeve, shipping included."],
+            ["Cassette", "Fun limited Bootleg edition for fans and streams", "Short-run cassette duplicators exist, often with minimums such as 25. Treat it as a novelty, not a study tool."],
+            ["Download bundle", "The cheap, instant version of the Vault", "One ZIP per year, stored in the library and Drive."],
+          ]}
+        />
+        <Text>
+          Print bundles: sell printable PDF packets as one-time purchases through Gumroad or Lemon Squeezy. Buyers get the download and a receipt, without creating an account.</Text>
+        <Text>
+          Fulfillment: print-on-demand and duplication vendors can ship straight to buyers, so you don't hold inventory. Gumroad supports selling products, and a Shopify store is an option later if physical sales grow. Shopify's fees were not checked here.
+        </Text>
+        <BulletList
+          items={[
+            "Founder perk: numbered founder Vault drives or books.",
+            "Annual product: the Sparky Vault yearbook each December, included with annual plans as a download and sold in physical form.",
+            "Forever plan: physical copies survive account bans, platform shutdowns, and lost passwords.",
+            "Rights check: only include material you made. Don't put NEC text, other creators' videos, or partner content on a drive without permission.",
+          ]}
+        />
+      </Section>
+
+      <Section heading="Sparky Demo Tape and Sparky Bootleg drops" id="drops">
+        <Text>
+          A drop is a short window where a themed bundle is free or cheap to download, and then it goes back behind the paywall. It applies only to optional paid extras, never to the free content on Google Sites. It shows free subscribers what paid members get and gives collectors a reason to act.
+        </Text>
+        <Table
+          columns={["Drop", "Idea", "Timing idea"]}
+          rows={[
+            ["Sparky Demo Tape", "A free taste: one full packet, a few reports, and notes, open for a weekend", "Before school or Module starts, such as mid-January 2027"],
+            ["Sparky Bootleg", "A themed bundle with a rough, mixtape-style look, cheap for a limited time", "Quarterly, or before exam season"],
+            ["Bootleg Collector", "Numbered USB or printed bundle, limited quantity", "Once a year, alongside the Vault"],
+          ]}
+        />
+        <Text>
+            Another option is a platform-exclusive window: for example, a Sparky Demo Tape stays Twitch-subs only for 2 weeks, then it's free for everyone. See Support anywhere, get access.
+          </Text>
+        <Section heading="How to run one">
+          <Steps
+            steps={[
+              { title: "Pick the bundle and dates", detail: "Say exactly what unlocks, when it opens, and when it closes, with the time zone." },
+              { title: "Build it once", detail: "Put the files in one ZIP in Drive and the library." },
+              { title: "Open the window", detail: "On Substack, publish the drop post for everyone, or send a free-trial link. Gumroad and Lemon Squeezy discount codes can have a validity period, and both can limit total uses." },
+              { title: "Promote on every spoke", detail: "Shorts, TikTok, X, and NECChat, with plain links." },
+              { title: "Close it on time", detail: "Lock the post or let the code expire, then send a follow-up offering Sparky Access to anyone who missed it." },
+              { title: "Measure", detail: "Count downloads, new emails, and new paid members." },
+            ]}
+          />
+        </Section>
+        <ProsCons
+          prosHeading="Do"
+          consHeading="Don't"
+          pros={[
+            "Run drops a few times a year so each one feels special",
+            "Keep the promise: if you said it closes Sunday night, close it",
+            "Give paid members something extra during the drop, like Early Access or the collector version",
+          ]}
+          cons={[
+            "Don't fake scarcity or countdowns that reset",
+            "Don't unlock everything so often that paying feels pointless",
+            "Don't say limited if you'll bring it back next week without saying so",
+          ]}
+        />
+        <Text>
+          Note that Substack free-trial links ask readers to enter card details, so a fully open drop post is friendlier for a free taste. Substack can schedule a paid post to unlock for everyone at a set time, but re-locking it afterward is a manual change.
+        </Text>
+      </Section>
+
+      <Section heading="Affiliates and partners" id="affiliates">
+        <Text>
+          The FTC says you must disclose any material connection to a brand, including affiliate commissions or free products, clearly and where people will see it.
+        </Text>
+        <Table
+          columns={["Partner", "Where it fits"]}
+          rows={[
+            ["FastTrax / Paul Abernathy", "The place you refer anyone who wants a structured learning portal. Study-tool shoutouts in packets and newsletters. The current link fasttraxsystem.com/aff/107 redirects and drops the referral ID, so get a fresh link first"],
+            ["NECChat.com", "Community partner mentions; keep downloads separate from the community"],
+            ["TikTok affiliate shop", "Tool picks in Sparky Reviews and Quick Hits"],
+            ["iRacing team (DWM)", "Sponsor spot in streams, Vault inserts, newsletter breaks"],
+            ["TradeHog, NiteNerds/SkuMonkey, PodMation", "Rotating promo breaks, like the full-page ads in trade magazines"],
+          ]}
+        />
+        <BulletList
+          items={[
+            "Put a short line near each link, such as \"Affiliate link: I may earn a commission.\"",
+            "Keep a sponsorship disclosure page on the site and link it from newsletters.",
+            "Members paying for study material should still see honest reviews, so label sponsored picks clearly.",
+            "Post Sparky Reviews every Monday, and label every review at the top as promo or not promo.",
+          ]}
+        />
+      </Section>
+
+      <Section heading="Tax and legal basics" id="tax">
+        <BulletList
+          items={[
+            "Massachusetts sales tax is 6.25%. Printed books are generally taxable, except books required for instruction in schools; newspapers and magazines are exempt.",
+            "Downloaded, non-software digital products appear not to be taxed in Massachusetts. A DOR letter ruling held that reports sent electronically with no storage medium were not subject to sales tax, and a secondary summary reads e-books the same way. Prewritten software is taxable even when downloaded.",
+            "Physical Vault drives, DVDs, and printed books are tangible goods and likely taxable when sold to Massachusetts buyers.",
+            "Lemon Squeezy says it handles sales tax as merchant of record, which can simplify one-time sales.",
+            "Membership income, tips, print-bundle sales, and ad income are taxable income. Keep records of revenue and expenses.",
+            "Confirm all of this with a tax professional before launch.",
+          ]}
+        />
+      </Section>
+
+      <Section heading="2027 roadmap" id="roadmap">
+        <Table
+          columns={["When", "Milestone"]}
+          rows={[
+            ["January 2027", "Create the Sparky Access page on Google Sites. Add a tip button and one-time print bundles, and set up AdSense on Blogger. Start Monday reviews, each labeled promo or not. Turn on optional Substack paid with monthly, annual, and Founding plans and save the welcome emails. First paid drop: Brain Buster packet on NEC Definitions. Optional first Sparky Demo Tape around the Module 6 restart on Jan 11"],
+            ["Q1 2027", "Run the five daily slots and the Sunday batch; monthly export and backup. Add a Discord downloads server only if members ask for it; publish the monthly member drop on every eligible platform"],
+            ["Q2 2027", "Review: are the open site, Blogger ads, tips, print bundles, and optional Substack membership doing the job? Stay on Google Sites; a portal or Ghost is not the plan"],
+            ["Q3 2027", "Sparky Bootleg drops on a quarterly rhythm; printed packet books through print-on-demand"],
+            ["Q4 2027", "First Sparky Vault yearbook, download plus USB and printed editions; site template product for founders"],
+            ["Later", "More physical formats, and automatic role syncing once platform eligibility is met. The earlier app-style access idea is not the plan."],
+          ]}
+        />
+      </Section>
+
+      <Section heading="This week" id="week">
+        <NumberedList
+          items={[
+            "Finish and send Newsletter Issue #6 first; it is due by midnight tonight for Substack.",
+            "Decide tier names and starting prices: Sparky Access monthly and annual, Founding Sparky.",
+            "Create the Sparky Access page on Google Sites at www.joshthesparky.com/sparky-access, and add a Get Sparky Access button to the site.",
+            "Add a Ko-fi or Buy Me a Coffee tip button and prepare the first one-time print bundle on Gumroad or Lemon Squeezy.",
+            "Set up AdSense on joshthesparky.blogspot.com, and prepare the first Monday review for January 4, labeled promo or not.",
+            "Use Sunday, January 3, from 1 to 4 PM ET, for the first Sunday batch.",
+            "Finish the Brain Buster packet on NEC Definitions, with an answer key citing NEC sections.",
+            "Connect Stripe in Substack Payments and set the monthly, annual, and founding prices, but don't announce until the first packet is ready.",
+            "Write and save the paid and founding welcome emails, with the first packet linked or attached.",
+            "Test a paid post with an attached PDF from a free or signed-out view to confirm the file is locked.",
+            "Export the current subscriber list and save it to Google Drive.",
+            "Ask FastTrax for a working affiliate link.",
+            "Check eligibility for YouTube channel memberships, Twitch subs, X Subscriptions, Instagram and Facebook subscriptions, TikTok subscriptions, Substack paid, and Ko-fi before promising perks on each platform. Check Discord role syncing separately if you want it later.",
+          ]}
+        />
+      </Section>
+
+      <Section heading="Risks and what makes people pay" id="risks">
+        <Table
+          columns={["Risk", "Guardrail"]}
+          rows={[
+            ["Too little paid content at launch", "Launch with at least one complete packet and a clear release calendar"],
+            ["Burnout alongside apprenticeship and school", "Batch packets monthly; reuse weekly material"],
+            ["Lifetime founder promises", "Cap the number and define what lifetime includes"],
+            ["Platform dependence", "Monthly exports, Drive backups, offline Vault copies"],
+            ["Scarcity fatigue", "Few drops per year, honest deadlines"],
+            ["Unsupported ads on Google Sites", "Run AdSense on Blogger instead"],
+            ["Overlapping with Paul's learning portal", "Refer portal learners to FastTrax and keep JoshTheSparky the open library"],
+            ["Code accuracy", "Cite NEC edition and section; note that local amendments like 527 CMR 12.00 can differ"],
+          ]}
+        />
+        <Text>People pay for depth they can use on paper and on the job:</Text>
+        <BulletList
+          items={[
+            "Printable Brain Buster packets with answer keys that cite NEC sections",
+            "Study calendars that follow the module schedule",
+            "Exam-prep tracks: journeyman exam review sets and definitions drills",
+            "Complete downloadable archives, organized by topic",
+            "Early Access to each new packet and report",
+            "Templates and setup guides for people building their own platform",
+          ]}
+        />
+      </Section>
+
+      <Section heading="Sources" id="sources">
+        <LinkCards
+          links={[
+            { title: "How much does Substack cost?", href: "https://support.substack.com/hc/en-us/articles/360037607131-How-much-does-Substack-cost" },
+            { title: "Substack minimum prices and plans", href: "https://support.substack.com/hc/en-us/articles/360037459952-How-do-I-set-up-a-paid-publication-on-Substack" },
+            { title: "Substack founding member plan", href: "https://support.substack.com/hc/en-us/articles/360042039091-Can-I-set-up-another-subscription-plan-for-readers-who-want-to-pay-more" },
+            { title: "Export your Substack email list", href: "https://support.substack.com/hc/en-us/articles/6314498343700-How-do-I-export-my-email-list-on-Substack" },
+            { title: "Substack free trial links", href: "https://support.substack.com/hc/en-us/articles/360037465192-How-do-I-offer-a-free-trial-to-my-publication" },
+            { title: "Substack: change a post from paid to free", href: "https://support.substack.com/hc/en-us/articles/7737934503828-How-do-I-change-a-post-from-paid-to-free" },
+            { title: "Substack: attach a file to a post", href: "https://support.substack.com/hc/en-us/articles/4408381643156-How-can-I-attach-a-file-to-my-Substack-post" },
+            { title: "Substack welcome emails", href: "https://support.substack.com/hc/en-us/articles/24034796625428-How-do-I-set-up-welcome-emails-on-Substack" },
+            { title: "Substack: schedule a post", href: "https://support.substack.com/hc/en-us/articles/360037870412-How-do-I-schedule-an-article-to-publish-for-a-future-date-on-Substack" },
+            { title: "Substack: update payment information", href: "https://support.substack.com/hc/en-us/articles/22455880369044-How-do-I-update-my-payment-information-on-Substack" },
+            { title: "Google Drive sharing", href: "https://support.google.com/drive/answer/7166529?co=GENIE.Platform%3DDesktop&hl=en" },
+            { title: "Ghost pricing", href: "https://ghost.org/pricing/" },
+            { title: "Ghost: no transaction fees", href: "https://ghost.org/help/are-there-really-no-transaction-fees/" },
+            { title: "Ghost: migrating from Substack", href: "https://docs.ghost.org/migration/substack" },
+            { title: "Patreon creator fees", href: "https://support.patreon.com/hc/en-us/articles/11111747095181-Creator-fees-overview" },
+            { title: "Ko-fi fees", href: "https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee" },
+            { title: "Gumroad pricing", href: "https://gumroad.com/pricing" },
+            { title: "Gumroad discount codes", href: "https://gumroad.com/help/article/128-discount-codes" },
+            { title: "Lemon Squeezy fees", href: "https://docs.lemonsqueezy.com/help/getting-started/fees" },
+            { title: "Lemon Squeezy discount codes", href: "https://docs.lemonsqueezy.com/help/orders/creating-discount-codes" },
+            { title: "Memberful pricing", href: "https://memberful.com/pricing" },
+            { title: "LaunchPass pricing", href: "https://help.launchpass.com/en/articles/1548375-how-much-does-launchpass-cost" },
+            { title: "Whop fees", href: "https://docs.whop.com/fees" },
+            { title: "Discord Server Subscriptions", href: "https://discord.com/blog/server-and-creator-subscriptions/" },
+            { title: "Discord Twitch integration", href: "https://support.discord.com/hc/en-us/articles/212112068-Twitch-Integration-FAQ" },
+            { title: "Discord YouTube integration", href: "https://support.discord.com/hc/en-us/articles/215162978-How-to-Connect-Your-YouTube-Channel-to-Discord" },
+            { title: "Twitch subscription revenue split", href: "https://help.twitch.tv/articles/en_US/Knowledge/revenue" },
+            { title: "YouTube partner earnings", href: "https://support.google.com/youtube/answer/72902?hl=en" },
+            { title: "X creator subscriptions share (secondary)", href: "https://www.brillay.com/resources/x-creator-subscriptions-requirements" },
+            { title: "Massachusetts sales and use tax", href: "https://www.mass.gov/guides/sales-and-use-tax" },
+            { title: "Massachusetts exemptions, c.64H § 6", href: "https://www.mass.gov/info-details/mass-general-laws-c64h-ss-6" },
+            { title: "DOR Letter Ruling 00-13", href: "https://www.mass.gov/letter-ruling/letter-ruling-00-13-application-of-sales-tax-to-research-and-report-services" },
+            { title: "FTC Disclosures 101", href: "https://www.govinfo.gov/content/pkg/GOVPUB-FT-PURL-gpo138649/pdf/GOVPUB-FT-PURL-gpo138649.pdf" },
+            { title: "Lulu selling", href: "https://www.lulu.com/sell/sell-on-lulu" },
+            { title: "KDP paperback printing cost", href: "https://kdp.amazon.com/en_US/help/topic/G201834340" },
+            { title: "TrepStar USB, no minimum", href: "https://www.trepstar.com/custom-flash-drives-no-minimum-order.asp" },
+            { title: "TrepStar CD/DVD/USB pricing", href: "https://www.trepstar.com/pricing-cd-dvd-usb-product-print-on-demand-fulfillment.asp" },
+          ]}
+        />
+      </Section>
+    </Page>
+  );
+}

@@ -1,0 +1,1 @@
+Dec 31 2:25 PM: Week-NN.html files now contain restored links and dividers. Previous versions without links are in without-links/. Verify Weeks 1-5 in Substack after the current browser run; update any already-created posts in place.

@@ -88,9 +88,9 @@
 | 2026-08-03 | How I Changed the Way I Study the NEC | newsletter | [posts/2026-08-03-how-i-changed-the-way-i-study-the.md](posts/2026-08-03-how-i-changed-the-way-i-study-the.md) |
 | 2026-08-03 | Invite your friends to read Josh The Sparky | newsletter | [posts/2026-08-03-invite-your-friends-to-read-josh.md](posts/2026-08-03-invite-your-friends-to-read-josh.md) |
 
-## Not included
+## Subscriber and paid posts
 
-These posts are published but limited to paid or subscriber audiences, so they are not public:
+These posts are limited to paid or subscriber audiences on Substack. They are now included in [paid/](paid/INDEX.md):
 
 - 2026-12-27 The Difference Between Reading the NEC and Actually Knowing It (only subscribers)
 - 2026-12-21 Sparky Weekly #40 (only paid)
