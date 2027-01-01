@@ -1,0 +1,223 @@
+X POST / TEASER
+
+⚡ Sparky Weekly #41 is out.
+
+Holiday week between Module 5 and Module 6, which starts Jan. 11. Final Deep NEC Web Browsing of 2026, the Question of the Week answer (4 AWG Cu to a Ufer), Massachusetts code notes, and Paul's new Master the NEC episodes.
+
+[LINK TO SUBSTACK / SITE]
+
+----------
+
+FULL X LONG-FORM / X ARTICLES COPY
+
+Sparky Weekly #41
+Week of December 22–28, 2026 | JoshTheSparky Network Weekly Report
+
+Happy Monday, crew! ⚡ Week 41 is in the books, and it's the holiday week between Bay Path Module 5 and Module 6. This report covers my study update, the final Deep NEC Web Browsing episode of 2026, NEC Definitions A–Z Episodes 7 through 9, a grounding electrode conductor Question of the Week with the 2026 NEC breakdown, 2026 NEC adoptions and Massachusetts code and licensing notes, Paul's new Master the NEC Podcast episodes, DOE's foreign grid equipment proposal, the holiday-week market and crypto snapshot, the new Investment Learning hub on the site, and the week's posts.
+
+Everything links back to https://www.joshthesparky.com
+Missed last week? Sparky Weekly #40: https://joshthesparky.substack.com/p/sparky-weekly-40
+
+STUDY PROGRESS
+
+• Bay Path Module 5: complete ✅. Taking a quick breather before Module 6.
+• Module 6: night classes start January 11, 2027.
+• After Module 6: a new instructor, then the grind for hours and cycle refreshers.
+• This week's study threads: grounding and bonding (Deep NEC Ep. 16 covered 250.30(A)(6), 250.36, 250.20/250.21 and 250.28), the Article 100 definitions from "Bonding Jumper" through "Bulkhead," and GEC sizing to a concrete-encased electrode for the Question of the Week.
+• Study habit I'm working on: there's a difference between reading the NEC and actually knowing it. https://joshthesparky.substack.com/p/the-difference-between-reading-the
+• Questions answered: 300.
+• Study time: 3–4 hours a day.
+• Coming up: a new Brain Buster packet on Definitions.
+
+TRADE & INDUSTRY NEWS
+
+Massachusetts
+
+• Mass Save contractor fires: A Boston Globe Spotlight investigation (Dec. 17, covered by Electrical Ledger on Dec. 24) found at least 12 Massachusetts house fires over the past 15 years blamed on shoddy work by Mass Save contractors. Five involved allegations that insulation was installed too close to wiring or light fixtures. Code lesson: keep insulation clear of wiring and luminaires, and pull the permit.
+• Christmas Eve storm: National Grid mobilized hundreds of utility workers and emergency contractors across Massachusetts ahead of a wind-driven rainstorm on Dec. 24. I had a portable Honda generator on standby and buckets ready for the rain, and Round 2 is rolling in tonight (Sunday, Dec. 27).
+• Bedford underground line: Eversource crews replaced a ruptured underground power cable along Shawsheen Road in Bedford on Dec. 23.
+• Data centers and the grid: Athol Daily News (Dec. 27) reported that grid operators and UMass researchers are looking at load flexibility to handle data center demand.
+• Massachusetts Electrical Code: 527 CMR 12.00, based on the 2026 NEC with Massachusetts amendments, has been in effect since April 24, 2026. Which edition applies is set by the application date of the electrical permit, not the building permit.
+• Massachusetts amendments worth a second look (Cape Cod Certified walkthrough, Dec. 24; a trade guide, not the code text):
+  – 210.12(B) AFCI: all 120 V circuits of 10, 15, and 20 A supplying outlets or devices in a dwelling, not a room-by-room list.
+  – 210.8 GFCI near sinks: receptacles within 6 feet of the sink's edge, or inside the cabinet under it, measured along the path the cord would take.
+  – Rule 11, ranges and cooktops: listed cooking equipment that will not run on the GFCI breaker can be excused after a documented inspection and a report to the Department of Fire Services. Expires Jan. 1, 2029.
+  – 210.52(C) islands and peninsulas: at least one receptacle each, with limits on height, overhang, and a facing wall-counter receptacle.
+  – 230.70(A)(1) service disconnect: one- and two-family homes need the service disconnect outdoors where it can be reached. Replacing only the meter socket, service conductors, or main breaker does not trigger the outdoor rule. A new panel is not on that list.
+• Massachusetts licensing overview (secondary summaries of board rules under 237 CMR 13.00):
+  – Class B journeyman: 8,000 supervised hours over at least four years, 600 Board-approved classroom hours, 15-hour code update course, CORI check, and a two-part PSI exam, 70 percent to pass, open book.
+  – Class A master: Massachusetts journeyman license, plus at least one year and 150 hours of Board-approved master coursework.
+  – Class D systems technician: 300 hours and 4,000 hours of work. Class C systems contractor: 75 hours and one year as a systems technician.
+  – Continuing education: 21 hours every three years.
+  – 237 CMR 18.01(2): signs, ads, and business communications must show license type and license number.
+  – Licensee of Record: if that person withdraws, the business has 15 calendar days to apply naming a replacement.
+• Licensing portal: The Board of State Examiners of Electricians is not in the Jan. 11, 2027 eLIPSE move. Electricians moved to eLIPSE on Sept. 28, 2026. The Jan. 11 group is separate OPSI licenses, including pipefitters, construction supervisors, hoisting, and elevators. Previously migrated boards, including electricians, are unavailable in eLIPSE from 5 p.m. on Jan. 6 through 8 a.m. on Jan. 11.
+• Unpaid electrical work in Worcester: Energy Electric Co. of Foxborough is suing D.F. Pray in Worcester Superior Court, alleging it was not paid in full for electrical work converting 204 Main St into apartments. More than $50,000 is outstanding; the Hoodline headline puts the figure at $57,000.
+
+Code adoptions
+
+• Washington adopts the 2026 NEC on Dec. 31. Order 25-31, published as WSR 26-23-057, replaces the 2023 edition in WAC 296-46B and adds WAC 296-46B-706 on energy storage systems. For 2026 NEC 210.8(F), GFCI protection is not required for listed HVAC equipment. That exception expires June 30, 2028.
+• Iowa: the 2026 NEC takes effect Feb. 1, 2027. The new rule removes the interim House File 2800 modifications.
+• Florida: the 9th Edition code takes effect Dec. 31, 2026, based on the 2023 NEC. Indiana: the next code is set for May 17, 2027.
+• Already on the 2026 NEC: Minnesota since Aug. 17, 2026; Maine since July 1, 2026, with amendments; Texas as the statewide minimum from Sept. 1, 2026.
+
+2026 NEC text changes
+
+• Chapters 5 and 6: 547.44 adds construction requirements for agricultural equipotential planes. 555.5 calls for an engineered design for most pier distribution systems. 625.43 expands EVSE disconnects to require an emergency shutoff for anything other than one- and two-family dwellings.
+• 110.16: 110.16(A) and (B) are combined, and arc-flash labeling is no longer limited to the 1,000-amp threshold. Manufacturer installation instructions cannot override a code requirement.
+• 230.67: new and replacement distribution equipment in dwelling units needs a Type 1 or Type 2 SPD rated at least 10 kA, installed in or next to that equipment.
+• Article 690, PV DC wiring: a secondary summary describes a rounding rule in 690.4(G), DC overcurrent devices marked "PV" under 690.9(D), polarity identification moved from 690.31 to 705.25, and clearer bonding rules for single-axis trackers. Check the code text and the AHJ's amendments before relying on it.
+
+Grid and policy
+
+• DOE foreign grid equipment: On Dec. 23, DOE proposed case-by-case reviews that could block utilities from installing foreign-made equipment on the bulk power system, rather than blanket bans.
+• BAAJA implementation: still in rulemaking after the Dec. 3 signing.
+• Washington commercial energy code: On Dec. 21, the Building Code Council voted to adopt the 2024 Washington State Energy Code for commercial construction, effective May 3, 2027, built around incentives to switch to heat pumps at HVAC replacement.
+
+Data centers and power
+
+• New Era signed a $5.2 billion lease for a 180 MW Texas data center campus (Dec. 25).
+• Prism Electric doubled revenue to $547 million on data center work (Dec. 21).
+• The Army extended the Fort Hood power plant and data center lease deadline to Feb. 2.
+• Mesa Power Solutions plans to triple its San Antonio generator workforce, from about 85 to 250 in 2027.
+
+Licensing, apprenticeship, and policy
+
+• Pennsylvania Act 108, the Electrical Services Licensure Act, was signed Oct. 22, 2026. Section 501, the main license requirement, takes effect Oct. 22, 2028. The act does not say CTE hours or school credentials automatically count toward a license.
+• US DOL FOA-ETA-27-10, Pay-for-Performance Incentive Payments, Round 2: about $127 million. Posting expected around Feb. 1, 2027; applications due April 1, 2027.
+• Pennsylvania FIT grants: $2,747,297 to 14 registered apprenticeship programs, including IBEW electrical programs in Berks, Lackawanna, and Northumberland counties.
+• North Carolina: Careers Electric Summer Academies expand from 12 communities to 27 for 2027.
+
+Workforce and code reading
+
+• Fortune (Dec. 23) called 2026 a breakout year for the skilled trades, with about 1.7 million skilled trades jobs projected to open annually through 2034.
+• EC&M posted 2026's Top Moving Violations (Dec. 23), plus a Code Q&A on Type LFNC.
+
+Markets and crypto (holiday week, Dec. 21–25)
+
+• The S&P 500 rose 1.8%.
+• The Philadelphia Semiconductor Index fell 4.4%.
+• The 10-year Treasury yield rose 5 bp to 5.03%.
+• Bitcoin gained 8.2%, and total crypto market cap rose 5.8%.
+
+Educational only. Not financial, tax, legal, or investment advice.
+
+NECA Code Question of the Day
+
+Fri 12/25: Emergency battery units in a retail store. Emergency battery units are permitted on their own dedicated branch circuit under 700.12(G)(2). The dedicated circuit must originate from the same panelboard as one or more of the normal lighting circuits, and its disconnecting means must have a lock-on feature.
+
+Fri 12/25 (question posted): Tile backsplash left kitchen receptacle boxes recessed about 3/4 inch. How far back from the finished surface can a box be? (Hint: 314.20.)
+
+On the calendar
+
+• Dec 28: OPSI paper applications and renewals received on or after this date get returned. This is the OPSI group, not a new electrician cutoff.
+• Dec 31: Washington's 2026 NEC takes effect. Florida's 9th Edition, based on the 2023 NEC, also takes effect.
+• Jan 2, 2027: Deep NEC Web Browsing Episode 17 is scheduled to premiere on YouTube at 3:00 PM ET.
+• Jan 4: Sparky Monthly Newsletter, Issue #6.
+• Jan 6–11: previously migrated boards, including electricians, are unavailable in eLIPSE from 5 p.m. Jan. 6 through 8 a.m. Jan. 11.
+• Jan 11: next OPSI group moves to eLIPSE at 8 AM. Electricians already moved on Sept. 28, 2026.
+• Jan 11, 2027: Bay Path Module 6 night classes start.
+• Feb 1, 2027: Iowa's 2026 NEC takes effect.
+• Feb 15–28: SpecialEffect GameBlast.
+• May 3, 2027: 2024 Washington State Energy Code for commercial construction takes effect.
+• May 17, 2027: Indiana's next electrical code.
+• Oct 22, 2028: Pennsylvania Act 108, Section 501 takes effect.
+
+⚡ QUESTION OF THE WEEK (2026)
+
+https://fasttraxsystem.com/portal/space/2026nationalelectricalcode/post/question-of-the-week-2026-1798057785
+
+An electrician is installing a 200 A, 120/240 V, single-phase dwelling service and needs to size the copper grounding electrode conductor (GEC) to a concrete-encased electrode (Ufer) as the sole grounding electrode. Using the 2026 NEC, determine the minimum required copper GEC size.
+
+(A) 8 AWG Cu
+(B) 6 AWG Cu
+(C) 4 AWG Cu
+(D) 2 AWG Cu
+
+Answer: (C) 4 AWG Cu.
+
+• Table 250.66 sets the GEC size from the largest ungrounded service-entrance conductor.
+• A 200 A dwelling service is commonly wired with 2/0 AWG copper under 310.12. Table 250.66, row 2/0 or 3/0 copper, calls for 4 AWG copper.
+• The sole electrode is a concrete-encased electrode, 250.52(A)(3). 250.66(B), Connections to Concrete-Encased Electrodes, says that connection is not required to be larger than 4 AWG copper.
+• 250.66(A) is the rod, pipe, or plate rule, capped at 6 AWG copper. The posted study challenge reversed those letters.
+• Minimum required copper GEC: 4 AWG.
+
+Educational question. Verify applicable requirements using the NEC edition and local amendments.
+
+DEEP NEC WEB BROWSING: EPISODE 16
+
+This was the final episode of Deep NEC Web Browsing for 2026. Every Saturday at 3 PM ET, we browse the NEC on NFPA LiNK, using FastTrax tools such as TradeHog, Podmation, FastTraxTube, and the FastTrax Blog. I know I need to slow it down when reading, but I just can't help myself.
+
+Episode 16 dropped Saturday, Dec. 26.
+Watch: https://www.youtube.com/watch?v=oIwKVwQIu_g
+
+Topics: 250.30(A)(6), 250.36, 110.15, 110.16, 250.20 and 250.21, 250.169, 312.9, Article 120, 250.28, 408.3–408.6, and 110.21 and 110.22.
+
+• Multiple separately derived systems (250.30(A)(6)): a copper bus bar can serve as the common connection point, with listed connections.
+• Impedance grounded systems (250.36): permitted on three-phase AC systems from 480 V to 1000 V under stated conditions.
+• High-leg marking (110.15): the high leg must be permanently marked orange.
+
+NEC DEFINITIONS A–Z
+
+New episodes drop Monday, Wednesday, and Friday.
+• Ep. 7: Bonding Jumpers and Border Lights (Dec. 22)
+• Ep. 8: Branch Circuits, Bottom Shields & Border Lights (Dec. 23)
+• Ep. 9: MWBC, BCSC, Buildings & Bulkheads (Dec. 25)
+
+NECCHAT COMMUNITY UPDATE
+
+Question of the Week went live on NECChat and the FastTrax portal this week.
+
+New Master the NEC Podcast episodes, by Paul Abernathy:
+• Introducing SkuMonkey™ | Contractor Inventory Management
+• Episode 86: TC-ER Cable Outside of a Building Explained (Article 225 vs Article 336)
+• Episode 87: How To Side Hustle NiteNerds Permanent Lighting (dealer launch January/February 2027)
+
+Full library: https://podmation.com/podcasts/master-the-nec-podcast/episode-library/
+Join in at https://necchat.com
+
+NEW: INVESTMENT LEARNING HUB 💰
+
+https://www.joshthesparky.com/learn/investment-learning
+
+"Learn Money. Understand Markets. Build Wealth." Sections include Personal Finance, Stock Market, Real Estate, Business (with Branding), Crypto, 401(k) & Retirement, and Alternative Investing. I'm learning stocks and crypto alongside my NEC studies.
+
+Educational content only. Not financial, tax, legal, or investment advice.
+
+SPARKY'S JOURNAL
+
+December entries include William Stanley Jr., James Clerk Maxwell, and Heinrich Hertz on Dec. 27, plus trade, history, NiteNerds, and tool-bag posts from Dec. 20–26.
+Archive: https://www.joshthesparky.com/sparkys-journal
+
+JINGLE JAM 2026 × SPECIALEFFECT 🎮
+
+The charity marathon recap went up on X on Dec. 27: over 350+ hours streamed. Next up: SpecialEffect's GameBlast, Feb. 15–28, 2027.
+
+THIS WEEK'S POSTS
+
+YouTube long-form, Dec. 21–27: Deep NEC Web Browsing Episode 16 (two uploads, Dec. 26), NEC Definitions A–Z Ep. 9 (two uploads, Dec. 25), Ep. 8 (two uploads, Dec. 23), the Episode 12 teaser (Dec. 22), and Ep. 7 (premiered Dec. 21, second upload Dec. 22). Episode 17 is scheduled to premiere Jan. 2, 2027, at 3:00 PM ET.
+
+YouTube Shorts: 17 Shorts from Dec. 21–27, covering GFCI locations, definitions, grounding, and electrical history.
+
+TikTok: 36 videos Josh shared, mostly Dec. 21–27, with a few dated Dec. 19–20. Topics include Definitions A–Z, GFCI, Article 210, and electrical history.
+
+Instagram: 30 posts Josh shared, including one Reel. Several are dated Dec. 17–20, and the rest fall on Dec. 21–27.
+
+The full YouTube, Shorts, TikTok, and Instagram links are in the link hub on Substack and Google Sites, so this X copy does not repeat every URL.
+
+X highlights include Sparky Weekly #40, Module 5 wrapping up, the Question of the Week going live, and the Jingle Jam recap.
+
+QUICK NETWORK NOTES
+
+• Investment Learning is live at https://www.joshthesparky.com/learn/investment-learning
+• Definitions A-Z drops Monday, Wednesday, and Friday. Deep NEC Web Browsing drops every Saturday.
+• Newsletter Issue #6 drops Jan. 4, 2027.
+
+That's the #41 wrap. Merry Christmas and happy holidays to everyone in the network.
+
+Stay sharp, stay safe, and keep the current flowing the right way.
+— Josh The Sparky
+
+https://www.joshthesparky.com
+
+Educational content, not a substitute for the NEC or your AHJ's adopted edition.
