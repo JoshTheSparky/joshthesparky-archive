@@ -12,7 +12,7 @@ A public archive of JoshTheSparky content, kept here for archiving and sharing. 
 To keep a copy you can browse without internet:
 
 1. On the GitHub page, click **Code**, then **Download ZIP**, and unzip it. Or run `git clone https://github.com/JoshTheSparky/joshthesparky-archive.git`.
-2. Open `site/index.html` in a browser to browse the website mirror. Links between site pages point to the local copies.
+2. Open `index.html` (the archive home page) or `site/index.html` in a browser to browse the website mirror. Links between site pages point to the local copies.
 3. Markdown files (`.md`) can be read in any text editor or Markdown viewer.
 
 Only public or publishable content is stored here. Business, pricing, legal drafts and internal planning files are intentionally left out.
