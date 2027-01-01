@@ -119,12 +119,18 @@ Six policy pages that still contain unfinished confirmation notes were left out 
 - [Josh The Sparky - Sparky Monthly Newsletter Issue 5](newsletter/sparky-monthly-newsletter-issue-5/index.md) · [html](newsletter/sparky-monthly-newsletter-issue-5/index.html) · /newsletter/sparky-monthly-newsletter-issue-5
 - [Josh The Sparky - Subscribe](newsletter/subscribe/index.md) · [html](newsletter/subscribe/index.html) · /newsletter/subscribe
 
-## policies-index (4)
+## policies-index (10)
 
 - [Josh The Sparky - Policies Index](policies-index/index.md) · [html](policies-index/index.html) · /policies-index
 - [Josh The Sparky - Copyright and Content Use Policy](policies-index/copyright-and-content-use-policy/index.md) · [html](policies-index/copyright-and-content-use-policy/index.html) · /policies-index/copyright-and-content-use-policy
 - [Josh The Sparky - Featured Sparky Submission and Release Terms](policies-index/featured-sparky-submission-and-release-terms/index.md) · [html](policies-index/featured-sparky-submission-and-release-terms/index.html) · /policies-index/featured-sparky-submission-and-release-terms
 - [Josh The Sparky - Safety, Disclaimer, and Massachusetts Disclosure](policies-index/safety-disclaimer-and-massachusetts-disclosure/index.md) · [html](policies-index/safety-disclaimer-and-massachusetts-disclosure/index.html) · /policies-index/safety-disclaimer-and-massachusetts-disclosure
+- [Josh The Sparky - Community Guidelines](policies-index/community-guidelines/index.md) · [html](policies-index/community-guidelines/index.html) · /policies-index/community-guidelines
+- [Josh The Sparky - Network, Partners, and Advertising Policy](policies-index/network-partners-and-advertising-policy/index.md) · [html](policies-index/network-partners-and-advertising-policy/index.html) · /policies-index/network-partners-and-advertising-policy
+- [Josh The Sparky - Privacy Policy](policies-index/privacy-policy/index.md) · [html](policies-index/privacy-policy/index.html) · /policies-index/privacy-policy
+- [Josh The Sparky - Shop Terms and Purchase Policy](policies-index/shop-terms-and-purchase-policy/index.md) · [html](policies-index/shop-terms-and-purchase-policy/index.html) · /policies-index/shop-terms-and-purchase-policy
+- [Josh The Sparky - Sparky Access, Pricing, and Support Disclosure](policies-index/sparky-access-pricing-and-support-disclosure/index.md) · [html](policies-index/sparky-access-pricing-and-support-disclosure/index.html) · /policies-index/sparky-access-pricing-and-support-disclosure
+- [Josh The Sparky - Terms of Service](policies-index/terms-of-service/index.md) · [html](policies-index/terms-of-service/index.html) · /policies-index/terms-of-service
 
 ## projects (1)
 

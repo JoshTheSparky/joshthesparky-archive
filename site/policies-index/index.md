@@ -16,14 +16,14 @@ All of the JoshTheSparky.com policies are listed here, so you can find the one y
 ### The Policies
 
 - [Featured Sparky Submission and Release Terms](featured-sparky-submission-and-release-terms/index.md): how Featured Sparkys are chosen and how submitted material may be used.
-- [Network, Partners, and Advertising Policy](https://www.joshthesparky.com/policies-index/network-partners-and-advertising-policy): partners, sponsors, affiliate links, Monday reviews, and ads.
-- [Shop Terms and Purchase Policy](https://www.joshthesparky.com/policies-index/shop-terms-and-purchase-policy): merchandise, bundles, shipping, and returns.
-- [Sparky Access, Pricing, and Support Disclosure](https://www.joshthesparky.com/policies-index/sparky-access-pricing-and-support-disclosure): what's free, what's paid, ways to support, and the support disclosure.
+- [Network, Partners, and Advertising Policy](network-partners-and-advertising-policy/index.md): partners, sponsors, affiliate links, Monday reviews, and ads.
+- [Shop Terms and Purchase Policy](shop-terms-and-purchase-policy/index.md): merchandise, bundles, shipping, and returns.
+- [Sparky Access, Pricing, and Support Disclosure](sparky-access-pricing-and-support-disclosure/index.md): what's free, what's paid, ways to support, and the support disclosure.
 - [Safety, Disclaimer, and Massachusetts Disclosure](safety-disclaimer-and-massachusetts-disclosure/index.md): electrical safety, what the content is and isn't, and Massachusetts information.
 - [Copyright and Content Use Policy](copyright-and-content-use-policy/index.md): how you may use, print, and share JoshTheSparky content, and how JoshTheSparky shares other people's content.
-- [Privacy Policy](https://www.joshthesparky.com/policies-index/privacy-policy): what information may be collected, cookies, ads, email, payments, how to ask about your data, and accessibility.
-- [Community Guidelines](https://www.joshthesparky.com/policies-index/community-guidelines): how to take part, submit content, and stay safe online.
-- [Terms of Service](https://www.joshthesparky.com/policies-index/terms-of-service): the main rules for using the site, including free and paid content, Sparky Access memberships, downloads, and contact.
+- [Privacy Policy](privacy-policy/index.md): what information may be collected, cookies, ads, email, payments, how to ask about your data, and accessibility.
+- [Community Guidelines](community-guidelines/index.md): how to take part, submit content, and stay safe online.
+- [Terms of Service](terms-of-service/index.md): the main rules for using the site, including free and paid content, Sparky Access memberships, downloads, and contact.
 
   
 
@@ -186,6 +186,6 @@ Direct Routing & Professional Contact InfoTo make sure your message gets to the 
 2026 - [JoshTheSparky.com](../index.md) | [Business@JoshTheSparky.com](mailto:Business@JoshTheSparky.com)   
 Phone Available (4 AM-10 PM) | +1 ( 508-499-8110 )[Proud User of FastTrax System and Electrical Code Academy](https://fasttraxsystem.com)
 
-[Terms of Service](https://www.joshthesparky.com/policies-index/terms-of-service)  | [Privacy Policy](https://www.joshthesparky.com/policies-index/privacy-policy)  | [Network Policy](https://www.joshthesparky.com/policies-index/network-partners-and-advertising-policy) | [Contact](../contact/index.md)
+[Terms of Service](terms-of-service/index.md)  | [Privacy Policy](privacy-policy/index.md)  | [Network Policy](network-partners-and-advertising-policy/index.md) | [Contact](../contact/index.md)
 
 [Youtube.com/@JoshTheSparky4](http://youtube.com/@JoshTheSparky4)[Instagram.com/JoshTheSparky4](http://instagram.com/JoshTheSparky4)[TikTok.com/@JoshTheSparky4](http://tiktok.com/@JoshTheSparky4)[LinkedIn.com/in/JoshTheSparky](http://linkedin.com/JoshTheSparky)[FaceBook.com/JoshTheSparky](http://facebook.com/JoshTheSparky)[X.com/JoshTheSparky](http://x.com/JoshTheSparky)

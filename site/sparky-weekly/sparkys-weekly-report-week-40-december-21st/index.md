@@ -433,6 +433,6 @@ Direct Routing & Professional Contact InfoTo make sure your message gets to the 
 2026 - [JoshTheSparky.com](../../index.md) | [Business@JoshTheSparky.com](mailto:Business@JoshTheSparky.com)   
 Phone Available (4 AM-10 PM) | +1 ( 508-499-8110 )[Proud User of FastTrax System and Electrical Code Academy](https://fasttraxsystem.com)
 
-[Terms of Service](https://www.joshthesparky.com/policies-index/terms-of-service)  | [Privacy Policy](https://www.joshthesparky.com/policies-index/privacy-policy)  | [Network Policy](https://www.joshthesparky.com/policies-index/network-partners-and-advertising-policy) | [Contact](../../contact/index.md)
+[Terms of Service](../../policies-index/terms-of-service/index.md)  | [Privacy Policy](../../policies-index/privacy-policy/index.md)  | [Network Policy](../../policies-index/network-partners-and-advertising-policy/index.md) | [Contact](../../contact/index.md)
 
 [Youtube.com/@JoshTheSparky4](http://youtube.com/@JoshTheSparky4)[Instagram.com/JoshTheSparky4](http://instagram.com/JoshTheSparky4)[TikTok.com/@JoshTheSparky4](http://tiktok.com/@JoshTheSparky4)[LinkedIn.com/in/JoshTheSparky](http://linkedin.com/JoshTheSparky)[FaceBook.com/JoshTheSparky](http://facebook.com/JoshTheSparky)[X.com/JoshTheSparky](http://x.com/JoshTheSparky)
