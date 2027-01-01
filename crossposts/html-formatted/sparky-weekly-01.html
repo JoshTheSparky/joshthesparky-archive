@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sparky Weekly #1 (2026)</title><style>body{font-family:Arial,sans-serif;line-height:1.55;color:#222;max-width:900px;margin:30px auto;padding:0 20px}a{color:#145a9e}h1{line-height:1.2}h2{border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}p{margin:0 0 .45em;white-space:pre-wrap}li{margin-bottom:.25em}.tools{position:sticky;top:0;background:#fff8df;padding:12px;border:1px solid #e6d59d;margin-bottom:22px;z-index:2}button{padding:8px 12px;cursor:pointer}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}.draft{color:#555;font-size:.92em}</style></head><body>
+<div class="tools"><a href="../00 - START HERE.html">All weeks</a> | <a href="Sparky%20Weekly%2002.html">Next week</a><br><button onclick="copyReport()">Copy formatted report</button> <span id="status"></span><div class="draft">Draft for review. The copy button excludes this bar, the title, and the extra links below. <a href="https://www.joshthesparky.com/sparky-weekly/week-1-march-22">Original report on joshthesparky.com</a></div></div>
+<h1 id="title">Sparky Weekly #1</h1>
+<article id="report"><p>Week of March 22, 2026 | JoshTheSparky Network Weekly Report</p><p>This week was all about staying consistent and figuring out what’s actually working vs what just feels productive.</p><h2>Study Progress</h2><h3>What I Learned in Class</h3><p>Fire Alarm Systems and NFPA 72</p><p>had an idea of the other code books, but didn&#x27;t realize how many there are. Fire alarm systems are very intriguing.</p><h3>What I Need to Work On</h3><p>calculations</p><hr><h2>⚡ Question of the Week</h2><h3>Question of the Week (Fast Trax)</h3><p><a href="https://fasttraxsystem.com/portal/space/2026nationalelectricalcode/post/question-of-the-week-1774105905">Question of the week (Fast Trax Systems)</a></p><hr><h2>This Week&#x27;s Social Links</h2><h3>TikToks (also available on <a href="http://youtube.com/@joshthesparky4">youtube</a>)</h3><ul><li><a href="https://www.tiktok.com/@joshthesparky4/photo/7619646562750303502">Outlet Vs. Receptacle</a> (Always confused these)</li><li><a href="https://www.tiktok.com/@joshthesparky4/photo/7618905219614690573">AC vs. DC Current</a> (basic theory)</li><li><a href="https://www.tiktok.com/@joshthesparky4/photo/7618533435862158605">NEC Fire Alarm Systems (and NFPA 72)</a></li><li><a href="https://www.tiktok.com/@joshthesparky4/photo/7618158723608890638">Corrosive Pool Environments</a> (Article 680 NEC series)</li></ul><hr><h2>Quick Network Notes</h2><h3>What Hit</h3><p><a href="https://fasttraxtube.com/channel/channel-id/794/">FastTraxTube</a> videos on fire alarm systems brought me to</p><p><a href="https://www.youtube.com/@PyrotexSystems">Pyrotex</a></p><hr><h2>Closing Thoughts</h2><p>#SPARKYWEEKLY</p><p>Stay sharp, stay safe, and keep the current flowing the right way.</p><p>— Josh The Sparky</p><p>www.joshthesparky.com | www.joshthesparky.com/live</p><p>Educational content, not a substitute for the NEC or your AHJ&#x27;s adopted edition.</p></article><hr><script>
+async function copyReport(){
+ const el=document.querySelector('#report');
+ const r=document.createRange();r.selectNodeContents(el);
+ const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+ let ok=false;
+ try{ok=document.execCommand('copy');}catch(e){}
+ if(!ok && navigator.clipboard && window.ClipboardItem){
+  try{
+   await navigator.clipboard.write([new ClipboardItem({
+    'text/html':new Blob([el.innerHTML],{type:'text/html'}),
+    'text/plain':new Blob([el.innerText],{type:'text/plain'})
+   })]);ok=true;
+  }catch(e){}
+ }
+ document.querySelector('#status').textContent=ok?'Copied the report. Paste it into the platform editor.':'The report is selected. Press Ctrl+C (or Command+C) to copy it.';
+}
+</script></body></html>
