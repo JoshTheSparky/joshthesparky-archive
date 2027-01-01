@@ -29,7 +29,7 @@ Then you close the book and try to explain the requirement out loud, answer a pr
 
 That moment of realizing “I thought I knew this… but I don’t” is uncomfortable. It’s also extremely valuable.
 
-[Share](https://joshthesparky.substack.com/p/the-difference-between-reading-the?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNzgyMzYxMSwiaWF0IjoxNzk2Mzg4Nzc3LCJleHAiOjE3OTg5ODA3NzcsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.yD_OXZUL-x2zEY3QzRog2oXVFQOLX2oGJgpSlboJQY4)
+[Share](https://joshthesparky.substack.com/p/the-difference-between-reading-the?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

@@ -28,7 +28,7 @@ Electricity doesn’t care what someone thinks about the run. It cares about con
 
 Thanks for reading! This post is public so feel free to share it.
 
-[Share](https://joshthesparky.substack.com/publish/post/228246503?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyODI0NjUwMywiaWF0IjoxNzk2NjUwNzE4LCJleHAiOjE3OTkyNDI3MTgsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.EfWMD436t2LfyHHiePLNkulXxV3aSixgspEXSM6xaO4)
+[Share](https://joshthesparky.substack.com/publish/post/228246503?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

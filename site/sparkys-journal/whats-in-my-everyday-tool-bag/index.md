@@ -39,7 +39,7 @@ Look at this thing. I can barely get anything out of it. How am I supposed to me
 
 I used to have a Milwaukee 25-foot tape measure, but it got stolen on a job site. I miss that thing. Don’t leave your tape measure sitting on a ceiling grid for too long. Because if you come down, go to lunch, and come back an hour later… there’s a pretty good chance it’s not going to be there anymore.
 
-[Share](https://joshthesparky.substack.com/p/whats-in-my-everyday-tool-bag?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNzk4NTA1NywiaWF0IjoxNzk2NDg1ODQzLCJleHAiOjE3OTkwNzc4NDMsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.jxkbTHS_JOhZNS2azOlX53a2-rpGQlZM3Dv7_Je-t3A)
+[Share](https://joshthesparky.substack.com/p/whats-in-my-everyday-tool-bag?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

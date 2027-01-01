@@ -32,7 +32,7 @@ Other notes: TE Connectivity completed its acquisition of ABB’s ENTRELEC termi
 
 Bottom line: the infrastructure and storage work is real. Shops comfortable with higher power densities, BESS interconnects, conduit fill, box sizing, and the related voltage-drop math are positioned well.
 
-[Share](https://joshthesparky.substack.com/p/sparky-weekly-37?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNjM2Nzc2MCwiaWF0IjoxNzk2Mzg2ODAzLCJleHAiOjE3OTg5Nzg4MDMsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.HpWXNjeac2bvo8CHSY1Uesx7y5GgoIRAVyRbYmKUNec)
+[Share](https://joshthesparky.substack.com/p/sparky-weekly-37?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

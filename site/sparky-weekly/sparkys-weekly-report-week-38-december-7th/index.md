@@ -37,7 +37,7 @@ BAAJA is now law. On Dec. 1 the House passed the Bipartisan American Affordabili
 
 Next comes implementation. FERC’s transmission planning rule and new categorical exclusions are due within 180 days, and the advanced transmission technology requirement within one year.
 
-[Share](https://joshthesparky.substack.com/p/sparky-weekly-38?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyODMxMTQwMSwiaWF0IjoxNzk2NzA3MDQ5LCJleHAiOjE3OTkyOTkwNDksImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.A0sR6qbbH9U6XnMSsoR2UNwtHzhcxyRG8H0T56M96tc)
+[Share](https://joshthesparky.substack.com/p/sparky-weekly-38?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
 Data centers and power.
 

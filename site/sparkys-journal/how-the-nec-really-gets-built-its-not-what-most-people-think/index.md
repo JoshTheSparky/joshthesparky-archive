@@ -35,7 +35,7 @@ Every code cycle brings in hundreds or even thousands of Public Inputs that have
 
 It’s structured. It’s slow. And it’s deliberately designed to allow public participation and scrutiny at multiple stages.
 
-[Share](https://joshthesparky.substack.com/p/how-the-nec-really-gets-built-its?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNzE1OTMyNCwiaWF0IjoxNzk2MDM5NDc0LCJleHAiOjE3OTg2MzE0NzQsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9._2-qHIHtgraw7h7J8nuLukhbzbQ6kzL2BosUlBjLu3U)
+[Share](https://joshthesparky.substack.com/p/how-the-nec-really-gets-built-its?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
 [Leave a comment](https://joshthesparky.substack.com/p/how-the-nec-really-gets-built-its/comments)
 

@@ -19,7 +19,7 @@ This Substack is reader-supported. To receive new posts and support my work, con
 
 Galvani was an Italian physician and anatomist in Bologna in the late 1700s. For more than ten years he carefully studied the effects of electricity on prepared frog legs—spinal cord and nerves still attached. He noticed the legs twitched when a spark jumped from an electrostatic machine nearby, when lightning flashed during a storm, and especially when two different metals completed a circuit between the nerve and the muscle. In 1791 he published his findings in De Viribus Electricitatis in Motu Musculari Commentarius and argued that animals possessed their own intrinsic force—“animal electricity.”
 
-[Share](https://joshthesparky.substack.com/publish/post/227984045?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNzk4NDA0NSwiaWF0IjoxNzk2NDg1MjI2LCJleHAiOjE3OTkwNzcyMjYsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.897YktW3109ntSIMNr_GzqUfUzTO4BzLkfF2NH-KggE)
+[Share](https://joshthesparky.substack.com/publish/post/227984045?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
 Some of his conclusions were later challenged by Alessandro Volta, who correctly showed that dissimilar metals could generate electricity on their own. That disagreement was productive. It pushed Volta toward the invention of the first true battery, the voltaic pile. At the same time, Galvani was right about the bigger picture: living tissue really does generate and use electricity. He even demonstrated muscle contractions without any metal at all, simply by bringing a cut nerve into contact with a muscle or another nerve. That was an early glimpse of what we now call bioelectricity.
 

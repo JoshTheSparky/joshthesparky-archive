@@ -252,7 +252,7 @@ Where to follow: TikTok and Instagram (@joshthesparky4), YouTube Shorts, and the
 
 Thanks for reading! This post is public so feel free to share it.
 
-[Share](https://joshthesparky.substack.com/p/sparky-weekly-34?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNDE0Mzg3NSwiaWF0IjoxNzk0Mjc4MjE3LCJleHAiOjE3OTY4NzAyMTcsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.2vS6kE7BXJ_ayvH2rMNtB-rX-3P7_0BWEfRSeVtDsw4)
+[Share](https://joshthesparky.substack.com/p/sparky-weekly-34?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

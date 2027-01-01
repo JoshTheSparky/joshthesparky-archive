@@ -36,7 +36,7 @@ Power-supply cords and output cables have specific type, ampacity, and length li
 Installation Requirements  
 Each outlet supplying EVSE greater than 16 A or 120 V generally requires an individual branch circuit. EVSE and wireless power transfer equipment (including bidirectional units) are treated as continuous loads. Service, feeder, and branch-circuit ratings must be adequate unless limited by a Power Control System (PCS) or by EVSE with restricted-access adjustable settings. Disconnecting means, emergency shutoff rules, connection methods, interactive/power-export requirements, location/height rules, ventilation, and GFCI protection all apply.
 
-[Share](https://joshthesparky.substack.com/p/article-625-ev-power-transfer-systems?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNzQ1MzU0NiwiaWF0IjoxNzk2MTc5Mzg2LCJleHAiOjE3OTg3NzEzODYsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.DcVnsXFywEjzyveDaCBysroNpDFGvOIFEG_S6xqnyIw)
+[Share](https://joshthesparky.substack.com/p/article-625-ev-power-transfer-systems?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

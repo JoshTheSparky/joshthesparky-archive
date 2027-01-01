@@ -27,7 +27,7 @@ The NEC, or NFPA 70, is primarily an installation standard. Its fundamental miss
 
 However, the NEC’s scope naturally ends once installation is completed. It does not provide detailed guidance on what happens to electrical systems during their operational life, what maintenance practices should be followed, or how workers should be protected while working on or near electrical equipment.
 
-[Share](https://joshthesparky.substack.com/p/understanding-electrical-safety-beyond?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNjc5NTAwMSwiaWF0IjoxNzk1NzkzMTk5LCJleHAiOjE3OTgzODUxOTksImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.R0kGUR_oHTIb4Ijswesb43V9LIQn2hOBKnjUigGqOd4)
+[Share](https://joshthesparky.substack.com/p/understanding-electrical-safety-beyond?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

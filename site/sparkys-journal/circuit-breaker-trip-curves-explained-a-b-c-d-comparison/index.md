@@ -81,7 +81,7 @@ Start writing today. Use the button below to create a Substack of your own
 
 (Exact bands can vary slightly by manufacturer and standard; always check the published time-current curve.)
 
-[Share](https://joshthesparky.substack.com/p/circuit-breaker-trip-curves-explained?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNjMzMzU0NCwiaWF0IjoxNzk1NTIzNDczLCJleHAiOjE3OTgxMTU0NzMsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.TWTx_F2KX2ipGJ9KAiRY1d-Eisdqi2oVg6QMwByiiKg)
+[Share](https://joshthesparky.substack.com/p/circuit-breaker-trip-curves-explained?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

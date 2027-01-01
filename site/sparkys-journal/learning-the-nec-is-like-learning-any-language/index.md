@@ -38,7 +38,7 @@ I don’t want to get to a point where I can recite a bunch of sections from mem
 
 Thanks for reading! This post is public so feel free to share it.
 
-[Share](https://joshthesparky.substack.com/p/learning-the-nec-is-like-learning?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNTY2MTEyNywiaWF0IjoxNzk1MTE1MzczLCJleHAiOjE3OTc3MDczNzMsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.Rx_1HWNby1y3JT3TfRk_q5qcMZDQkjwX7dXuZ4R2y9U)
+[Share](https://joshthesparky.substack.com/p/learning-the-nec-is-like-learning?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
 Of course, your brain will gradually lock in the things that interest you or that you use often. For me, that’s certain parts of Article 120 like the 3 VA and 2 VA difference and when to use each one, the receptacle spacing requirements in Article 210, key grounding and bonding points from Article 250, and so on. Those details stick because they keep coming up. But in this industry the Code evolves and changes with every new edition and amendment cycle. What you remember today may not always be current, so you always have to stay motivated to learn, study, pick up the book, and do your due diligence.
 

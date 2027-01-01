@@ -21,7 +21,7 @@ These destinations were found in the published versions but were not restored in
 
 ## Week 32
 
-- Share : <https://joshthesparky.substack.com/p/sparkys-weekly-report-32?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyMjEyMTk0MSwiaWF0IjoxNzkyOTgxOTY5LCJleHAiOjE3OTU1NzM5NjksImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.gmWQe8jvGDBF2OYhM5iYCG7jmSFbnvkGzi36SHCjhUo>
+- Share : <https://joshthesparky.substack.com/p/sparkys-weekly-report-32?utm_source=substack&utm_medium=email&utm_content=share&action=share>
 - Leave a comment : <https://substack.com/@joshthesparky/note/p-222121941>
 - Refer a friend : <https://joshthesparky.substack.com/leaderboard?&referrer_token=7uxvbl&utm_source=post>
 - Get the app : <https://substack.com/app/app-store-redirect?utm_campaign=app-marketing&utm_content=author-post-insert&utm_source=joshthesparky>
@@ -43,7 +43,7 @@ These destinations were found in the published versions but were not restored in
 - Leave a comment : <https://substack.com/@joshthesparky/note/p-224143875>
 - Refer a friend : <https://joshthesparky.substack.com/leaderboard?&referrer_token=7uxvbl&utm_source=post>
 - Start a Substack : <https://substack.com/refer/joshthesparky?utm_source=substack&utm_context=post&utm_content=224143875&utm_campaign=writer_referral_button>
-- Share : <https://joshthesparky.substack.com/p/sparky-weekly-34?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNDE0Mzg3NSwiaWF0IjoxNzk0Mjc4MjE3LCJleHAiOjE3OTY4NzAyMTcsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.2vS6kE7BXJ_ayvH2rMNtB-rX-3P7_0BWEfRSeVtDsw4>
+- Share : <https://joshthesparky.substack.com/p/sparky-weekly-34?utm_source=substack&utm_medium=email&utm_content=share&action=share>
 - Get the Substack App : <https://substack.com/app/app-store-redirect?utm_campaign=app-marketing&utm_content=author-post-insert&utm_source=joshthesparky>
 - Leave a comment : <https://joshthesparky.substack.com/p/sparky-weekly-34/comments>
 - Refer a friend : <https://joshthesparky.substack.com/leaderboard?&utm_source=post>
@@ -55,7 +55,7 @@ These destinations were found in the published versions but were not restored in
 - Josh The Sparky : <https://joshthesparky.substack.com>
 - Sparky Weekly #35 : <https://joshthesparky.substack.com/p/sparky-weekly-35>
 - Josh The Sparky : <https://substack.com/@joshthesparky>
-- Share : <https://joshthesparky.substack.com/p/sparky-weekly-35?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNDc1NTUxMCwiaWF0IjoxNzk0ODM2NTY3LCJleHAiOjE3OTc0Mjg1NjcsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.E5ONupKQUh4YDMBc1iIamt5WX4zHxeiNBm9fj6y--pk>
+- Share : <https://joshthesparky.substack.com/p/sparky-weekly-35?utm_source=substack&utm_medium=email&utm_content=share&action=share>
 - Leave a comment : <https://joshthesparky.substack.com/p/sparky-weekly-35/comments>
 - Refer a friend : <https://joshthesparky.substack.com/leaderboard?&referrer_token=7uxvbl&utm_source=post>
 - Start a Substack : <https://substack.com/refer/joshthesparky?utm_source=substack&utm_context=post&utm_content=224755510&utm_campaign=writer_referral_button>
@@ -78,7 +78,7 @@ These destinations were found in the published versions but were not restored in
 - Leave a comment : <https://joshthesparky.substack.com/p/sparky-weekly-36/comments>
 - Refer a friend : <https://joshthesparky.substack.com/leaderboard?&referrer_token=7uxvbl&utm_source=post>
 - Start a Substack : <https://substack.com/refer/joshthesparky?utm_source=substack&utm_context=post&utm_content=225953386&utm_campaign=writer_referral_button>
-- Share : <https://joshthesparky.substack.com/p/sparky-weekly-36?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNTk1MzM4NiwiaWF0IjoxNzk1NDQyOTQzLCJleHAiOjE3OTgwMzQ5NDMsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.je-uqrEiLy-q-KeBAtmD74Jb3UxICDx23qeepjdpBmg>
+- Share : <https://joshthesparky.substack.com/p/sparky-weekly-36?utm_source=substack&utm_medium=email&utm_content=share&action=share>
 - Sparky’s Weekly Report — Week 35 (Nov 15) : <https://www.joshthesparky.com/sparky-weekly/sparkys-weekly-report-week-35-november-15th>
 - Join Josh The Sparky’s subscriber chat : <https://open.substack.com/pub/joshthesparky/chat?utm_source=chat_embed>
 - Get the app : <https://substack.com/app/app-store-redirect?utm_campaign=app-marketing&utm_content=author-post-insert&utm_source=joshthesparky>
@@ -97,7 +97,7 @@ These destinations were found in the published versions but were not restored in
 ## Week 37
 
 - Josh The Sparky : <https://substack.com/@joshthesparky>
-- Share : <https://joshthesparky.substack.com/p/sparky-weekly-37?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNjM2Nzc2MCwiaWF0IjoxNzk2Mzg2ODAzLCJleHAiOjE3OTg5Nzg4MDMsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.HpWXNjeac2bvo8CHSY1Uesx7y5GgoIRAVyRbYmKUNec>
+- Share : <https://joshthesparky.substack.com/p/sparky-weekly-37?utm_source=substack&utm_medium=email&utm_content=share&action=share>
 - Leave a comment : <https://joshthesparky.substack.com/p/sparky-weekly-37/comments>
 - Start a Substack : <https://substack.com/refer/joshthesparky?utm_source=substack&utm_context=post&utm_content=226367760&utm_campaign=writer_referral_button>
 - Refer a friend : <https://joshthesparky.substack.com/leaderboard?&referrer_token=7uxvbl&utm_source=post>
@@ -115,7 +115,7 @@ These destinations were found in the published versions but were not restored in
 
 ## Week 38
 
-- Share : <https://joshthesparky.substack.com/p/sparky-weekly-38?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyODMxMTQwMSwiaWF0IjoxNzk2NzA3MDQ5LCJleHAiOjE3OTkyOTkwNDksImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.A0sR6qbbH9U6XnMSsoR2UNwtHzhcxyRG8H0T56M96tc>
+- Share : <https://joshthesparky.substack.com/p/sparky-weekly-38?utm_source=substack&utm_medium=email&utm_content=share&action=share>
 - Leave a comment : <https://joshthesparky.substack.com/p/sparky-weekly-38/comments>
 - Start a Substack : <https://substack.com/refer/joshthesparky?utm_source=substack&utm_context=post&utm_content=228311401&utm_campaign=writer_referral_button>
 - Refer a friend : <https://joshthesparky.substack.com/leaderboard?&referrer_token=7uxvbl&utm_source=post>
@@ -133,7 +133,7 @@ These destinations were found in the published versions but were not restored in
 
 ## Week 39
 
-- Share : <https://joshthesparky.substack.com/p/sparky-weekly-39?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyOTM4OTI3MCwiaWF0IjoxNzk3MzEyNjQ4LCJleHAiOjE3OTk5MDQ2NDgsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.vZY-CdRkwPrVIvCRe8PzGlARmon0zWDeYe7x0ERPEEA>
+- Share : <https://joshthesparky.substack.com/p/sparky-weekly-39?utm_source=substack&utm_medium=email&utm_content=share&action=share>
 - Leave a comment : <https://joshthesparky.substack.com/p/sparky-weekly-39/comments>
 - Refer a friend : <https://joshthesparky.substack.com/leaderboard?&referrer_token=7uxvbl&utm_source=post>
 - Sparky Weekly #38 : <https://joshthesparky.substack.com/p/sparky-weekly-38>
@@ -152,7 +152,7 @@ These destinations were found in the published versions but were not restored in
 
 ## Week 40
 
-- Share : <https://joshthesparky.substack.com/p/sparky-weekly-40?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIzMDI5MzE4NywiaWF0IjoxNzk3ODY0MjAzLCJleHAiOjE4MDA0NTYyMDMsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.fNb3hwVVTi3XsWCtHgrKxYf_3jr2zYU6SVsimbC-u3s>
+- Share : <https://joshthesparky.substack.com/p/sparky-weekly-40?utm_source=substack&utm_medium=email&utm_content=share&action=share>
 - Leave a comment : <https://joshthesparky.substack.com/p/sparky-weekly-40/comments>
 - Refer a friend : <https://joshthesparky.substack.com/leaderboard?&referrer_token=7uxvbl&utm_source=post>
 - Join Josh The Sparky’s subscriber chat : <https://open.substack.com/pub/joshthesparky/chat?utm_source=chat_embed>

@@ -134,7 +134,7 @@ Pro tip reminder: Code-index speed and definition precision still beat a brand-n
 - NECA Code Question of the Day, EC&M CodeWatch / Code Conversations, NFPA Xchange, and UL Solutions regulatory updates stayed consistent sources of practical questions and industry context.
 - Educators and channels still in heavy rotation: Paul Abernathy / MasterTheNEC & Electrical Code Academy, Thomas Domitrovich, Mike Holt, IAEI, Mayfield Renewables, EC&M, and the broader FastTrax / NECChat community.  
   Thanks for reading! This post is public so feel free to share it.  
-  [Share](https://joshthesparky.substack.com/p/sparky-weekly-36?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNTk1MzM4NiwiaWF0IjoxNzk1NDQyOTQzLCJleHAiOjE3OTgwMzQ5NDMsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.je-uqrEiLy-q-KeBAtmD74Jb3UxICDx23qeepjdpBmg)
+  [Share](https://joshthesparky.substack.com/p/sparky-weekly-36?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

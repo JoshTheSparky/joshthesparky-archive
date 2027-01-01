@@ -45,7 +45,7 @@ Just because something is dry doesn’t mean it’s safe to re-energize.
 
 Thanks for reading! This post is public so feel free to share it.
 
-[Share](https://joshthesparky.substack.com/p/sparkys-journal-what-happens-to-underground?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNjc4ODM3NywiaWF0IjoxNzk1NzkwNDQzLCJleHAiOjE3OTgzODI0NDMsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.9irjjBXNzP1xW8q7pRocA-5CMwcEfMrZH9-0E7Sih9Y)
+[Share](https://joshthesparky.substack.com/p/sparkys-journal-what-happens-to-underground?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

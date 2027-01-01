@@ -19,7 +19,7 @@ If you’re an apprentice, a new trade creator, or just trying to get your foot 
 
 Lately, I’ve been dealing with cold outreach pitches—like someone dangling custom hard hats with your logo—where there’s no clear price tag upfront, scripted follow-ups nudging you along, and a push for a shipping address. When you don’t have big corporate backing or ties to every brand out there, it’s easy to think a “free” gear pitch is a big break. Stick with people and platforms you actually trust—like Paul Abernathy’s network, where you know where things stand as long as you do right by people, or structured creator platforms like TikTok Shop and Club—rather than handing over details to random outbound sales reps.
 
-[Share](https://joshthesparky.substack.com/p/dont-jump-on-free-offers-before-you?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyOTQ4MjM3OCwiaWF0IjoxNzk3MzYzOTI3LCJleHAiOjE3OTk5NTU5MjcsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.4_Mfvquo9hjkTei50Bnd7hzmF0_VOO_ZQvr_S0ATkUU)
+[Share](https://joshthesparky.substack.com/p/dont-jump-on-free-offers-before-you?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

@@ -34,7 +34,7 @@ Sunday Review & Scorecard: Still happens every week, no exceptions.
 
 Thanks for reading! This post is public so feel free to share it.
 
-[Share](https://joshthesparky.substack.com/p/sparky-monthly-newsletter-december?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNjUyMzcxMCwiaWF0IjoxNzk2NDA1NTU2LCJleHAiOjE3OTg5OTc1NTYsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.Yrt1EiXGEdxsWg7xhAQqOdV9Csa5gMeDqYueFGnEZ4E)
+[Share](https://joshthesparky.substack.com/p/sparky-monthly-newsletter-december?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

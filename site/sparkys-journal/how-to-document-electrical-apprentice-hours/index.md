@@ -46,7 +46,7 @@ Employers are required to keep those records for at least nine years. Don’t wa
 
 There’s also the Division of Apprentice Standards (DAS). Formal registered apprenticeship programs go through DAS and give you an apprentice ID card. That route is more structured. Outside of a registered program, the Board still accepts properly completed Form 272s as long as the work was done under a licensed Massachusetts Journeyman.
 
-[Share](https://joshthesparky.substack.com/p/how-to-document-electrical-apprentice?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNjc5MDk3NCwiaWF0IjoxNzk1NzkxNzgxLCJleHAiOjE3OTgzODM3ODEsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.X8CLHuYGSpTmARKET7mZA-0cvJhdw8v8ktDImjv_wf0)
+[Share](https://joshthesparky.substack.com/p/how-to-document-electrical-apprentice?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

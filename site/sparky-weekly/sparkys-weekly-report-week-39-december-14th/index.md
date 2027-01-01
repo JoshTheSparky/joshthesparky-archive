@@ -23,7 +23,7 @@ Week of December 7–14, 2026 | JoshTheSparky Network Weekly Report
 
 Happy Monday, crew! ⚡ Week 39 is in the books, and it’s the one where the JoshTheSparky Network turned one year old. This report covers the NEC Definitions A–Z series, Deep NEC Episode 15 on equipment grounding conductors, a conduit fill Question of the Week, what BAAJA means now that it’s law, a full recap of NECA’s Code Questions, the Jingle Jam marathon wrap-up for SpecialEffect, and every social post from the week. Everything links back to [www.joshthesparky.com](../../index.md) and the network. Missed last week? [Read #38 here](../sparkys-weekly-report-week-38-december-7th/index.md).
 
-[Share](https://joshthesparky.substack.com/p/sparky-weekly-39?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyOTM4OTI3MCwiaWF0IjoxNzk3MzEyNjQ4LCJleHAiOjE3OTk5MDQ2NDgsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.vZY-CdRkwPrVIvCRe8PzGlARmon0zWDeYe7x0ERPEEA)
+[Share](https://joshthesparky.substack.com/p/sparky-weekly-39?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

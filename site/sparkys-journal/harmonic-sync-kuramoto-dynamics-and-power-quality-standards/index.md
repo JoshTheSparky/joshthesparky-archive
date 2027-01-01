@@ -23,7 +23,7 @@ You see this constantly in electrical systems. A clean 60 Hz or 50 Hz fundamenta
 
 Synchronization itself is neutral. It only means phases and frequencies are starting to line up. Sometimes that alignment is exactly what we need for a stable grid frequency. Sometimes it is the problem when the wrong harmonics reinforce each other.
 
-[Share](https://joshthesparky.substack.com/publish/post/227981807?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNzk4MTgwNywiaWF0IjoxNzk2NDg0MDg5LCJleHAiOjE3OTkwNzYwODksImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.7Xl1upeO2ifJOn2XWFRS1LygJYcBYMkdKjnfMnK_P2o)
+[Share](https://joshthesparky.substack.com/publish/post/227981807?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

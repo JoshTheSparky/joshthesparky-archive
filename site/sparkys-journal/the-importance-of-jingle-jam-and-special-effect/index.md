@@ -35,7 +35,7 @@ They don’t just hand out gear — they provide lifelong support so people can 
 
 (The festive “Winter Warmer” skin in Chained Together even carries SpecialEffect branding — a nice visual reminder of the cause.)
 
-[Share](https://joshthesparky.substack.com/p/jingle-jam-x-jts-network-2026?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNjUyMzkxNSwiaWF0IjoxNzk1OTU3NTYzLCJleHAiOjE3OTg1NDk1NjMsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.MV0isYbrWWZ0mHjNUsOyoOtqZ56k0aHXrZ0fvq7J0HA)
+[Share](https://joshthesparky.substack.com/p/jingle-jam-x-jts-network-2026?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

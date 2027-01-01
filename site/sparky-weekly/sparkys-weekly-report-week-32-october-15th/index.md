@@ -24,7 +24,7 @@ Published on www.JoshTheSparky.com & Substack | [www.JoshTheSparky.com/sparky-we
 
 Thanks for reading! This post is public so feel free to share it.
 
-[Share](https://joshthesparky.substack.com/p/sparkys-weekly-report-32?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyMjEyMTk0MSwiaWF0IjoxNzkyOTgxOTY5LCJleHAiOjE3OTU1NzM5NjksImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.gmWQe8jvGDBF2OYhM5iYCG7jmSFbnvkGzi36SHCjhUo)
+[Share](https://joshthesparky.substack.com/p/sparkys-weekly-report-32?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

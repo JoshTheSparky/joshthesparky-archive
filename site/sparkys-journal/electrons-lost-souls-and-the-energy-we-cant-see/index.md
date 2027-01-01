@@ -17,7 +17,7 @@ I’ve been sitting with a serious idea: what if electrons are connected to the 
 
 Science says energy cannot be created or destroyed. It can only change form. So when a generator spins and electricity appears, that energy has to come from somewhere. The official story says it comes from the mechanical force turning the generator. But I believe there’s more to it. I believe we are pulling energy from an unseen reality — a deeper layer of existence that is already full of energy, and possibly full of the dead.
 
-[Share](https://joshthesparky.substack.com/p/electrons-lost-souls-and-the-energy?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNzQ4MjM4NiwiaWF0IjoxNzk2MjAwOTkzLCJleHAiOjE3OTg3OTI5OTMsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.Xf6PiqKPXbsjVDX2un1lWwN40IWzpg7b8h-axV2wjHA)
+[Share](https://joshthesparky.substack.com/p/electrons-lost-souls-and-the-energy?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
 The video I watched puts it this way: generators don’t really “create” electricity. They open a path. They create the right conditions — vortices, structured fields, movement of environmental gases — so that ambient energy already present in the atmosphere and beyond can flow into our circuits. Magnets aren’t just pieces of metal; they act like concentrated radiation that organizes the space around them. What we call electricity may be us tapping into a matrix of energy that was already there.
 

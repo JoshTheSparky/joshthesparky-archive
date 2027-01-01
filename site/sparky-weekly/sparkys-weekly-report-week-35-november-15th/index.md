@@ -50,7 +50,7 @@ Watch it here: [Deep NEC Web Browsing – Episode 11](https://youtu.be/lxyKrXoFF
 
 Thanks for reading! This post is public so feel free to share it.
 
-[Share](https://joshthesparky.substack.com/p/sparky-weekly-35?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNDc1NTUxMCwiaWF0IjoxNzk0ODM2NTY3LCJleHAiOjE3OTc0Mjg1NjcsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.E5ONupKQUh4YDMBc1iIamt5WX4zHxeiNBm9fj6y--pk)
+[Share](https://joshthesparky.substack.com/p/sparky-weekly-35?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

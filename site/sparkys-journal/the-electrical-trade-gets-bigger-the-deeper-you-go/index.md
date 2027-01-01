@@ -17,7 +17,7 @@ I keep thinking about how much bigger the electrical trade actually is than I or
 
 When I first started getting into it, I was mostly focused on the hands-on work — pulling wire, bending conduit, installing devices, landing panels. You learn how to do the work in front of you, and over time you get better at it. That felt like the core of the trade.
 
-[Share](https://joshthesparky.substack.com/publish/post/227712863?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyNzcxMjg2MywiaWF0IjoxNzk2Mzg5NDQ2LCJleHAiOjE3OTg5ODE0NDYsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.NioVXXMzk0Du3Xl81cQ5yGAuR23Elg45RQ8g0TOkpe8)
+[Share](https://joshthesparky.substack.com/publish/post/227712863?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
 But the longer you stay in it, the more you start to notice how many different directions electrical can take.
 

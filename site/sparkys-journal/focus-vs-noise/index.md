@@ -30,7 +30,7 @@ V = I × R
 
 Voltage, current, and resistance stay locked in that relationship whether somebody understands it or argues about it.
 
-[Share](https://joshthesparky.substack.com/publish/post/228247953?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIyODI0Nzk1MywiaWF0IjoxNzk2NjUxNzg5LCJleHAiOjE3OTkyNDM3ODksImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.8eXA-azUYj2BSLxxl8rnAc3xorDfV8GPhHEtP5l3Inw)
+[Share](https://joshthesparky.substack.com/publish/post/228247953?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 

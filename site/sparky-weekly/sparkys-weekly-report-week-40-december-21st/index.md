@@ -19,7 +19,7 @@ Happy Monday, crew! ⚡ Week 40 is in the books, and Bay Path Module 5 is offici
 
 This Substack is reader-supported. To receive new posts and support my work, consider becoming a free or paid subscriber and get early access and ability to download and read offline.
 
-[Share](https://joshthesparky.substack.com/p/sparky-weekly-40?utm_source=substack&utm_medium=email&utm_content=share&action=share&token=eyJ1c2VyX2lkIjo0NzUyMzE5NTMsInBvc3RfaWQiOjIzMDI5MzE4NywiaWF0IjoxNzk3ODY0MjAzLCJleHAiOjE4MDA0NTYyMDMsImlzcyI6InB1Yi04MjM2NDQ1Iiwic3ViIjoicG9zdC1yZWFjdGlvbiJ9.fNb3hwVVTi3XsWCtHgrKxYf_3jr2zYU6SVsimbC-u3s)
+[Share](https://joshthesparky.substack.com/p/sparky-weekly-40?utm_source=substack&utm_medium=email&utm_content=share&action=share)
 
   
 
