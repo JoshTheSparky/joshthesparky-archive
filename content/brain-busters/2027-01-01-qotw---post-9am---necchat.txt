@@ -1,0 +1,34 @@
+POST: Friday, Jan 1, 2027 at 9:00 AM ET
+WHERE: FastTrax System Forums / NECChat.com (2026 National Electrical Code space)
+TITLE: ⚡ QUESTION OF THE WEEK (2026) ⚡ Motor Conductors and Overload Protection
+
+----- COPY FROM HERE -----
+⚡ QUESTION OF THE WEEK (2026) ⚡
+#QuestionOfTheWeek2026:
+
+A 5 HP, 230 V, single-phase motor is rated for continuous duty and has a service factor of 1.15. The motor nameplate shows a full-load current of 22 A. The branch-circuit conductors are copper THHN with 75°C terminals. Using the 2026 NEC, determine the minimum branch-circuit conductor size and the maximum initial overload setting permitted under 430.32(A)(1).
+
+🔎 Study Challenge: Don't just do the math. Figure out which current the NEC wants you to use for each step first. Look for:
+
+Why 430.6(A)(1) says to size conductors from the table full-load current (Table 430.248), not the motor nameplate.
+
+Why 430.6(A)(2) flips that and says overload protection is based on the nameplate current.
+
+How 430.22 (125% for branch-circuit conductors) and 430.32(A)(1) (125% vs. 115%, depending on service factor or temperature rise) set two different numbers for the same motor.
+
+💬 Comment your answer and identify the NEC section(s) or table(s) you used.
+
+⚡ 2026 NEC FastTraxTube.com
+
+⚡ Study Credit: TRADEHOG.NET
+
+⚠️ Educational question. Verify applicable requirements using the NEC edition and local amendments.
+
+⚡ QUESTION OF THE WEEK (2026)
+
+(A). #12 AWG Cu THHN and 25.3 A
+(B). #10 AWG Cu THHN and 27.5 A
+(C). #10 AWG Cu THHN and 35 A
+(D). #8 AWG Cu THHN and 27.5 A
+( ! ). Answered In Comments Next Week!
+----- END -----

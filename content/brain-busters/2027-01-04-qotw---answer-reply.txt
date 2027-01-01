@@ -1,0 +1,22 @@
+POST: Monday, Jan 4, 2027, as a reply under Friday's Question of the Week
+
+----- COPY FROM HERE -----
+⚡ Answer reveal ⚡
+
+Correct answer: (B). #10 AWG Cu THHN and 27.5 A
+
+This one uses two different currents.
+
+1. Conductor size: Use the table full-load current, not the nameplate, under 430.6(A)(1). Table 430.248 lists 28 A for a 5 HP, 230 V, single-phase motor. Under 430.22, the branch-circuit conductors need at least 125% of that: 28 A × 1.25 = 35 A. In Table 310.16, #10 AWG copper is rated 35 A at 75°C. #12 AWG copper is only 25 A.
+
+2. Overload protection: Use the nameplate current, under 430.6(A)(2). The nameplate says 22 A. With a 1.15 service factor, 430.32(A)(1) allows up to 125%: 22 A × 1.25 = 27.5 A.
+
+(A) uses 115% for the overload, and #12 is too small.
+(C) uses the 28 A table current for the overload setting.
+(D) gets the overload right, but #8 is bigger than the minimum.
+
+2026 NEC references: 430.6(A)(1), 430.6(A)(2), 430.22, Table 430.248, 430.32(A)(1), Table 310.16.
+
+⚠️ Educational question. Check the NEC edition and local amendments that apply where you work. ⚡
+Found a broken or wrong question? Email ask@joshthesparky.com with HELP in the subject.
+----- END -----
