@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2023 NEC Brain Busters (20) | JoshTheSparky</title>
+<!--
+  EMBED: host this file on your site and drop it in with:
+  <iframe src="/path/JoshTheSparky-NEC-Brain-Busters-2023-20.html" style="width:100%;border:0;min-height:700px" id="jts-quiz2023" title="2023 NEC Brain Busters"></iframe>
+  Optional auto-resize (paste on the parent page):
+  <script>addEventListener('message',function(e){if(e.data&&e.data.type==='jts-quiz-height'){document.getElementById('jts-quiz2023').style.height=e.data.height+'px'}})</script>
+-->
+<style>
+:root{
+  --bg:#000036; --panel:#06065e; --line:#3a3aff;
+  --gold:#ffd400; --cyan:#00e5ff; --text:#f2f4ff; --muted:#9fa6e8;
+  --good:#39ff14; --bad:#ff5a5a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:Verdana,Tahoma,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+body{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 3px)}
+.mono{font-family:"Courier New",Courier,monospace}
+#app{max-width:760px;margin:0 auto;padding:12px}
+.window{border:3px solid var(--gold);background:var(--panel);box-shadow:6px 6px 0 #00001a}
+.titlebar{background:linear-gradient(90deg,#1a1aff,#000036);color:var(--gold);padding:8px 12px;
+  font-family:"Courier New",Courier,monospace;font-weight:700;letter-spacing:1px;font-size:15px;
+  border-bottom:3px solid var(--gold);display:flex;justify-content:space-between;gap:8px}
+.titlebar span:last-child{color:var(--cyan);white-space:nowrap}
+.body{padding:14px}
+h1,h2{font-family:"Courier New",Courier,monospace;color:var(--gold);margin:0 0 8px;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:24px;text-align:center;text-shadow:3px 3px 0 #000}
+h2{font-size:18px}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.sub{color:var(--cyan);font-family:"Courier New",monospace;text-align:center;margin:0 0 14px}
+
+.btn{font-family:"Courier New",Courier,monospace;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:1px;
+  background:var(--gold);color:#000036;border:3px outset #fff27a;padding:10px 16px;min-height:46px;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:#ffe84d}
+.btn:active{border-style:inset;transform:translate(1px,1px)}
+.btn.alt{background:#1a1aff;color:#fff;border-color:#6d6dff}
+.btn.alt:hover{background:#3030ff}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.row.split{justify-content:space-between}
+.row.split .btn{flex:1 1 0;min-width:110px}
+
+.prog{margin-bottom:12px}
+.prog-top{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:14px;color:var(--cyan);margin-bottom:4px}
+.bar{height:20px;background:#000020;border:2px solid var(--gold);padding:2px;display:flex;gap:2px}
+.seg{flex:1;background:#14145a}
+.seg.on{background:var(--gold)}
+.seg.good{background:var(--good)}
+.seg.bad{background:var(--bad)}
+
+.tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:14px}
+.tile{font-family:"Courier New",monospace;font-weight:700;font-size:15px;padding:0;min-height:40px;
+  background:#14145a;color:var(--text);border:2px solid var(--line);cursor:pointer;touch-action:manipulation}
+.tile.ans{background:#2a2ad0;border-color:var(--cyan)}
+.tile.cur{outline:3px solid var(--gold);outline-offset:1px;color:var(--gold)}
+.tile.good{background:#0d5a0d;border-color:var(--good)}
+.tile.bad{background:#6a0f0f;border-color:var(--bad)}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(5,1fr)}.tile{min-height:44px}}
+
+.qlabel{font-family:"Courier New",monospace;color:var(--gold);font-weight:700;font-size:15px;letter-spacing:1px;margin-bottom:6px}
+.qtext{font-size:17px;margin:0 0 14px;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:#0f0f8f;color:var(--text);border:3px outset #5a5aff;padding:11px 12px;font:inherit;font-size:16px;
+  cursor:pointer;min-height:52px;touch-action:manipulation}
+.opt:hover{background:#1c1cb8}
+.opt .ltr{flex:0 0 32px;height:32px;display:flex;align-items:center;justify-content:center;
+  background:var(--gold);color:#000036;font-family:"Courier New",monospace;font-weight:700;font-size:17px}
+.opt.sel{background:#2a2ad0;border:3px solid var(--gold)}
+.opt.sel .ltr{background:var(--cyan)}
+.opt.locked{cursor:default}
+.opt.right{background:#0d5a0d;border:3px solid var(--good)}
+.opt.wrong{background:#6a0f0f;border:3px solid var(--bad)}
+.hint{margin-top:12px;border:2px dashed var(--cyan);padding:10px 12px;color:var(--cyan);background:#00002a}
+.explain{margin-top:14px;border:3px solid var(--gold);background:#00002a;padding:12px}
+.explain b.k{color:var(--gold);font-family:"Courier New",monospace;letter-spacing:1px}
+.verdict{font-family:"Courier New",monospace;font-weight:700;font-size:18px;margin-bottom:6px}
+.verdict.good{color:var(--good)}.verdict.bad{color:var(--bad)}
+.warn{margin-top:12px;border:3px solid var(--bad);background:#2a0000;padding:10px 12px}
+
+.score{font-family:"Courier New",monospace;font-size:56px;font-weight:700;color:var(--gold);text-align:center;text-shadow:4px 4px 0 #000;line-height:1.1}
+.rating{text-align:center;color:var(--cyan);font-family:"Courier New",monospace;font-size:18px;margin:6px 0 14px}
+.footer{text-align:center;color:var(--gold);font-family:"Courier New",monospace;margin:14px 0 6px;letter-spacing:1px;font-size:14px}
+.footer small{color:var(--muted);display:block}
+
+#printSheet{display:none}
+@media print{
+  body{background:#fff;color:#000;background-image:none}
+  #app{display:none}
+  #printSheet{display:block;font-family:Arial,sans-serif;padding:0 8px}
+  #printSheet h1{color:#000;text-shadow:none;font-size:20px;text-align:left}
+  #printSheet .pq{margin:0 0 12px;page-break-inside:avoid}
+  #printSheet .po{margin-left:18px}
+  #printSheet .line{display:inline-block;width:80px;border-bottom:1px solid #000}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="printSheet"></div>
+
+<script>
+(function(){
+"use strict";
+
+var QUESTIONS = [
+ {
+  "o": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "q": "How many small-appliance branch circuits are required for the kitchen, pantry, dining room, and breakfast room of a dwelling unit?",
+  "hint": "Look at the minimum number of small-appliance branch circuits required for these dwelling-unit areas.",
+  "ex": "A minimum of two 20-ampere small-appliance branch circuits is required to serve the receptacle outlets in the kitchen, pantry, breakfast room, and dining room. Each one is calculated at 1,500 VA.",
+  "ref": "210.11(C)(1), 210.52(B)",
+  "a": 1
+ },
+ {
+  "o": [
+   "20 A",
+   "23 A",
+   "25 A",
+   "30 A"
+  ],
+  "q": "A hermetic refrigerant motor-compressor has a nameplate rated-load current of 20 amperes. No branch-circuit selection current is marked.\n\nAccording to the 2023 NEC, what is the minimum ampere rating permitted for the disconnecting means serving the motor-compressor?",
+  "hint": "For the disconnecting means, don't confuse the 115% requirement with the 125% conductor requirement.",
+  "ex": "The disconnecting means for a hermetic motor-compressor must have an ampere rating of at least 115% of the nameplate rated-load current: 20 A x 1.15 = 23 A. The 125% figure applies to branch-circuit conductors.",
+  "ref": "440.12(A)(1)",
+  "a": 1
+ },
+ {
+  "o": [
+   "3\"",
+   "3-1/2\"",
+   "4\"",
+   "5\""
+  ],
+  "q": "A raceway contains the following copper THHN/THWN-2 conductors:\n- 8 x #2 AWG\n- 12 x #6 AWG\n- 10 x #10 AWG\n\nAssume all conductors are in one RMC raceway and no equipment grounding conductor is included.\n\nWhat is the minimum RMC trade size permitted by the 2023 NEC?",
+  "hint": "Calculate the total conductor area, then compare it with the 40% allowable fill area for RMC.",
+  "ex": "Conductor areas (Chapter 9, Table 5): #2 = 0.1158 sq in., #6 = 0.0507, #10 = 0.0211. Total = 8(0.1158) + 12(0.0507) + 10(0.0211) = 1.746 sq in. With more than two conductors, the fill limit is 40% (Table 1). Of the sizes listed, 3 in. is the smallest that meets this. Note: Table 4 may also allow a 2½ in. size, which is not offered here.",
+  "ref": "Chapter 9 Table 1, Table 4 (RMC), Table 5",
+  "a": 0
+ },
+ {
+  "o": [
+   "Yes, GFCI protection is required whether the motor is cord-and-plug connected or hardwired.",
+   "No, GFCI protection is required only when a receptacle is installed.",
+   "No, hardwired pool pump motors are exempt from GFCI requirements.",
+   "Yes, but only when the pump motor is rated 120 volts."
+  ],
+  "q": "A pool pump motor is supplied by a branch circuit. The motor is hardwired directly to the pump and is not connected by a cord-and-plug connection.\n\nAccording to the 2023 NEC, is GFCI protection required for the branch circuit supplying the pool pump motor?",
+  "hint": "Pay attention to the wording of the GFCI requirement for outlets supplying pool pump motors.",
+  "ex": "The rule covers outlets supplying pool pump motors on 15 A or 20 A, 120 V through 240 V single-phase branch circuits. It applies whether the motor is connected by a receptacle or hardwired, and is not limited to 120 volts.",
+  "ref": "680.21(C)",
+  "a": 0
+ },
+ {
+  "o": [
+   "The additional bonding connection is prohibited because it creates a parallel grounding path.",
+   "The equipotential bonding grid is supplemental bonding; it does not replace the required equipment grounding conductor.",
+   "The equipment grounding conductor is not required when the motor is bonded to the equipotential bonding grid.",
+   "The additional bonding connection is permitted only when the motor is GFCI protected."
+  ],
+  "q": "A pool-area motor is connected to the branch-circuit equipment grounding conductor as required. The motor is also bonded to the pool's equipotential bonding grid.\n\nWhich statement is most accurate?",
+  "hint": "Remember the different purposes of the EGC and the equipotential bonding grid.",
+  "ex": "The equipotential bonding grid reduces voltage gradients in the pool area. It is supplemental bonding and does not take the place of the equipment grounding conductor, which carries ground-fault current back to the source.",
+  "ref": "680.26, 250.4(A)(5)",
+  "a": 1
+ },
+ {
+  "o": [
+   "1/16 in.",
+   "1/8 in.",
+   "1/4 in.",
+   "1/2 in."
+  ],
+  "q": "A box with a flush-type cover is installed in a noncombustible wall surface. There is a gap between the edge of the box and the surrounding finished surface.\n\nAccording to the 2023 NEC, what is the maximum permitted gap at the edge of the box?",
+  "hint": "Look at the NEC requirement dealing specifically with gaps around boxes.",
+  "ex": "In walls or ceilings of concrete, tile, or other noncombustible material, a gap at the edge of a box or fitting must be repaired so it is not greater than 3 mm (1/8 in.).",
+  "ref": "314.21",
+  "a": 1
+ },
+ {
+  "o": [
+   "1/2\"",
+   "3/4\"",
+   "1\"",
+   "1-1/4\""
+  ],
+  "q": "A raceway contains 14 total #12 AWG copper THHN conductors:\n- 12 ungrounded conductors\n- 1 grounded conductor\n- 1 equipment grounding conductor\n\nThe raceway is RMC.\n\nWhat is the minimum RMC trade size permitted based on conductor fill?",
+  "hint": "Use the conductor area from Chapter 9, Table 5 and the 40% raceway-fill limitation.",
+  "ex": "All 14 conductors count for fill. #12 THHN = 0.0133 sq in. each, so 14 x 0.0133 = 0.186 sq in. At 40% fill, RMC 1/2 in. allows about 0.125 sq in. (too small) and RMC 3/4 in. allows about 0.22 sq in. So 3/4 in. is the minimum for fill.",
+  "ref": "Chapter 9 Table 1, Table 4 (RMC), Table 5",
+  "a": 1
+ },
+ {
+  "o": [
+   "4,925 VA",
+   "5,100 VA",
+   "5,625 VA",
+   "7,500 VA"
+  ],
+  "q": "Using the 2023 NEC standard method, what is the calculated demand load for the following dwelling-unit general load?\n\nDwelling size: 2,000 ft²\nGeneral lighting load: based on the dwelling-unit unit load\nTwo required small-appliance branch circuits\nOne required laundry branch circuit\n\nWhat is the calculated demand load after applying the applicable dwelling-unit demand factor?",
+  "hint": "For the 2023 NEC, remember the dwelling-unit general lighting unit load and the 1,500 VA load assigned to each required small-appliance and laundry circuit.",
+  "ex": "2023 NEC: general lighting = 2,000 ft² x 3 VA = 6,000 VA. Small-appliance circuits: 2 x 1,500 = 3,000 VA. Laundry: 1,500 VA. Total = 10,500 VA. Demand: first 3,000 VA at 100% = 3,000, plus (10,500 - 3,000) x 35% = 2,625. 3,000 + 2,625 = 5,625 VA. (4,925 VA is the 2026 result, because the 2026 NEC uses 2 VA/ft² for feeder/service.)",
+  "ref": "220.12, 220.52, Table 220.42",
+  "a": 2
+ },
+ {
+  "o": [
+   "Yes, because the receptacle is in a dwelling-unit garage.",
+   "No, because the receptacle is located on the ceiling.",
+   "No, because the receptacle serves a dedicated appliance.",
+   "Yes, but only if the receptacle is within 6 ft of a sink."
+  ],
+  "q": "A 125-volt, 20-ampere receptacle is installed in the ceiling of a dwelling-unit garage to supply a garage door opener.\n\nAccording to the 2023 NEC, is GFCI protection required?",
+  "hint": "The location of the receptacle matters more than what appliance is plugged into it.",
+  "ex": "GFCI protection applies to all 125 V through 250 V, 15 A and 20 A receptacles in dwelling-unit garages. Ceiling mounting and a dedicated garage-door-opener load do not create an exception.",
+  "ref": "210.8(A)(2)",
+  "a": 0
+ },
+ {
+  "o": [
+   "Yes, because a neutral is not required when controlling only one lighting outlet.",
+   "Yes, because switch loops are permitted in NM cable.",
+   "Yes, because the neutral is present at the luminaire.",
+   "No, a grounded conductor is required at the switch location unless an applicable exception applies."
+  ],
+  "q": "A single-pole wall switch controls a ceiling luminaire in a finished habitable room. The switch box is wired using NM cable.\n\nThe switch box contains the line conductor, switched conductor, and equipment grounding conductor, but no grounded (neutral) conductor.\n\nThere is no raceway or accessible wiring method that would allow a neutral conductor to be added later without opening the finished wall.\n\nAccording to the 2023 NEC, is this installation compliant?",
+  "hint": "Look at 404.2(C) and determine whether one of its exceptions applies.",
+  "ex": "A grounded conductor is required at switch locations that control lighting loads. The exceptions (such as a raceway or accessible space that lets a neutral be added later) do not apply to this finished wall, so the installation is not compliant.",
+  "ref": "404.2(C)",
+  "a": 3
+ },
+ {
+  "o": [
+   "#12 AWG copper",
+   "#10 AWG copper",
+   "#8 AWG copper",
+   "#6 AWG copper"
+  ],
+  "q": "A 24-ampere continuous load is supplied by copper THHN conductors installed in EMT.\n\nThe conductors terminate on equipment rated 75°C.\n\nThe installation is in a 40°C ambient temperature, and there are 6 current-carrying conductors in the same raceway.\n\nWhat is the minimum conductor size required?",
+  "hint": "You need to account for the continuous load, conductor adjustment, and ambient-temperature correction. Use the 90°C rating of THHN for adjustment and correction, then verify the termination limitation.",
+  "ex": "Continuous load: 24 A x 125% = 30 A minimum after adjustment. Correction at 40°C for 90°C conductors = 0.91, and 6 conductors = 80%. #10 THHN: 40 A x 0.91 x 0.80 = 29.1 A (not enough). #8 THHN: 55 A x 0.91 x 0.80 = 40.0 A (works). Termination check: 30 A at 75°C needs #10, so #8 satisfies it.",
+  "ref": "210.19(A), 310.14, 310.15(B)(1), 310.15(C)(1), 110.14(C)",
+  "a": 2
+ },
+ {
+  "o": [
+   "No issue exists as long as the feeder is 100 amperes or less.",
+   "The neutral and equipment grounding conductors must be bonded together at every building disconnect.",
+   "Bonding the neutral and equipment grounding conductors at the detached building creates an objectionable parallel path for neutral current.",
+   "The installation violates conduit-fill requirements."
+  ],
+  "q": "An apprentice installs a subpanel in a detached garage supplied by a feeder from the dwelling.\n\nThe neutral and equipment grounding bars are bonded together in the detached-garage panel.\n\nThe feeder includes an equipment grounding conductor.\n\nWhat is the issue with this installation?",
+  "hint": "Think about where the grounded conductor is permitted to be connected to the equipment grounding system.",
+  "ex": "The neutral may be bonded to the equipment grounding system only at the service or at a separately derived system. In a detached building supplied by a feeder with an equipment grounding conductor, bonding them again creates a parallel path that lets neutral current flow on the EGC and metal parts.",
+  "ref": "250.32(B), 250.142(B)",
+  "a": 2
+ },
+ {
+  "o": [
+   "1",
+   "2",
+   "6",
+   "Unlimited if grouped together"
+  ],
+  "q": "For a single electrical service, what is the maximum number of service disconnecting means permitted under the 2023 NEC when the requirements of 230.71(B) are met?",
+  "hint": "Look at 230.71(B), titled \"Two to Six Service Disconnecting Means.\"",
+  "ex": "230.71(B) permits a service disconnect to consist of two to six switches or circuit breakers in a single enclosure, in a group of separate enclosures, or in or on a switchboard. The maximum is six.",
+  "ref": "230.71(A), (B)",
+  "a": 2
+ },
+ {
+  "o": [
+   "6 inches",
+   "12 inches",
+   "18 inches",
+   "24 inches"
+  ],
+  "q": "A 120-volt, 20-ampere residential branch circuit is installed in Schedule 40 PVC raceway beneath a dwelling-unit driveway.\n\nAssume the circuit is GFCI protected and has a maximum overcurrent protection of 20 amperes.\n\nWhat is the minimum cover required according to Table 300.5 of the 2023 NEC?",
+  "hint": "Identify the correct row for a dwelling-unit driveway and the correct column for the wiring method.",
+  "ex": "Table 300.5 has a column for residential branch circuits rated 120 volts or less with GFCI protection and a maximum overcurrent protective device of 20 amperes. For a one- or two-family dwelling driveway, this column requires 12 inches of cover.",
+  "ref": "Table 300.5",
+  "a": 1
+ },
+ {
+  "o": [
+   "15 A",
+   "20 A",
+   "25 A",
+   "30 A"
+  ],
+  "q": "A 120-volt branch circuit supplies a continuous load of 16 amperes.\n\nWhat is the minimum branch-circuit ampere rating permitted by the 2023 NEC?",
+  "hint": "A continuous load requires the branch-circuit rating to be at least 125% of the continuous load.",
+  "ex": "The branch-circuit rating must be at least 125% of the continuous load: 16 A x 1.25 = 20 A. A 20 A circuit is the minimum.",
+  "ref": "210.19(A)(1), 210.20(A)",
+  "a": 1
+ },
+ {
+  "o": [
+   "4,500 VA",
+   "5,100 VA",
+   "6,000 VA",
+   "9,000 VA"
+  ],
+  "q": "A dwelling unit has the following calculated connected loads:\n\nGeneral lighting = 3,000 VA\nThree required small-appliance branch circuits = 4,500 VA\nOne laundry branch circuit = 1,500 VA\n\nUsing the 2023 NEC dwelling-unit demand factors, what is the calculated load before adding other dwelling loads?",
+  "hint": "First determine the total general load, then apply the dwelling-unit demand factor.",
+  "ex": "Total general load = 3,000 + 4,500 + 1,500 = 9,000 VA. Demand: first 3,000 VA at 100% = 3,000, plus (9,000 - 3,000) x 35% = 2,100. 3,000 + 2,100 = 5,100 VA.",
+  "ref": "Table 220.42",
+  "a": 1
+ },
+ {
+  "o": [
+   "17 kW",
+   "18.7 kW",
+   "20 kW",
+   "22 kW"
+  ],
+  "q": "A dwelling unit contains four household electric ranges, each rated at 14 kW.\n\nUsing NEC Table 220.55 and the applicable notes, what is the calculated demand load?",
+  "hint": "Start with the demand value from Table 220.55 for four ranges, then apply the applicable adjustment for ranges rated over 12 kW.",
+  "ex": "Column C for 4 ranges gives 17 kW. Note 1: for ranges of equal rating over 12 kW and not over 27 kW, increase Column C by 5% for each kW (or major fraction) over 12 kW. 14 kW is 2 kW over, so the increase is 10%. 17 kW x 1.10 = 18.7 kW.",
+  "ref": "Table 220.55, Column C, Note 1",
+  "a": 1
+ },
+ {
+  "o": [
+   "1,200 VA",
+   "1,500 VA",
+   "1,800 VA",
+   "No separate load is calculated for these receptacle outlets; they are included in the dwelling-unit general lighting load."
+  ],
+  "q": "A dwelling unit has a 120-volt branch circuit supplying 10 general-use receptacle outlets.\n\nFor dwelling-unit load calculations under the 2023 NEC, how are these general-use receptacle outlets calculated?",
+  "hint": "Do not automatically apply the 180 VA-per-receptacle rule used for many other receptacle loads.",
+  "ex": "In a dwelling unit, the general-use receptacle outlets are included in the general lighting load (3 VA/ft² in the 2023 NEC). No separate 180 VA-per-receptacle calculation applies.",
+  "ref": "220.14(J)",
+  "a": 3
+ },
+ {
+  "o": [
+   "The stationary appliance is included as wall space, so the entire wall must still be considered when determining receptacle spacing.",
+   "A stationary appliance interrupts the wall space for purposes of the receptacle-spacing requirements of 210.52(A).",
+   "A stationary appliance only interrupts wall space if it is permanently connected to the electrical system.",
+   "A stationary appliance does not affect receptacle spacing because only doorways and fireplaces interrupt wall space."
+  ],
+  "q": "An electrician is laying out receptacles in a dwelling unit.\n\nAlong one wall is a stationary appliance that is 3 ft wide. The electrician is determining how the wall space is measured for the required receptacle outlets.\n\nAccording to the 2023 NEC, which statement is correct?",
+  "hint": "Pay close attention to the 2023 NEC change involving stationary appliances and the definition of wall space.",
+  "ex": "Wall space is measured along the floor line and is interrupted by doorways, fireplaces, and similar openings. In the 2023 NEC, stationary appliances are included with those items, so the space they occupy is not counted as wall space for the spacing rule.",
+  "ref": "210.52(A)(2)",
+  "a": 1
+ },
+ {
+  "o": [
+   "AFCI protection is not required because the circuit is only 20 amperes.",
+   "AFCI protection is required because the branch circuit supplies outlets in a dwelling-unit bedroom.",
+   "AFCI protection is required only when the branch circuit supplies lighting outlets.",
+   "AFCI protection is required only if the bedroom contains a smoke alarm."
+  ],
+  "q": "A 120-volt, 20-ampere branch circuit supplies receptacle outlets in a dwelling-unit bedroom. The circuit is protected by a circuit breaker, and the wiring method is NM cable.\n\nAccording to the 2023 NEC, which statement is correct regarding AFCI protection?",
+  "hint": "Look at 210.12 and determine which dwelling-unit locations require arc-fault circuit-interrupter protection.",
+  "ex": "AFCI protection is required on all 120-volt, single-phase, 15- and 20-ampere branch circuits supplying outlets or devices in dwelling-unit bedrooms and most other habitable rooms. It applies to receptacles as well as lighting.",
+  "ref": "210.12(A)",
+  "a": 1
+ }
+];
+
+var N = QUESTIONS.length, LTR = ["A","B","C","D","E"];
+var KEY = "jts_nec_bb2023_20_v1";
+var app = document.getElementById("app");
+var S = {view:"start", cur:0, ans:[], submitted:false, hints:{}, warn:false};
+for (var i=0;i<N;i++) S.ans.push(null);
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({view:S.view,cur:S.cur,ans:S.ans,submitted:S.submitted})); }catch(e){} }
+function load(){
+  try{
+    var d = JSON.parse(localStorage.getItem(KEY)||"null");
+    if(d && d.ans && d.ans.length===N){ S.ans=d.ans; S.cur=d.cur||0; S.submitted=!!d.submitted; S.view=d.view||"start"; }
+  }catch(e){}
+}
+function resize(){ try{ parent.postMessage({type:"jts-quiz-height", height:document.documentElement.scrollHeight},"*"); }catch(e){} }
+function answered(){ var c=0; S.ans.forEach(function(a){ if(a!==null) c++; }); return c; }
+function score(){ var c=0; S.ans.forEach(function(a,i){ if(a===QUESTIONS[i].a) c++; }); return c; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function frame(title, right, inner){
+  return '<div class="window"><div class="titlebar"><span>&#9889; '+title+' &#9889;</span><span>'+right+'</span></div><div class="body">'+inner+'</div></div>'+
+    '<div class="footer">&#9889; ALWAYS LEARNING. &#9889;<small>JoshTheSparky.com &middot; Based on the 2023 NEC</small></div>';
+}
+function progress(){
+  var h='<div class="prog"><div class="prog-top"><span>ANSWERED: '+answered()+'/'+N+'</span><span>'+(S.submitted?'REVIEW MODE':'EXAM MODE')+'</span></div><div class="bar">';
+  for(var i=0;i<N;i++){
+    var c="seg";
+    if(S.submitted){ c += (S.ans[i]===QUESTIONS[i].a)?" good":" bad"; }
+    else if(S.ans[i]!==null){ c+=" on"; }
+    h+='<div class="'+c+'"></div>';
+  }
+  return h+'</div></div>';
+}
+function tiles(){
+  var h='<div class="tiles">';
+  for(var i=0;i<N;i++){
+    var c="tile";
+    if(S.submitted) c += (S.ans[i]===QUESTIONS[i].a)?" good":" bad";
+    else if(S.ans[i]!==null) c+=" ans";
+    if(i===S.cur && S.view==="quiz") c+=" cur";
+    h+='<button class="'+c+'" data-go="'+i+'" aria-label="Question '+(i+1)+'">'+(i+1)+'</button>';
+  }
+  return h+'</div>';
+}
+
+function renderStart(){
+  var resume = answered()>0 && !S.submitted;
+  var inner =
+   '<h1>2023 NEC<br>Brain Busters</h1>'+
+   '<p class="sub">'+N+' QUESTIONS &middot; BASED ON THE 2023 NEC</p>'+
+   '<p>Ready to test yourself? Work through all '+N+' questions before checking the Explanation Key.</p>'+
+   '<p>Choose the answer you believe is correct. Use the hint if you need it, but try to solve the problem yourself first.</p>'+
+   '<p class="muted">Tap the numbered boxes to jump between questions. You can change answers any time before you submit.</p>'+
+   '<div class="row">'+
+   '<button class="btn" data-act="start">'+(resume?'&#9654; RESUME EXAM':(S.submitted?'&#9654; VIEW RESULTS':'&#9654; START EXAM'))+'</button>'+
+   (resume||S.submitted?'<button class="btn ghost" data-act="reset">RESTART</button>':'')+
+   '<button class="btn alt" data-act="print">&#128424; STUDY SHEET</button>'+
+   '</div>';
+  app.innerHTML = frame("NEC BRAIN BUSTERS","2023 &middot; 20Q",inner);
+}
+
+function renderQuiz(){
+  var q = QUESTIONS[S.cur], sel = S.ans[S.cur], i;
+  var inner = progress()+tiles();
+  inner += '<div class="qlabel">&#9889; BRAIN BUSTER #'+(S.cur+1)+' OF '+N+' &#9889;</div>';
+  inner += '<p class="qtext">'+esc(q.q)+'</p><div class="opts">';
+  for(i=0;i<q.o.length;i++){
+    var c="opt";
+    if(S.submitted){
+      c+=" locked";
+      if(i===q.a) c+=" right";
+      else if(i===sel) c+=" wrong";
+    } else if(sel===i) c+=" sel";
+    inner += '<button class="'+c+'" data-pick="'+i+'"'+(S.submitted?' disabled':'')+'><span class="ltr">'+LTR[i]+'</span><span>'+esc(q.o[i])+'</span></button>';
+  }
+  inner += '</div>';
+
+  if(!S.submitted){
+    inner += '<div class="row" style="justify-content:flex-start"><button class="btn ghost" data-act="hint">&#128161; '+(S.hints[S.cur]?'HIDE':'SHOW')+' HINT</button></div>';
+    if(S.hints[S.cur]) inner += '<div class="hint">&#128161; '+esc(q.hint)+'</div>';
+  } else {
+    var ok = sel===q.a;
+    inner += '<div class="explain"><div class="verdict '+(ok?'good':'bad')+'">'+
+      (ok?'&#10004; CORRECT':(sel===null?'&#10008; NOT ANSWERED':'&#10008; INCORRECT'))+
+      ' &mdash; ANSWER: '+LTR[q.a]+'</div>'+
+      '<p style="margin:0 0 8px">'+esc(q.ex)+'</p>'+
+      '<p class="muted mono" style="margin:0"><b class="k">NEC REF:</b> '+esc(q.ref)+'</p></div>';
+  }
+
+  if(S.warn && !S.submitted){
+    var un = N-answered();
+    inner += '<div class="warn"><b>'+un+' question'+(un===1?'':'s')+' unanswered.</b> Unanswered questions count as incorrect.'+
+      '<div class="row" style="justify-content:flex-start"><button class="btn alt" data-act="firstun">GO TO FIRST UNANSWERED</button><button class="btn" data-act="forcesubmit">SUBMIT ANYWAY</button></div></div>';
+  }
+
+  inner += '<div class="row split"><button class="btn alt" data-act="prev"'+(S.cur===0?' disabled':'')+'>&#9664; PREV</button>';
+  if(S.cur<N-1) inner += '<button class="btn" data-act="next">NEXT &#9654;</button>';
+  else if(S.submitted) inner += '<button class="btn" data-act="results">RESULTS &#9654;</button>';
+  else inner += '<button class="btn" data-act="submit">SUBMIT &#9654;</button>';
+  inner += '</div>';
+
+  if(!S.submitted && S.cur<N-1 && answered()===N){
+    inner += '<div class="row"><button class="btn" data-act="submit">&#10004; SUBMIT ALL ANSWERS</button></div>';
+  }
+  if(S.submitted){
+    inner += '<div class="row"><button class="btn ghost" data-act="results">BACK TO SCORE</button></div>';
+  }
+  app.innerHTML = frame("BRAIN BUSTER", (S.cur+1)+"/"+N, inner);
+}
+
+function renderResults(){
+  var sc = score(), pct = Math.round(sc/N*100), msg;
+  if(pct===100) msg="MASTER ELECTRICIAN STATUS!";
+  else if(pct>=80) msg="SOLID WORK, JOURNEYMAN!";
+  else if(pct>=70) msg="PASSING. KEEP STUDYING!";
+  else msg="HIT THE CODE BOOK AND TRY AGAIN!";
+  var inner = '<h2 class="center">EXAM COMPLETE</h2><div class="score">'+sc+' / '+N+'</div>'+
+    '<div class="rating">'+pct+'% &mdash; '+msg+'</div>'+
+    progress()+
+    '<p class="muted center">Tap a number to review that question and its explanation.</p>'+tiles()+
+    '<div class="row"><button class="btn" data-act="review">&#128270; EXPLANATION KEY</button>'+
+    '<button class="btn alt" data-act="retake">&#8635; RETAKE</button>'+
+    '<button class="btn alt" data-act="print">&#128424; PRINT</button></div>';
+  app.innerHTML = frame("YOUR RESULTS","FINAL",inner);
+}
+
+function render(){
+  if(S.view==="start") renderStart();
+  else if(S.view==="results") renderResults();
+  else renderQuiz();
+  save();
+  resize();
+}
+
+function buildPrint(){
+  var h='<h1>2023 NEC Brain Busters (20) &mdash; JoshTheSparky.com</h1><p>Name: ________________________ &nbsp; Date: ____________ &nbsp; Score: ______ / '+N+'</p>';
+  QUESTIONS.forEach(function(q,i){
+    h+='<div class="pq"><b>#'+(i+1)+'.</b> '+esc(q.q).replace(/\n/g,'<br>');
+    q.o.forEach(function(o,j){ h+='<div class="po">'+LTR[j]+'. '+esc(o)+'</div>'; });
+    h+='<div class="po">My answer: <span class="line"></span></div></div>';
+  });
+  h+='<p style="page-break-before:always"><b>ANSWER KEY</b></p>';
+  QUESTIONS.forEach(function(q,i){
+    h+='<div class="pq"><b>#'+(i+1)+': '+LTR[q.a]+'</b> &mdash; '+esc(q.ex)+' <i>('+esc(q.ref)+')</i></div>';
+  });
+  document.getElementById("printSheet").innerHTML=h;
+}
+
+app.addEventListener("click", function(e){
+  var t = e.target.closest("button"); if(!t) return;
+  if(t.hasAttribute("data-go")){ S.cur=+t.getAttribute("data-go"); S.view="quiz"; S.warn=false; render(); return; }
+  if(t.hasAttribute("data-pick")){
+    if(S.submitted) return;
+    S.ans[S.cur]=+t.getAttribute("data-pick"); S.warn=false; render(); return;
+  }
+  var a = t.getAttribute("data-act"); if(!a) return;
+  switch(a){
+    case "start": S.view = S.submitted ? "results" : "quiz"; break;
+    case "reset": case "retake":
+      S.ans=[]; for(var i=0;i<N;i++) S.ans.push(null);
+      S.cur=0; S.submitted=false; S.hints={}; S.warn=false; S.view="quiz"; break;
+    case "print": buildPrint(); window.print(); return;
+    case "hint": S.hints[S.cur]=!S.hints[S.cur]; break;
+    case "prev": if(S.cur>0) S.cur--; S.warn=false; break;
+    case "next": if(S.cur<N-1) S.cur++; S.warn=false; break;
+    case "submit":
+      if(answered()<N){ S.warn=true; } else { S.submitted=true; S.view="results"; S.warn=false; }
+      break;
+    case "forcesubmit": S.submitted=true; S.view="results"; S.warn=false; break;
+    case "firstun":
+      for(var k=0;k<N;k++){ if(S.ans[k]===null){ S.cur=k; break; } }
+      S.warn=false; break;
+    case "review": S.cur=0; S.view="quiz"; break;
+    case "results": S.view="results"; break;
+  }
+  render();
+  try{ window.scrollTo(0,0); }catch(e2){}
+});
+
+window.addEventListener("resize", resize);
+load();
+if(S.view==="quiz" && S.submitted) S.view="results";
+render();
+})();
+</script>
+</body>
+</html>

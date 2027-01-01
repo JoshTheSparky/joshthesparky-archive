@@ -1,0 +1,2729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEC Practice Hub | JoshTheSparky</title>
+<!--
+  JoshTheSparky NEC PRACTICE HUB  (master file, combines every packet)
+
+  EMBED:
+  <iframe src="/path/JoshTheSparky-NEC-Practice-Hub.html" style="width:100%;border:0;min-height:800px" id="jts-hub" title="NEC Practice Hub"></iframe>
+  Optional auto-resize (paste on the parent page):
+  <script>addEventListener('message',function(e){if(e.data&&e.data.type==='jts-quiz-height'){document.getElementById('jts-hub').style.height=e.data.height+'px'}})</script>
+
+  ADDING A NEW PACKET:
+  Append one object to the PACKETS array in the script below:
+  { id:"unique-id", title:"Packet name", edition:"2026", topic:"Short topic line",
+    questions:[ {q:"...", o:["A","B","C","D"], a:0, hint:"(optional)", ex:"Explanation", ref:"NEC ref"} ] }
+  - a is the correct option index (0 = A, 1 = B, 2 = C, 3 = D).
+  - Never reuse an id. Only ever APPEND to a packet's questions, so saved student progress lines up.
+  - Student progress is saved in the visitor's browser, per packet.
+-->
+<style>
+:root{
+  --bg:#000036; --panel:#06065e; --line:#3a3aff;
+  --gold:#ffd400; --cyan:#00e5ff; --text:#f2f4ff; --muted:#9fa6e8;
+  --good:#39ff14; --bad:#ff5a5a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:Verdana,Tahoma,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+body{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 3px)}
+.mono{font-family:"Courier New",Courier,monospace}
+#app{max-width:760px;margin:0 auto;padding:12px}
+.window{border:3px solid var(--gold);background:var(--panel);box-shadow:6px 6px 0 #00001a}
+.titlebar{background:linear-gradient(90deg,#1a1aff,#000036);color:var(--gold);padding:8px 12px;
+  font-family:"Courier New",Courier,monospace;font-weight:700;letter-spacing:1px;font-size:15px;
+  border-bottom:3px solid var(--gold);display:flex;justify-content:space-between;gap:8px}
+.titlebar span:last-child{color:var(--cyan);white-space:nowrap}
+.body{padding:14px}
+h1,h2{font-family:"Courier New",Courier,monospace;color:var(--gold);margin:0 0 8px;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:24px;text-align:center;text-shadow:3px 3px 0 #000}
+h2{font-size:18px}
+h3{font-family:"Courier New",Courier,monospace;color:var(--gold);margin:0 0 4px;font-size:16px;letter-spacing:.5px}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.sub{color:var(--cyan);font-family:"Courier New",monospace;text-align:center;margin:0 0 14px}
+
+.btn{font-family:"Courier New",Courier,monospace;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:1px;
+  background:var(--gold);color:#000036;border:3px outset #fff27a;padding:10px 16px;min-height:46px;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:#ffe84d}
+.btn:active{border-style:inset;transform:translate(1px,1px)}
+.btn.alt{background:#1a1aff;color:#fff;border-color:#6d6dff}
+.btn.alt:hover{background:#3030ff}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.row.left{justify-content:flex-start}
+.row.split{justify-content:space-between}
+.row.split .btn{flex:1 1 0;min-width:110px}
+
+/* hub */
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-family:"Courier New",monospace;color:var(--cyan);font-size:14px;margin:0 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 14px}
+.chip{font-family:"Courier New",monospace;font-weight:700;font-size:14px;letter-spacing:1px;background:#14145a;color:var(--text);
+  border:2px solid var(--line);padding:8px 14px;min-height:40px;cursor:pointer;touch-action:manipulation}
+.chip.on{background:var(--gold);color:#000036;border-color:var(--gold)}
+.card{border:3px solid var(--line);background:#0a0a7a;padding:12px;margin-bottom:12px}
+.card.special{border-color:var(--cyan)}
+.card .meta{font-family:"Courier New",monospace;font-size:13px;color:var(--cyan);margin-bottom:6px}
+.card .desc{font-size:14px;color:var(--muted);margin:0 0 8px}
+.mini{height:12px;background:#000020;border:2px solid var(--gold);margin:6px 0}
+.mini i{display:block;height:100%;background:var(--gold)}
+.mini i.done{background:var(--good)}
+.status{font-family:"Courier New",monospace;font-size:13px;color:var(--text)}
+.badge{display:inline-block;font-family:"Courier New",monospace;font-size:12px;font-weight:700;background:var(--gold);color:#000036;padding:1px 7px;margin-right:6px}
+
+/* progress */
+.prog{margin-bottom:12px}
+.prog-top{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:14px;color:var(--cyan);margin-bottom:4px}
+.bar{height:20px;background:#000020;border:2px solid var(--gold);padding:2px;display:flex;gap:1px}
+.seg{flex:1;background:#14145a}
+.seg.on{background:var(--gold)}
+.seg.good{background:var(--good)}
+.seg.bad{background:var(--bad)}
+
+.tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:14px}
+.tile{font-family:"Courier New",monospace;font-weight:700;font-size:14px;padding:0;min-height:38px;
+  background:#14145a;color:var(--text);border:2px solid var(--line);cursor:pointer;touch-action:manipulation}
+.tile.ans{background:#2a2ad0;border-color:var(--cyan)}
+.tile.cur{outline:3px solid var(--gold);outline-offset:1px;color:var(--gold)}
+.tile.good{background:#0d5a0d;border-color:var(--good)}
+.tile.bad{background:#6a0f0f;border-color:var(--bad)}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(8,1fr)}.tile{min-height:42px;font-size:13px}}
+
+.qlabel{font-family:"Courier New",monospace;color:var(--gold);font-weight:700;font-size:15px;letter-spacing:1px;margin-bottom:6px}
+.qtext{font-size:17px;margin:0 0 14px;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:#0f0f8f;color:var(--text);border:3px outset #5a5aff;padding:11px 12px;font:inherit;font-size:16px;
+  cursor:pointer;min-height:52px;touch-action:manipulation}
+.opt:hover{background:#1c1cb8}
+.opt .ltr{flex:0 0 32px;height:32px;display:flex;align-items:center;justify-content:center;
+  background:var(--gold);color:#000036;font-family:"Courier New",monospace;font-weight:700;font-size:17px}
+.opt.sel{background:#2a2ad0;border:3px solid var(--gold)}
+.opt.sel .ltr{background:var(--cyan)}
+.opt.locked{cursor:default}
+.opt.right{background:#0d5a0d;border:3px solid var(--good)}
+.opt.wrong{background:#6a0f0f;border:3px solid var(--bad)}
+.hint{margin-top:12px;border:2px dashed var(--cyan);padding:10px 12px;color:var(--cyan);background:#00002a}
+.explain{margin-top:14px;border:3px solid var(--gold);background:#00002a;padding:12px}
+.explain b.k{color:var(--gold);font-family:"Courier New",monospace;letter-spacing:1px}
+.verdict{font-family:"Courier New",monospace;font-weight:700;font-size:18px;margin-bottom:6px}
+.verdict.good{color:var(--good)}.verdict.bad{color:var(--bad)}
+.warn{margin-top:12px;border:3px solid var(--bad);background:#2a0000;padding:10px 12px}
+
+.score{font-family:"Courier New",monospace;font-size:56px;font-weight:700;color:var(--gold);text-align:center;text-shadow:4px 4px 0 #000;line-height:1.1}
+.rating{text-align:center;color:var(--cyan);font-family:"Courier New",monospace;font-size:18px;margin:6px 0 14px}
+.footer{text-align:center;color:var(--gold);font-family:"Courier New",monospace;margin:14px 0 6px;letter-spacing:1px;font-size:14px}
+.footer small{color:var(--muted);display:block}
+
+#printSheet{display:none}
+@media print{
+  body{background:#fff;color:#000;background-image:none}
+  #app{display:none}
+  #printSheet{display:block;font-family:Arial,sans-serif;padding:0 8px}
+  #printSheet h1{color:#000;text-shadow:none;font-size:20px;text-align:left}
+  #printSheet .pq{margin:0 0 12px;page-break-inside:avoid}
+  #printSheet .po{margin-left:18px}
+  #printSheet .line{display:inline-block;width:80px;border-bottom:1px solid #000}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="printSheet"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ====================================================================
+   PACKETS  -  append new packets to the END of this list.
+   ==================================================================== */
+var PACKETS = [
+ {
+  "id": "bb26-1",
+  "title": "2026 Brain Busters: Set 1",
+  "edition": "2026",
+  "topic": "Motors, box fill, IMC, noncoincident loads, grounding electrodes, kitchen and dwelling demand",
+  "questions": [
+   {
+    "q": "A 5 HP, 230-volt, single-phase motor is rated for continuous duty and has a service factor of 1.15. The motor nameplate indicates a full-load current of 22 amperes.\n\nThe branch-circuit conductors are copper THHN, and the terminals are rated 75°C.\n\nWhat are the minimum branch-circuit conductor size and the maximum initial overload setting permitted under 430.32(A)(1)?",
+    "o": [
+     "#12 AWG Cu THHN and 25.3 A",
+     "#10 AWG Cu THHN and 27.5 A",
+     "#10 AWG Cu THHN and 35 A",
+     "#8 AWG Cu THHN and 27.5 A"
+    ],
+    "a": 1,
+    "ex": "Branch-circuit conductors are sized from the FLC in Table 430.248, not the nameplate. A 5 HP, 230 V single-phase motor is 28 A. Conductors = 28 A x 125% = 35 A, which is #10 AWG Cu at 75°C (35 A). The overload uses the nameplate: with a service factor of 1.15 or more, 22 A x 125% = 27.5 A.",
+    "ref": "430.6(A)(1), Table 430.248, 430.22, 430.32(A)(1)",
+    "hint": "Don't use the motor nameplate current alone to size the branch-circuit conductors."
+   },
+   {
+    "q": "How many #12 AWG THHN conductors are permitted in a 4\" x 4\" metal box that is 1½ inches deep, with no devices, no internal clamps, and no equipment grounding conductors?",
+    "o": [
+     "8",
+     "9",
+     "10",
+     "11"
+    ],
+    "a": 1,
+    "ex": "Table 314.16(A) gives a 4 x 1½ in. square box a volume of 21.0 cu in. Each #12 AWG conductor requires 2.25 cu in. (Table 314.16(B)). 21.0 / 2.25 = 9.33, so round down: 9 conductors.",
+    "ref": "314.16(A), Table 314.16(A), Table 314.16(B)",
+    "hint": "Determine the box volume first, then apply the conductor volume allowance for #12 AWG conductors."
+   },
+   {
+    "q": "According to the NEC, what is the maximum trade size permitted for Intermediate Metal Conduit (IMC)?",
+    "o": [
+     "Trade Size 4",
+     "Trade Size 5",
+     "Trade Size 6",
+     "Trade Size 8"
+    ],
+    "a": 0,
+    "ex": "Article 342 covers IMC. It may not be smaller than trade size ½ (metric designator 16) or larger than trade size 4 (metric designator 103).",
+    "ref": "Article 342, 342.20",
+    "hint": "Look at the NEC article and table covering IMC dimensions and permitted trade sizes."
+   },
+   {
+    "q": "A feeder supplies the following two motor-operated loads:\n\n30 A air compressor\n24 A dust collector\n\nThe equipment is listed and designed so only one load can operate at a time.\n\nAccording to the 2026 NEC, what is the minimum calculated load for this feeder?",
+    "o": [
+     "30 A",
+     "37.5 A",
+     "54 A",
+     "67.5 A"
+    ],
+    "a": 1,
+    "ex": "Noncoincident loads: only the larger load is included, so the 24 A dust collector is omitted. The remaining load is a motor, and the motor rule requires the largest motor at 125%: 30 A x 1.25 = 37.5 A. (54 A is the simple sum of both loads, and 67.5 A is that sum at 125%.)",
+    "ref": "120.7 (noncoincident loads), 430.24",
+    "hint": "Consider whether both loads must be included simultaneously, then determine how the remaining motor load is treated under the motor rule."
+   },
+   {
+    "q": "A living room wall is 14 ft long, unbroken by doorways, fireplaces, or similar openings.\n\nAccording to NEC 210.52(A)(1), what is the minimum number of receptacle outlets required on this wall?",
+    "o": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "a": 0,
+    "ex": "The 12-ft rule: receptacles must be placed so no point along the floor line is more than 6 ft from a receptacle. Each receptacle covers 12 ft of wall, so a 14 ft wall needs a minimum of 2 properly spaced receptacles (for example, one within 6 ft of each end and no more than 12 ft apart).",
+    "ref": "210.52(A)(1), 210.52(A)(2)",
+    "hint": "Apply the receptacle spacing rule based on the wall's length."
+   },
+   {
+    "q": "A 120/240V, single-phase dwelling service is installed using a 200A panelboard. The grounding electrode system consists of two 8-ft ground rods driven 6 ft apart. A grounding electrode conductor is run from the service equipment to the first rod and then to the second rod.\n\nThe measured resistance of the first rod to earth is 38 ohms.\n\nAccording to NEC 250.53(A)(2) and 250.53(A)(3), what is required for this grounding electrode system?",
+    "o": [
+     "No additional action is required because two rods are already installed.",
+     "A supplemental grounding electrode is required because resistance exceeds 25 ohms.",
+     "The system must be reconfigured because ground rods cannot be used in pairs.",
+     "The grounding electrode conductor must be increased in size to reduce resistance."
+    ],
+    "a": 0,
+    "ex": "A single rod that does not measure 25 ohms or less must be supplemented by an additional electrode. The 38-ohm first rod fails that test on its own, but the second rod is the supplemental electrode, and it is spaced at least 6 ft away. The requirement is already met, so no additional action is needed. Conductor size does not change earth resistance.",
+    "ref": "250.53(A)(2), 250.53(A)(3)",
+    "hint": "Pay close attention to the exception involving a single rod's resistance to earth."
+   },
+   {
+    "q": "Commercial Kitchen Demand Factors\n\nA restaurant feeder supplies the following kitchen equipment:\n\nElectric range\nDeep fryer\nIce machine\nDishwasher\n\nAccording to NEC 2026 Article 120.56, which statement correctly describes the equipment that may be included when applying the commercial kitchen equipment demand factors?",
+    "o": [
+     "Only electric cooking appliances qualify.",
+     "Only cooking appliances and dishwashers qualify.",
+     "Qualifying commercial cooking equipment, dishwasher booster heaters, water heaters, instantaneous water heaters, and other qualifying kitchen equipment may be included.",
+     "All equipment located anywhere in the restaurant automatically qualifies."
+    ],
+    "a": 2,
+    "ex": "The commercial kitchen demand factors are not limited to cooking appliances. They apply to qualifying commercial electric cooking equipment, dishwasher booster heaters, water heaters, and other qualifying kitchen equipment. Equipment elsewhere in the restaurant does not automatically qualify.",
+    "ref": "120.56 (2026 NEC)",
+    "hint": "Pay close attention to the phrase \"other kitchen equipment\" and the requirements in 120.56."
+   },
+   {
+    "q": "A restaurant has the following kitchen equipment connected to a feeder:\n\nElectric Range = 12 kW\nDeep Fryer = 8 kW\nGriddle = 10 kW\nConvection Oven = 15 kW\n\nUsing the applicable NEC demand factors for commercial kitchen equipment, what is the calculated demand load?",
+    "o": [
+     "33.75 kW",
+     "36.00 kW",
+     "40.50 kW",
+     "45.00 kW"
+    ],
+    "a": 1,
+    "ex": "Connected load: 12 + 8 + 10 + 15 = 45 kW. With 4 units of equipment, the kitchen equipment demand factor is 80%. 45 kW x 0.80 = 36.00 kW. (The result may not be less than the sum of the two largest pieces: 15 + 12 = 27 kW.)",
+    "ref": "120.56 / commercial kitchen equipment demand table",
+    "hint": "Don't simply add the nameplate ratings. Identify and apply the applicable demand factor."
+   },
+   {
+    "q": "A dwelling unit contains 4 household electric ranges, each rated at 14 kW.\n\nUsing NEC Table 120.55 and the applicable notes, what is the calculated demand load?",
+    "o": [
+     "17 kW",
+     "18.7 kW",
+     "20 kW",
+     "22 kW"
+    ],
+    "a": 1,
+    "ex": "Column C for 4 ranges gives 17 kW. Note 1: for ranges of equal rating over 12 kW and not over 27 kW, increase Column C by 5% for each kW (or major fraction) the rating exceeds 12 kW. 14 kW exceeds 12 kW by 2, so the increase is 10%. 17 kW x 1.10 = 18.7 kW.",
+    "ref": "Table 120.55, Column C, Note 1",
+    "hint": "Start with the number of appliances and their individual ratings, then apply the applicable Table 120.55 demand factor and notes."
+   },
+   {
+    "q": "A single-family dwelling has 2,400 square feet of floor area, calculated from the outside dimensions and excluding open porches, garages, and unfinished spaces.\n\nAccording to the 2026 NEC, at what VA per square foot is the general lighting load calculated for:\n\n1) determining the minimum number of branch circuits required, and\n2) performing the standard feeder/service load calculation?",
+    "o": [
+     "2 VA/ft² for both",
+     "3 VA/ft² for both",
+     "2 VA/ft² for branch circuits / 3 VA/ft² for feeder/service",
+     "3 VA/ft² for branch circuits / 2 VA/ft² for feeder/service"
+    ],
+    "a": 3,
+    "ex": "2026 split the two values. The minimum number of branch circuits is still figured at 3 VA/ft² (new 120.13 with 210.11(A)): 2,400 x 3 = 7,200 VA. The feeder/service general lighting and general-use receptacle load is now 2 VA/ft² (120.41): 2,400 x 2 = 4,800 VA.",
+    "ref": "120.13, 120.41, 210.11(A)",
+    "hint": "The NEC uses different values for these two purposes. Pay close attention to which calculation you're performing and which table or section applies."
+   }
+  ]
+ },
+ {
+  "id": "art90",
+  "title": "Article 90: Introduction",
+  "edition": "2026",
+  "topic": "Scope, purpose, enforcement, listing and labeling, units of measure",
+  "questions": [
+   {
+    "q": "What is the primary purpose and coverage of Article 90 within the National Electrical Code framework?",
+    "o": [
+     "To serve as an instruction manual for untrained persons performing residential installations",
+     "To cover the installation and removal of electrical conductors, equipment, raceways, signaling/communications conductors, and optical fiber cables",
+     "To establish manufacturing design specifications for electrical product factories",
+     "To regulate international maritime and aircraft electrical wiring systems exclusively"
+    ],
+    "a": 1,
+    "ex": "Article 90 is the introduction to the NEC. The Code covers the installation and removal of electrical conductors, equipment, and raceways, plus signaling and communications conductors and optical fiber cables. It is not a design manual or an instruction manual for untrained persons.",
+    "ref": "90.2(A)"
+   },
+   {
+    "q": "According to Section 90.2(A)(1), installations of conductors and equipment that connect to what source are explicitly covered by the NEC?",
+    "o": [
+     "The supply of electricity",
+     "Exclusive utility-owned generating turbines",
+     "Shipboard auxiliary power plants only",
+     "Underground proprietary mining machinery trailing cables"
+    ],
+    "a": 0,
+    "ex": "The NEC covers installations that connect to the supply of electricity. Utility generation and mining machinery trailing cables are excluded or covered elsewhere.",
+    "ref": "90.2(A)(1)"
+   },
+   {
+    "q": "How does the NEC classify conductors originating from a stand-alone system such as a photovoltaic system, generator, wind turbine, or battery system compared to those supplied by a utility?",
+    "o": [
+     "Stand-alone conductors are classified as service conductors.",
+     "Stand-alone conductors are classified as feeders.",
+     "Stand-alone conductors are classified as utility distribution drops.",
+     "Stand-alone conductors are exempt from all code requirements."
+    ],
+    "a": 1,
+    "ex": "Conductors from a stand-alone system are classified as feeders. Service conductors originate from a utility service point.",
+    "ref": "90.2(A)(1)"
+   },
+   {
+    "q": "Under 90.2(A)(1), which specific Article applies if the source of supply of electricity is exclusively from a utility serving the premises through service conductors?",
+    "o": [
+     "Article 225",
+     "Article 230",
+     "Article 705",
+     "Article 625"
+    ],
+    "a": 1,
+    "ex": "Article 230 (Services) applies when the supply is a utility serving the premises through service conductors.",
+    "ref": "90.2(A)(1), Art. 230"
+   },
+   {
+    "q": "Where the source of supply includes a utility source in combination with alternate energy sources (hybrid systems), which article governs the requirements?",
+    "o": [
+     "Article 210",
+     "Article 230",
+     "Article 705",
+     "Article 725"
+    ],
+    "a": 2,
+    "ex": "Article 705 (Interconnected Electric Power Production Sources) governs hybrid systems that combine a utility source with alternate energy sources.",
+    "ref": "90.2(A)(1), Art. 705"
+   },
+   {
+    "q": "Are utility-owned office buildings, warehouses, machine shops, and recreational buildings that are not an integral part of a generating plant, substation, or control center subject to the NEC?",
+    "o": [
+     "No, they are strictly governed by the National Electrical Safety Code (NESC/ANSI C2).",
+     "Yes, because they are functionally like facilities owned by other commercial entities and are not an integral part of generation or control centers.",
+     "Only if they are located on federally owned land or military bases.",
+     "No, utility-owned real estate is completely exempt from local building codes."
+    ],
+    "a": 1,
+    "ex": "Utility buildings such as offices, warehouses, machine shops, and recreational buildings that are not an integral part of a generating plant, substation, or control center are functionally the same as other commercial facilities, so the NEC applies.",
+    "ref": "90.2(A)(1)"
+   },
+   {
+    "q": "Industrial and campus-style distribution systems often feature owner-maintained substations. Under the NEC, how are the conductors extending from that substation to the campus facilities classified?",
+    "o": [
+     "Service conductors",
+     "Service drops",
+     "Feeders",
+     "Branch circuits"
+    ],
+    "a": 2,
+    "ex": "Conductors from an owner-maintained substation to campus facilities are feeders. They are not service conductors, because the service point is at the utility.",
+    "ref": "90.2(A)(1)"
+   },
+   {
+    "q": "Which of the following installations is explicitly excluded and NOT covered by the NEC per Section 90.2(A)(2)?",
+    "o": [
+     "Mobile homes and recreational vehicles",
+     "Installations underground in mines and self-propelled mobile surface mining machinery with trailing cables",
+     "Floating buildings and marinas",
+     "Industrial substations on the load side of the service point"
+    ],
+    "a": 1,
+    "ex": "Underground mine installations and self-propelled mobile surface mining machinery with its attendant trailing cables are excluded. Mobile homes, RVs, floating buildings, and marinas are covered by the NEC.",
+    "ref": "90.2(A)(2)"
+   },
+   {
+    "q": "What does Informational Note No. 1 to Section 90.2(A)(2) clarify regarding shipboard installations?",
+    "o": [
+     "Ships are entirely governed by the NEC under federal maritime law.",
+     "Portions of the NEC are incorporated by reference into Title 46, Code of Federal Regulations, Parts 110-113.",
+     "Ships and watercraft are completely unregulated.",
+     "Floating buildings are subject to Coast Guard rules rather than the NEC."
+    ],
+    "a": 1,
+    "ex": "Ships and watercraft are outside the NEC's scope, but portions of the NEC are incorporated by reference into 46 CFR Parts 110-113.",
+    "ref": "90.2(A)(2) Info Note No. 1"
+   },
+   {
+    "q": "Utility installations of energy storage are outside the scope of the NEC and are instead covered by which code?",
+    "o": [
+     "NFPA 70E",
+     "National Electrical Safety Code (NESC / ANSI C2)",
+     "NFPA 110",
+     "UL 1973"
+    ],
+    "a": 1,
+    "ex": "Utility installations for the generation, transmission, distribution, and storage of energy fall under the NESC (ANSI C2), not the NEC.",
+    "ref": "90.2(A)(5)"
+   },
+   {
+    "q": "What is stated as the core purpose of the National Electrical Code in Section 90.2(B)?",
+    "o": [
+     "To provide a comprehensive design specification and instruction manual for untrained DIYers",
+     "To ensure the practical safeguarding of persons and property from hazards arising from the use of electricity",
+     "To guarantee the maximum efficiency, convenience, and economic adequacy of electrical systems",
+     "To mandate standardized architectural layouts for commercial structures"
+    ],
+    "a": 1,
+    "ex": "The purpose of the Code is the practical safeguarding of persons and property from hazards arising from the use of electricity.",
+    "ref": "Article 90 (Purpose)"
+   },
+   {
+    "q": "Which committee has primary responsibility for the development of the National Electrical Code and minimizing electrical shock and fire ignition risks?",
+    "o": [
+     "The National Fire Protection Association Board of Directors",
+     "The National Electrical Code Committee, consisting of a correlating committee and 18 code-making panels (CMPs)",
+     "The Federal Communications Commission (FCC)",
+     "The International Electrotechnical Commission (IEC) Technical Board 64"
+    ],
+    "a": 1,
+    "ex": "The National Electrical Code Committee, made up of a correlating committee and 18 code-making panels, is responsible for developing the NEC.",
+    "ref": "90.2(B)"
+   },
+   {
+    "q": "In addition to the NEC, the Correlating Committee on National Electrical Code is responsible for the correlation of several other standards. Which of the following is among them?",
+    "o": [
+     "NFPA 70E, Standard for Electrical Safety in the Workplace",
+     "NEC Style Manual",
+     "IEEE/ASTM SI 10",
+     "UL 6 Rigid Metal Conduit Standard"
+    ],
+    "a": 0,
+    "ex": "The Correlating Committee on National Electrical Code is responsible for correlating NFPA 70 together with other related NFPA electrical standards, including NFPA 70E. The NEC Style Manual, IEEE/ASTM SI 10, and UL 6 are not standards that committee correlates.",
+    "ref": "90.2(B)"
+   },
+   {
+    "q": "According to Section 90.2(C) (Adequacy), compliance with the NEC provisions and proper maintenance results in an installation that is:",
+    "o": [
+     "Guaranteed to be completely efficient, convenient, and adequate for any future electrical expansion",
+     "Essentially free from hazard, but not necessarily efficient, convenient, or adequate for good service or future expansion",
+     "Fully exempt from future inspection requirements for a minimum of 20 years",
+     "Certified to handle unlimited continuous overloads"
+    ],
+    "a": 1,
+    "ex": "Compliance and proper maintenance result in an installation essentially free from hazard, but not necessarily efficient, convenient, or adequate for good service or future expansion.",
+    "ref": "90.2(C)"
+   },
+   {
+    "q": "What does Section 90.2(D) establish regarding the relation of the NEC to international standards?",
+    "o": [
+     "The NEC addresses the fundamental principles of protection for safety contained in Section 131 of IEC Standard 60364-1.",
+     "The NEC supersedes all international IEC standards without compatibility.",
+     "The NEC is completely isolated from international electro-technical safety principles.",
+     "The NEC requires conversion to metric units for all domestic field installations."
+    ],
+    "a": 0,
+    "ex": "The NEC addresses the fundamental principles of protection for safety contained in Section 131 of IEC 60364-1, Electrical Installations of Buildings.",
+    "ref": "90.2(D)"
+   },
+   {
+    "q": "How is the body of the National Electrical Code structured according to Section 90.3?",
+    "o": [
+     "An introduction and twelve chapters",
+     "An introduction and nine chapters, along with informative annexes",
+     "Five main articles and an appendix",
+     "Ten standalone handbooks without chapter divisions"
+    ],
+    "a": 1,
+    "ex": "The Code is divided into the introduction (Article 90) and nine chapters, followed by informative annexes.",
+    "ref": "90.3"
+   },
+   {
+    "q": "Which chapters of the NEC apply generally across all electrical installations unless specifically modified or supplemented by later chapters?",
+    "o": [
+     "Chapters 5 through 8",
+     "Chapters 1 through 4",
+     "Chapter 9 only",
+     "Informative Annexes A through H"
+    ],
+    "a": 1,
+    "ex": "Chapters 1 through 4 apply generally to all electrical installations.",
+    "ref": "90.3"
+   },
+   {
+    "q": "How do Chapters 5, 6, 7, and 8 interact with the general requirements found in Chapters 1 through 4?",
+    "o": [
+     "They completely replace and nullify Chapters 1 through 4 for all occupancies.",
+     "They may supplement or modify the requirements in Chapters 1 through 4.",
+     "They serve purely as historical commentary without enforcing rules.",
+     "They apply only to utility-owned transmission lines."
+    ],
+    "a": 1,
+    "ex": "Chapters 5, 6, and 7 apply to special occupancies, equipment, or conditions and may supplement or modify Chapters 1 through 4. Chapter 8 (communications systems) is independent of Chapters 1 through 7 except where the requirements are specifically referenced.",
+    "ref": "90.3"
+   },
+   {
+    "q": "What is the official status of Chapter 9 within the structure of the NEC?",
+    "o": [
+     "Chapter 9 consists of mandatory narrative rules that override Chapter 3.",
+     "Chapter 9 consists of tables that are applicable as referenced.",
+     "Chapter 9 contains nonmandatory informational notes only.",
+     "Chapter 9 applies exclusively to communications systems."
+    ],
+    "a": 1,
+    "ex": "Chapter 9 consists of tables that are applicable as referenced in other chapters.",
+    "ref": "90.3"
+   },
+   {
+    "q": "Are Informative Annexes considered enforceable requirements of the National Electrical Code?",
+    "o": [
+     "Yes, all annexes carry the same legal weight as Chapter 2 rules.",
+     "No, informative annexes are not part of the requirements of this code and are included for informational purposes only.",
+     "Only Annex A and Annex C are mandatory.",
+     "They are mandatory if adopted locally by the utility provider."
+    ],
+    "a": 1,
+    "ex": "Informative annexes are not part of the requirements of the Code and are included for informational purposes only.",
+    "ref": "90.3"
+   },
+   {
+    "q": "Who is intended to utilize the National Electrical Code for mandatory application according to Section 90.4(A)?",
+    "o": [
+     "Governmental bodies that exercise legal jurisdiction over electrical installations, and insurance inspectors",
+     "Residential homeowners during DIY remodeling projects",
+     "Product manufacturers designing internal appliance components",
+     "Electrical distribution utility engineers operating transmission grids"
+    ],
+    "a": 0,
+    "ex": "The Code is intended for mandatory application by governmental bodies exercising legal jurisdiction over electrical installations, and for use by insurance inspectors.",
+    "ref": "90.4"
+   },
+   {
+    "q": "What authority does Section 90.4(B) grant to the Authority Having Jurisdiction (AHJ)?",
+    "o": [
+     "The responsibility for writing and publishing future editions of the NEC",
+     "The responsibility for making interpretations of the rules, deciding on the approval of equipment/materials, and granting special permission",
+     "The authority to alter federal tax rates for electrical contractors",
+     "The power to manufacture and list uncertified electrical fittings"
+    ],
+    "a": 1,
+    "ex": "The AHJ is responsible for interpreting the rules, deciding on approval of equipment and materials, and granting the special permission contemplated in a number of rules.",
+    "ref": "90.4"
+   },
+   {
+    "q": "Under Section 90.4(C), how may the AHJ waive specific requirements or permit alternative methods in special circumstances?",
+    "o": [
+     "Through verbal authorization given over a jobsite phone call",
+     "By special permission, where it is assured that equivalent objectives can be achieved by establishing and maintaining effective safety",
+     "By issuing an executive order bypassing local municipal laws",
+     "By adopting international metric standards exclusively"
+    ],
+    "a": 1,
+    "ex": "The AHJ may waive specific requirements or permit alternative methods where it is assured that equivalent objectives can be achieved by establishing and maintaining effective safety. Special permission is normally granted in writing.",
+    "ref": "90.4"
+   },
+   {
+    "q": "If the NEC requires a new product, construction, or material that is not yet available at the time of code adoption, what flexibility does Section 90.4(D) provide?",
+    "o": [
+     "Contractors are permitted to leave the installation incomplete indefinitely.",
+     "The AHJ may permit the use of products, constructions, or materials that comply with the most recent previous edition of the code adopted by the jurisdiction.",
+     "Installers may fabricate their own unlisted fittings on-site.",
+     "The requirement is automatically stricken from the code permanently."
+    ],
+    "a": 1,
+    "ex": "Where a new product, construction, or material is required but not yet available, the AHJ may permit products that comply with the most recent previous edition of the Code adopted by the jurisdiction.",
+    "ref": "90.4"
+   },
+   {
+    "q": "Which informative annex serves as a model of guidelines that can be used to create an electrical inspection and enforcement program and adopt NFPA 70?",
+    "o": [
+     "Informative Annex A",
+     "Informative Annex C",
+     "Informative Annex H",
+     "Informative Annex D"
+    ],
+    "a": 2,
+    "ex": "Informative Annex H, Administration and Enforcement, provides model language for adopting NFPA 70 and creating an inspection and enforcement program.",
+    "ref": "Informative Annex H"
+   },
+   {
+    "q": "How are mandatory rules characterized in the National Electrical Code under Section 90.5(A)?",
+    "o": [
+     "By the use of the terms shall be permitted or shall not be required",
+     "By the use of the terms shall or shall not",
+     "By inclusion in an informational note or fine print footnote",
+     "By appearance in Informative Annexes"
+    ],
+    "a": 1,
+    "ex": "Mandatory rules are characterized by the terms \"shall\" or \"shall not.\" \"Shall be permitted\" and \"shall not be required\" are permissive.",
+    "ref": "90.5(A)"
+   },
+   {
+    "q": "What do permissive rules describe in the NEC framework per Section 90.5(B)?",
+    "o": [
+     "Actions that are strictly prohibited under all circumstances",
+     "Actions that are allowed but not required, normally describing options or alternative methods, characterized by shall be permitted",
+     "Mandatory equipment sizing formulas that must be calculated on every plan",
+     "Utility-exclusive easements and rights-of-way"
+    ],
+    "a": 1,
+    "ex": "Permissive rules identify actions that are allowed but not required, normally descriptive of options or alternative methods, and are characterized by the phrase \"shall be permitted.\"",
+    "ref": "90.5(B)"
+   },
+   {
+    "q": "What is the proper enforcement status of Informational Notes in the NEC?",
+    "o": [
+     "They are fully mandatory and enforceable by the AHJ.",
+     "They are informational only and are not enforceable as requirements of the code.",
+     "They become mandatory if they reference an NFPA standard.",
+     "They apply only to commercial and industrial installations."
+    ],
+    "a": 1,
+    "ex": "Informational notes are for information only. They are not enforceable as requirements of the Code.",
+    "ref": "90.5(C)"
+   },
+   {
+    "q": "How should table footnotes be interpreted regarding their enforceability within the NEC?",
+    "o": [
+     "Table footnotes are nonmandatory informational notes.",
+     "Table footnotes are part of the tables, are necessary for proper use of the tables, and therefore are mandatory and enforceable.",
+     "Table footnotes are advisory guidelines published by testing laboratories.",
+     "Table footnotes apply only when converted to metric units."
+    ],
+    "a": 1,
+    "ex": "Table footnotes are part of the table and are necessary for its proper use. They are mandatory and enforceable, unlike informational notes.",
+    "ref": "90.5(D)"
+   },
+   {
+    "q": "What manual governs the format and language used in drafting the National Electrical Code?",
+    "o": [
+     "The Chicago Manual of Style",
+     "The NEC Style Manual published by NFPA",
+     "ANSI/IEEE Standard 100",
+     "The Federal Register Style Guidelines"
+    ],
+    "a": 1,
+    "ex": "The NEC Style Manual, published by NFPA, governs the format and language used in drafting the Code.",
+    "ref": "90.6"
+   },
+   {
+    "q": "Where are the formal interpretation procedures for promoting uniformity in application and interpretation of the NEC found?",
+    "o": [
+     "In the Regulations Governing the Development of NFPA Standards",
+     "In Chapter 9, Table 1 of the NEC handbook",
+     "In local municipal zoning bylaws",
+     "In the National Electrical Safety Code (NESC) general rules"
+    ],
+    "a": 0,
+    "ex": "Formal interpretation procedures are found in the Regulations Governing the Development of NFPA Standards.",
+    "ref": "90.6"
+   },
+   {
+    "q": "According to Section 90.7, what provides the basis for approval of specific items of equipment and materials referred to in the code?",
+    "o": [
+     "Verbal manufacturer guarantees provided at the point of sale",
+     "Examinations for safety made under standard conditions by organizations properly equipped and qualified for experimental testing and factory inspections",
+     "On-site hydrostatic pressure testing conducted by the electrical apprentice",
+     "Contractor self-certification logs maintained in the job binder"
+    ],
+    "a": 1,
+    "ex": "Examinations for safety made under standard conditions by organizations properly equipped and qualified for testing and factory inspections provide a basis for approval of equipment and materials.",
+    "ref": "90.7"
+   },
+   {
+    "q": "What does Section 90.7 state regarding factory-installed internal wiring or equipment construction at the time of installation?",
+    "o": [
+     "It must be completely torn down, inspected, and re-wired on-site by the local inspector.",
+     "It need not be inspected at the time of installation (except to detect alterations or damage) if the equipment has been listed by a qualified electrical testing laboratory.",
+     "It is subject to mandatory destructive physical testing by the AHJ.",
+     "It is regulated exclusively by OSHA safety bulletins."
+    ],
+    "a": 1,
+    "ex": "Factory-installed internal wiring or equipment construction need not be inspected at installation, except to detect alterations or damage, if the equipment is listed by a qualified electrical testing laboratory that is inspecting the product.",
+    "ref": "90.7"
+   },
+   {
+    "q": "Which standard provides requirements for the qualification and competence of third-party field evaluation bodies performing evaluations on electrical products?",
+    "o": [
+     "NFPA 790",
+     "NFPA 791",
+     "NFPA 110",
+     "UL 514B"
+    ],
+    "a": 0,
+    "ex": "NFPA 790, Standard for Competency of Third-Party Field Evaluation Bodies, covers qualification and competence of field evaluation bodies. NFPA 791 covers the evaluation procedures.",
+    "ref": "90.7 Info Note"
+   },
+   {
+    "q": "What standard covers recommended procedures for evaluating unlabeled electrical equipment for compliance with nationally recognized standards and AHJ requirements?",
+    "o": [
+     "NFPA 790",
+     "NFPA 791",
+     "UL 6",
+     "IEEE 1016"
+    ],
+    "a": 1,
+    "ex": "NFPA 791, Recommended Practice and Procedures for Unlabeled Electrical Equipment Evaluation, covers evaluating unlabeled equipment.",
+    "ref": "90.7 Info Note"
+   },
+   {
+    "q": "What is the primary planning intent behind Section 90.8(A) (Future Expansion and Convenience)?",
+    "o": [
+     "Ensuring that initial installations provide ample space in raceways, spare raceways, and additional spaces to accommodate future increases in power and communication circuits.",
+     "Restricting building owners from ever adding new branch circuits to existing panelboards.",
+     "Mandating that all raceways be constructed exclusively of rigid metal conduit.",
+     "Limiting commercial panelboard capacity to exactly 100 amps."
+    ],
+    "a": 0,
+    "ex": "Planning for future expansion means providing ample space in raceways, spare raceways, and additional spaces so future increases in the use of electricity and communications can be accommodated.",
+    "ref": "90.8(A)"
+   },
+   {
+    "q": "According to Section 90.8(B), why does the code restrict the number of circuits confined in a single enclosure?",
+    "o": [
+     "To reduce manufacturing costs for enclosure cabinet builders",
+     "To minimize the effects from a short circuit or ground fault within the enclosure",
+     "To simplify color-coding requirements for branch circuit conductors",
+     "To prevent wire bending radius violations in junction boxes"
+    ],
+    "a": 1,
+    "ex": "Limiting the number of circuits in a single enclosure minimizes the effects of a short circuit or ground fault in that enclosure.",
+    "ref": "90.8(B)"
+   },
+   {
+    "q": "In accordance with Section 90.9(B), how must dual systems of units appear throughout the NEC?",
+    "o": [
+     "Inch-pound units shall appear first, followed by SI units in parentheses.",
+     "SI units (metric) shall appear first, and inch-pound units shall immediately follow in parentheses.",
+     "Only metric units are permitted in all sections without exception.",
+     "Units may appear in any random order chosen by the publisher."
+    ],
+    "a": 1,
+    "ex": "Where dual units appear, SI (metric) units come first, with inch-pound units immediately following in parentheses.",
+    "ref": "90.9(B)"
+   },
+   {
+    "q": "What is the technical definition of a \"hard conversion\" under Section 90.9 Informational Note No. 1?",
+    "o": [
+     "A direct mathematical conversion involving a change in description without changing actual physical dimensions.",
+     "A change in dimensions or properties of an item into new sizes that might or might not be interchangeable with original sizes.",
+     "The conversion of metric trade sizes into decimal inches without rounding.",
+     "An approximation used exclusively for informational annexes."
+    ],
+    "a": 1,
+    "ex": "A hard conversion changes the dimensions or properties of an item into new sizes that may or may not be interchangeable with the original sizes. A soft conversion only changes the description.",
+    "ref": "90.9 Info Note No. 1"
+   },
+   {
+    "q": "Under Section 90.9(C), in which of the following cases is a \"soft conversion\" (retaining original inch-pound dimensions or industry trade size descriptions) explicitly permitted?",
+    "o": [
+     "Trade sizes where actual measured product size differs from nominal size",
+     "Extracted material from other standards where original context must not be compromised",
+     "Where industry practice is to express units in inch-pound units, or where a negative impact on safety would result",
+     "All of the above are correct permitted uses of soft conversion"
+    ],
+    "a": 3,
+    "ex": "Soft conversion is permitted for trade sizes whose nominal size differs from the actual size, for extracted material from other standards, and where industry practice uses inch-pound units or a negative impact on safety would result. All three apply.",
+    "ref": "90.9(C)"
+   }
+  ]
+ },
+ {
+  "id": "bb26-2",
+  "title": "2026 Brain Busters: Set 2",
+  "edition": "2026",
+  "topic": "Bonding, raceway fill, GFCI, load calculations, 10-ampere circuits, 2026 changes",
+  "questions": [
+   {
+    "q": "A 1200-ampere electrical service is supplied by three 600 kcmil THWN conductors in parallel per phase.\n\nWhat size main bonding jumper is required for the service?",
+    "o": [
+     "250 kcmil Cu",
+     "4/0 AWG Cu",
+     "2/0 AWG Cu",
+     "1/0 AWG Cu"
+    ],
+    "a": 0,
+    "ex": "Three 600 kcmil conductors in parallel give an equivalent area of 1,800 kcmil per phase. That is above the 1,100 kcmil limit of Table 250.102(C)(1), so the rule after the table applies: the bonding jumper must be at least 12.5% of the area of the ungrounded conductors. 1,800 x 0.125 = 225 kcmil, so the next standard size up is 250 kcmil Cu.",
+    "ref": "250.102(C)(1), Table 250.102(C)(1)",
+    "hint": "For parallel service conductors, determine the equivalent area first. If that equivalent area exceeds the table range, look for the rule that follows the table."
+   },
+   {
+    "q": "A multifamily dwelling project contains four dwelling units and is being calculated using the standard method.\n\nAccording to the applicable dwelling-unit demand factor, what percentage is applied to the portion of the general lighting, small-appliance, and laundry load remaining after the first 3,000 VA?",
+    "o": [
+     "35%",
+     "50%",
+     "43%",
+     "45%"
+    ],
+    "a": 0,
+    "ex": "The dwelling-unit lighting demand factors are: first 3,000 VA at 100%, 3,001 to 120,000 VA at 35%, and the remainder over 120,000 VA at 25%. The number of units does not change the percentage in this table.",
+    "ref": "Table 120.42 (formerly Table 220.42)",
+    "hint": "Look at the dwelling-unit demand factors rather than trying to invent a percentage from the number of units."
+   },
+   {
+    "q": "An electrician needs to install the following copper THHN/THWN-2 conductors in one raceway:\n- 8 x #2 AWG\n- 12 x #6 AWG\n- 10 x #10 AWG\n\nNo equipment grounding conductor is included, and the raceway is RMC.\n\nWhat is the minimum RMC trade size required?",
+    "o": [
+     "3 in.",
+     "2½ in.",
+     "3½ in.",
+     "3¼ in."
+    ],
+    "a": 1,
+    "ex": "Conductor areas (Chapter 9, Table 5, THHN): #2 = 0.1158 sq in., #6 = 0.0507, #10 = 0.0211. Total = 8(0.1158) + 12(0.0507) + 10(0.0211) = 0.9264 + 0.6084 + 0.2110 = 1.746 sq in. With more than two conductors the fill limit is 40%. RMC 2 in. allows about 1.36 sq in. (too small), and RMC 2½ in. allows about 1.95 sq in., so 2½ in. is the minimum. (There is no 3¼ in. trade size.)",
+    "ref": "Chapter 9 Notes, Table 1, Table 4 (RMC), Table 5",
+    "hint": "This is a mixed-conductor raceway-fill problem. Don't try to use one conductor size for the entire calculation."
+   },
+   {
+    "q": "A box with a flush-type cover is recessed in a noncombustible surface.\n\nWhat is the maximum permitted gap at the edge of the box before the gap must be repaired?",
+    "o": [
+     "1/16 in.",
+     "1/8 in.",
+     "1/4 in.",
+     "1/2 in."
+    ],
+    "a": 1,
+    "ex": "In walls or ceilings of concrete, tile, or other noncombustible material, a box may be set back no more than 6 mm (¼ in.) from the finished surface, and any gap at the edge of the box or fitting must be repaired so it is no greater than 3 mm (1/8 in.).",
+    "ref": "314.20, 314.21",
+    "hint": "The question asks for the maximum gap at the edge, not the permitted recess depth."
+   },
+   {
+    "q": "A pool pump motor is supplied directly by a branch circuit and is hardwired rather than connected by a receptacle.\n\nIs GFCI protection still required for the pool pump motor circuit?",
+    "o": [
+     "Yes, GFCI protection is required whether the pump is cord-and-plug connected or hardwired.",
+     "No, GFCI protection is required only when a receptacle is used.",
+     "No, hardwired pool motors are exempt from GFCI requirements.",
+     "Yes, but only when the motor is within 6 ft of the pool."
+    ],
+    "a": 0,
+    "ex": "Outlets supplying pool pump motors on 15 A or 20 A, 120 V through 240 V single-phase branch circuits require GFCI protection whether the motor is connected by a receptacle or by direct (hardwired) connection. The protection is for the circuit and motor, not just the receptacle.",
+    "ref": "680.21(C)",
+    "hint": "Don't let the word \"receptacle\" make you overlook what the GFCI requirement is actually protecting."
+   },
+   {
+    "q": "A cable tray contains 600-volt-rated MC cable and medium-voltage cable rated over 1,000 volts.\n\nIs a physical barrier automatically required between the two types of cable?",
+    "o": [
+     "Yes, a barrier is always required between all voltage classes.",
+     "No, the 600-volt-rated MC cable may be installed with the medium-voltage cable without a barrier under the applicable NEC conditions.",
+     "Yes, unless both cables have the same conductor size.",
+     "No, because cable tray installations never require separation."
+    ],
+    "a": 1,
+    "ex": "Cables rated 1,000 V or less and cables rated over 1,000 V generally need a solid fixed barrier between them in a cable tray. The Code makes an exception where Type MC cable is involved, so a barrier is not automatically required. It is not true that all voltage classes always need a barrier, and trays are not exempt from separation rules.",
+    "ref": "392.20(B)",
+    "hint": "Pay very close attention to the fact that the MC cable is specifically stated to be 600V rated and to the voltage rating of the other cable."
+   },
+   {
+    "q": "A tray cable is intended to leave the cable tray and make an exposed run to utilization equipment.\n\nWhich designation is important for this type of exposed run?",
+    "o": [
+     "Type NM",
+     "Type SE",
+     "Type TC-ER",
+     "Type UF"
+    ],
+    "a": 2,
+    "ex": "Type TC-ER (exposed run) is Type TC power and control tray cable that is also listed to UL 1277 for exposed runs, so it may leave the tray in an exposed run (limited to 6 ft in many cases) to utilization equipment when it meets the conditions of 336.10(7).",
+    "ref": "336.10, 336.2 (TC-ER)",
+    "hint": "Think about the \"-ER\" designation and UL 1277."
+   },
+   {
+    "q": "A 480-volt motor has its frame connected to the branch-circuit equipment grounding conductor. The installer also connects the motor frame to an equipotential bonding grid.\n\nWhich statement is most accurate?",
+    "o": [
+     "The additional bonding connection is prohibited because it creates circulating current.",
+     "The additional bonding connection may be permitted, but it does not replace the required equipment grounding conductor.",
+     "The connection is permitted only when the motor is GFCI protected.",
+     "The motor frame may be connected to the bonding grid instead of the equipment grounding conductor."
+    ],
+    "a": 1,
+    "ex": "Supplemental bonding to a grid is permitted for purposes such as equipotential bonding, but it does not take the place of the equipment grounding conductor. The EGC is required as the effective ground-fault current path back to the source.",
+    "ref": "250.4(A)(5), 250.122, 250.96",
+    "hint": "Separate the purpose of the required EGC from supplemental bonding."
+   },
+   {
+    "q": "A single-family dwelling has 2,000 square feet of floor area.\n\nUsing the 2026 NEC standard method, calculate the dwelling's general load consisting of:\n- General lighting\n- Two required small-appliance branch circuits\n- One laundry circuit\n\nWhat is the calculated demand load?",
+    "o": [
+     "4,925 VA",
+     "5,250 VA",
+     "6,300 VA",
+     "8,500 VA"
+    ],
+    "a": 0,
+    "ex": "General lighting: 2,000 sq ft x 2 VA = 4,000 VA (2026 feeder/service value). Small-appliance circuits: 2 x 1,500 = 3,000 VA. Laundry: 1,500 VA. Total = 8,500 VA. Demand: first 3,000 VA at 100% = 3,000, plus (8,500 - 3,000) x 35% = 1,925. 3,000 + 1,925 = 4,925 VA. (8,500 VA is the total before demand.)",
+    "ref": "120.41, 120.42, 120.14",
+    "hint": "Use the 2026 dwelling general-lighting value, add the required 1,500-VA loads, and then apply the applicable demand factor."
+   },
+   {
+    "q": "A single-phase, 240-volt motor has a table full-load current of 28 amperes. It is protected by an inverse-time circuit breaker for branch-circuit short-circuit and ground-fault protection.\n\nAssuming the calculated breaker size allows the motor to start, what is the maximum standard breaker size permitted?",
+    "o": [
+     "40 A",
+     "50 A",
+     "60 A",
+     "70 A"
+    ],
+    "a": 3,
+    "ex": "Table 430.52 allows an inverse-time breaker up to 250% of the full-load current. 28 A x 2.50 = 70 A, which is a standard size in 240.6(A), so the maximum is 70 A. Because the question says the motor will start, no increase is needed.",
+    "ref": "430.52(C)(1), Table 430.52, 240.6(A)",
+    "hint": "Start with Table 430.52 and the percentage permitted for an inverse-time circuit breaker."
+   },
+   {
+    "q": "A dwelling-unit kitchen has the two required 20-ampere small-appliance branch circuits.\n\nA 1,200-watt cord-and-plug-connected countertop microwave is plugged into one of those circuits.\n\nThe appliance listing and manufacturer's instructions do not require an individual branch circuit.\n\nDoes the 2026 NEC require this microwave to have an individual branch circuit?",
+    "o": [
+     "Yes. All microwaves require an individual branch circuit.",
+     "Yes. Any cord-and-plug appliance over 1,000 watts requires an individual circuit.",
+     "No. It may be supplied by a required 20-ampere small-appliance branch circuit unless another NEC requirement or the manufacturer's instructions require an individual circuit.",
+     "Yes. Small-appliance branch circuits may supply only countertop receptacles and nothing else."
+    ],
+    "a": 2,
+    "ex": "There is no blanket Code rule that a microwave, or any cord-and-plug appliance over 1,000 W, needs its own circuit. Cord-and-plug appliances may be plugged into a required small-appliance circuit unless the listing, the manufacturer's instructions, or another Code rule calls for an individual circuit.",
+    "ref": "210.11(C)(1), 210.23",
+    "hint": "The NEC does not create a blanket \"over 1,000 watts = dedicated circuit\" rule."
+   },
+   {
+    "q": "A dwelling-unit garage has a 125-volt, 20-ampere receptacle installed in the ceiling to supply a garage door opener.\n\nIs GFCI protection required?",
+    "o": [
+     "Yes, because the receptacle is a 125-volt, 15- or 20-ampere receptacle in a garage.",
+     "No, because the receptacle is mounted on the ceiling.",
+     "No, because it supplies a dedicated garage door opener.",
+     "Only if the receptacle is within 6 ft of a sink."
+    ],
+    "a": 0,
+    "ex": "GFCI protection applies to all 125 V through 250 V, 15 A and 20 A receptacles in dwelling-unit garages and accessory buildings. Ceiling mounting and a dedicated garage-door-opener load do not create an exception.",
+    "ref": "210.8(A)",
+    "hint": "The location of the receptacle matters more than the fact that it supplies a garage door opener."
+   },
+   {
+    "q": "The following conductors are installed in one RMC raceway:\n- 12 ungrounded #12 AWG THHN copper conductors\n- 1 grounded #12 AWG conductor\n- 1 equipment grounding conductor\n\nThe ambient temperature is 87°F.\n\nWhat is the minimum RMC trade size identified by the applicable calculation?",
+    "o": [
+     "½ in.",
+     "¾ in.",
+     "1 in.",
+     "1¼ in."
+    ],
+    "a": 1,
+    "ex": "All 14 conductors count for conduit fill: #12 THHN = 0.0133 sq in. each, so 14 x 0.0133 = 0.186 sq in. At 40% fill, RMC ½ in. allows about 0.125 sq in. (too small) and RMC ¾ in. allows about 0.22 sq in., so ¾ in. is the minimum. Ampacity adjustment is a separate issue: with 12 or more current-carrying conductors, the adjustment factor (50% for 10-20 conductors) must also be applied.",
+    "ref": "Chapter 9 Table 1, Table 4 (RMC), Table 5; 310.15(C)(1)",
+    "hint": "Don't stop at raceway fill. The conductor count also raises an ampacity-adjustment question."
+   },
+   {
+    "q": "A 120/240-volt, single-phase dwelling service is being calculated using the 2026 NEC.\n\nThe dwelling general load consists of:\n- General lighting = 3,000 VA\n- Three small-appliance circuits = 3 x 1,500 VA\n- One laundry circuit = 1,500 VA\n- Dryer = 5,000 VA\n- Range = 8,000 VA\n\nUsing the applicable standard-method demand factors, what is the minimum calculated service load before converting to amperes?",
+    "o": [
+     "16,500 VA",
+     "18,500 VA",
+     "20,000 VA",
+     "23,000 VA"
+    ],
+    "a": 1,
+    "ex": "General load: 3,000 + 4,500 + 1,500 = 9,000 VA. Demand: first 3,000 at 100% = 3,000, plus 6,000 x 35% = 2,100, for 5,100 VA. Dryer (5,000 VA minimum, Table 120.54, 1 dryer at 100%) = 5,000 VA. 8 kW range (Table 120.55, Column C) = 8,000 VA. Sum = 5,100 + 5,000 + 8,000 = 18,100 VA. The closest listed answer is 18,500 VA.",
+    "ref": "120.41, Table 120.42, Table 120.54, Table 120.55",
+    "hint": "Apply the dwelling demand factor to the general load first. Then handle the dryer and range according to their applicable rules."
+   },
+   {
+    "q": "A feeder supplies two motor-operated loads:\n- 30 A air compressor\n- 24 A dust collector\n\nThe equipment is listed and designed so only one load can operate at a time.\n\nAccording to the 2026 NEC, what is the minimum calculated load for this feeder?",
+    "o": [
+     "30 A",
+     "37.5 A",
+     "54 A",
+     "67.5 A"
+    ],
+    "a": 1,
+    "ex": "Noncoincident loads: only the larger load is included, so the 24 A dust collector is omitted. The remaining load is a motor, and the motor rule requires the largest motor at 125%: 30 A x 1.25 = 37.5 A. (54 A is the simple sum of both loads, and 67.5 A is that sum at 125%.)",
+    "ref": "120.7 (noncoincident loads), 430.24",
+    "hint": "First recognize that the loads are noncoincident. Then determine how the motor load is treated under the applicable motor rule."
+   },
+   {
+    "q": "A 120/240-volt dwelling service uses two 8-ft ground rods driven 6 ft apart. A grounding electrode conductor runs from the service equipment to the first rod and then to the second rod.\n\nThe measured resistance of the first rod to earth is 38 ohms.\n\nAccording to the applicable grounding-electrode requirements, what is required?",
+    "o": [
+     "No additional action is required because two rods are already installed.",
+     "A supplemental grounding electrode is required because the resistance exceeds 25 ohms.",
+     "The rods must be replaced because ground rods cannot be installed in pairs.",
+     "The grounding electrode conductor must be increased to reduce the rod resistance."
+    ],
+    "a": 0,
+    "ex": "A single rod that measures more than 25 ohms must be supplemented by an additional electrode. Here the second rod is that additional electrode, and it is installed at least 6 ft from the first, so the requirement is already satisfied. Conductor size does not lower earth resistance.",
+    "ref": "250.53(A)(2), 250.53(A)(3)",
+    "hint": "Pay attention to the rule concerning a single rod's resistance to earth and the exception involving the installation of a second electrode."
+   },
+   {
+    "q": "A restaurant feeder supplies the following kitchen equipment:\n- Electric range\n- Deep fryer\n- Ice machine\n- Dishwasher\n\nUnder 2026 NEC Article 120.56, which statement is most accurate concerning commercial kitchen demand factors?",
+    "o": [
+     "Only electric cooking appliances qualify.",
+     "Only cooking appliances and dishwashers qualify.",
+     "The ice machine and dishwasher are automatically excluded.",
+     "None of the listed items is automatically excluded solely by its name; the applicable requirements of 120.56 determine what qualifying kitchen equipment may be included."
+    ],
+    "a": 3,
+    "ex": "Section 120.56 lets you apply the kitchen-equipment demand factors to commercial electric cooking equipment, dishwasher booster heaters, water heaters (now including instantaneous water heaters), and other qualifying kitchen equipment. Equipment is not excluded just because of its name, and space heating, ventilation, and air conditioning are not included.",
+    "ref": "120.56, Table 120.56",
+    "hint": "Don't answer based only on the equipment's name. The important phrase is the Code's treatment of qualifying kitchen equipment."
+   },
+   {
+    "q": "A restaurant has the following kitchen equipment connected to a feeder:\n- Electric range = 12 kW\n- Deep fryer = 8 kW\n- Griddle = 10 kW\n- Convection oven = 15 kW\n\nUsing the applicable 2026 NEC commercial kitchen demand factors, what is the calculated demand load?",
+    "o": [
+     "33.75 kW",
+     "36.00 kW",
+     "40.50 kW",
+     "45.00 kW"
+    ],
+    "a": 1,
+    "ex": "Connected load: 12 + 8 + 10 + 15 = 45 kW. Table 120.56 gives 100% for 1-2 units, 90% for 3, 80% for 4, 70% for 5, and 65% for 6 or more. Four units = 80%: 45 x 0.80 = 36.00 kW. The result may never be less than the sum of the two largest loads (15 + 12 = 27 kW), so 36 kW stands.",
+    "ref": "Table 120.56",
+    "hint": "Don't simply total the nameplate ratings. Determine the applicable commercial-kitchen demand factor."
+   },
+   {
+    "q": "A hermetic refrigerant motor-compressor has a nameplate-rated load current and/or branch-circuit selection current marked on its nameplate.\n\nWhen determining the ampere rating of the hermetic refrigerant motor-compressor itself, which percentage is required to be applied to the nameplate current or branch-circuit selection current?",
+    "o": [
+     "125%",
+     "150%",
+     "110%",
+     "100%"
+    ],
+    "a": 3,
+    "ex": "The ampere rating of the motor-compressor itself is the marked rated-load current or branch-circuit selection current, used at 100% with no multiplier. Percentages come later for other purposes: 125% for branch-circuit conductors, 115% for the disconnecting means, and a higher percentage for short-circuit and ground-fault protection.",
+    "ref": "440.6, 440.12, 440.32",
+    "hint": "Be careful about what the question is asking. Don't automatically apply the 125% rule used for branch-circuit conductor sizing."
+   },
+   {
+    "q": "A 5 HP, 230-volt, single-phase motor is rated for continuous duty and has a service factor of 1.15. The motor nameplate indicates a full-load current of 22 amperes.\n\nThe branch-circuit conductors are copper THHN, and the terminals are rated 75°C.\n\nWhat are the minimum branch-circuit conductor size and maximum initial overload setting permitted under 430.32(A)(1)?",
+    "o": [
+     "#12 AWG Cu THHN and 25.3 A",
+     "#10 AWG Cu THHN and 27.5 A",
+     "#10 AWG Cu THHN and 35 A",
+     "#8 AWG Cu THHN and 27.5 A"
+    ],
+    "a": 1,
+    "ex": "Conductors use the Table 430.248 FLC: a 5 HP, 230 V single-phase motor is 28 A. 28 A x 125% = 35 A, which is #10 AWG Cu at 75°C. The overload uses the nameplate: service factor of 1.15 or more allows 125%, so 22 A x 1.25 = 27.5 A.",
+    "ref": "430.6(A)(1), Table 430.248, 430.22, 430.32(A)(1)",
+    "hint": "Don't use the motor nameplate current alone to size the branch-circuit conductors."
+   },
+   {
+    "q": "The 2026 NEC recognizes 10-ampere branch circuits.\n\nWhich application is permitted under the specific 2026 branch-circuit rules?",
+    "o": [
+     "General-purpose receptacle outlets throughout a dwelling",
+     "Any receptacle circuit where the calculated load is less than 10 amperes",
+     "Lighting outlets and certain dwelling-unit exhaust fans installed on bathroom or laundry-room lighting circuits",
+     "Any circuit supplying LED lighting and receptacle outlets"
+    ],
+    "a": 2,
+    "ex": "Section 210.23(A) limits 10-ampere branch circuits to lighting outlets and dwelling-unit exhaust fans on bathroom or laundry-room lighting circuits. Receptacle outlets are not permitted on them.",
+    "ref": "210.23(A)",
+    "hint": "The 2026 change is intentionally narrow. A 10-ampere circuit is not a replacement for an ordinary 15- or 20-ampere general-purpose branch circuit."
+   },
+   {
+    "q": "An electrical conductor has been subjected to severe overheating. Inspection determines that the conductor insulation has actually been damaged.\n\nAn electrician proposes wrapping the damaged area with electrical tape and returning the conductor to service.\n\nAccording to the 2026 NEC provisions concerning damaged wiring methods and conductors, which statement is correct?",
+    "o": [
+     "The conductor may remain in service if the tape restores the insulation thickness.",
+     "The conductor may remain in service if a GFCI protects the circuit.",
+     "The conductor is considered no longer suitable for continued use and must be replaced.",
+     "The conductor may remain in service if less than 6 inches of insulation is damaged."
+    ],
+    "a": 2,
+    "ex": "Under the 2026 rule on damaged conductors, once insulation damage from overheating is confirmed, the conductor is no longer suitable and must be replaced. Taping or patching the damaged area is not an accepted repair, and GFCI protection or a short damaged length does not change that.",
+    "ref": "300.4(C)",
+    "hint": "The key distinction is between a superficial mark and actual damage."
+   },
+   {
+    "q": "A single-family dwelling has 2,400 square feet of floor area, calculated from the outside dimensions and excluding open porches, garages, and unfinished spaces.\n\nUnder the 2026 NEC, which pair of values is correct when determining the minimum number of branch circuits and when performing the standard feeder/service load calculation?",
+    "o": [
+     "2 VA/ft² for both",
+     "3 VA/ft² for both",
+     "2 VA/ft² for branch circuits and 3 VA/ft² for feeder/service",
+     "3 VA/ft² for branch circuits and 2 VA/ft² for feeder/service"
+    ],
+    "a": 3,
+    "ex": "2026 split the two values. The minimum number of branch circuits is still figured at 3 VA/ft² (new 120.13 with 210.11(A)): 2,400 x 3 = 7,200 VA. The feeder/service general lighting and general-use receptacle load is now 2 VA/ft² (120.41): 2,400 x 2 = 4,800 VA.",
+    "ref": "120.13, 120.41, 210.11(A)",
+    "hint": "The 2026 NEC did not eliminate the 3 VA/ft² value. Ask yourself what calculation you're performing."
+   },
+   {
+    "q": "An electrician is installing raceways or cable assemblies above a suspended ceiling.\n\nThe electrician proposes attaching the wiring directly to the existing wires that support the suspended-ceiling grid.\n\nAccording to the 2026 NEC, which statement is correct?",
+    "o": [
+     "The wiring may be attached if it is lightweight.",
+     "The wiring may be attached if the ceiling-support wires are secured at both ends.",
+     "Wiring cannot be secured to or supported by the ceiling grid system or its support wires, although independent support wires may be permitted when installed in accordance with the NEC.",
+     "Wiring above a suspended ceiling must always be supported exclusively by threaded rod connected directly to the building structure."
+    ],
+    "a": 2,
+    "ex": "Wiring methods may not be supported by or secured to the ceiling grid or its support wires. Independent support wires, identified for the purpose and attached to the building structure, are permitted when installed per the NEC. Threaded rod is one option, not the only one.",
+    "ref": "300.11(A)",
+    "hint": "Don't confuse the ceiling-grid support wires with properly installed independent support wires."
+   },
+   {
+    "q": "A 2026 NEC exam question gives you a large amount of information about an electrical installation, including conductor types, equipment ratings, environmental conditions, and installation details.\n\nAfter reading the question carefully, you determine that only one of those facts is actually necessary to answer the question being asked.\n\nWhat is the best exam-preparation approach?",
+    "o": [
+     "Use every fact provided because exam questions never include unnecessary information.",
+     "Memorize the answer from a previous practice test rather than rechecking the NEC.",
+     "Identify exactly what the question is asking, determine the minimum Code requirement, and eliminate information that is irrelevant to the question.",
+     "Choose the answer with the largest numerical value because exam questions usually favor the most conservative option."
+    ],
+    "a": 2,
+    "ex": "Read the question, work out exactly what it asks, find the specific Code rule, and set aside facts that do not affect the answer. Extra information is a common exam distraction, and answers should always be verified in the Code book rather than memorized.",
+    "ref": "Exam strategy",
+    "hint": "This is the \"misdirection\" trap. Read, dissect, verify. Don't let extra information pull you away from the actual question."
+   }
+  ]
+ },
+ {
+  "id": "ch4-445-495",
+  "title": "Generators to High-Voltage Equipment",
+  "edition": "2026",
+  "topic": "Articles 445 to 495: generators, transformers, phase converters, capacitors, reactors, batteries, 1000 V and up",
+  "questions": [
+   {
+    "q": "Stationary generators rated at what voltage or less, used in emergency or standby systems, must be listed unless custom-manufactured or field-labeled?",
+    "o": [
+     "277 volts",
+     "600 volts",
+     "1000 volts",
+     "1500 volts"
+    ],
+    "a": 1,
+    "ex": "Stationary generators rated 600 volts or less, including those used for emergency or standby service, must be listed unless they are custom-manufactured or field-labeled.",
+    "ref": "445.6",
+    "hint": "Check NEC Section 445.1 for the voltage scope threshold for stationary generator listing."
+   },
+   {
+    "q": "What must manufacturers indicate on a generator nameplate regarding the system neutral?",
+    "o": [
+     "The exact grounding electrode conductor size required",
+     "Whether the generator neutral is bonded to its frame",
+     "The internal winding resistance in ohms",
+     "The maximum fault clearing time in milliseconds"
+    ],
+    "a": 1,
+    "ex": "The nameplate must state whether the generator's neutral is bonded to the frame. This tells installers whether the generator is a separately derived system or not.",
+    "ref": "445.11(A)",
+    "hint": "Review NEC Section 445.11(A) regarding required nameplate markings for neutrals."
+   },
+   {
+    "q": "Portable generators larger than what kW rating, along with all stationary generators, must be marked with subtransient, transient, synchronous, and zero-sequence reactances?",
+    "o": [
+     "5 kW",
+     "10 kW",
+     "15 kW",
+     "25 kW"
+    ],
+    "a": 2,
+    "ex": "Portable generators rated more than 15 kW and all stationary generators must be marked with the four reactance values, which are needed for fault-current and coordination studies.",
+    "ref": "445.11(B)",
+    "hint": "Check NEC Section 445.11(B) for the portable generator kW reactance marking threshold."
+   },
+   {
+    "q": "Where no overcurrent protective device is provided on a generator output, conductors feeding the first distribution device must have an ampacity of not less than what percentage of the generator's nameplate current rating?",
+    "o": [
+     "100%",
+     "115%",
+     "125%",
+     "135%"
+    ],
+    "a": 1,
+    "ex": "Generator output conductors must have an ampacity of at least 115% of the nameplate current rating, unless the generator's design prevents overload.",
+    "ref": "445.13",
+    "hint": "Refer to NEC Section 445.13 for generator output conductor ampacity multipliers."
+   },
+   {
+    "q": "Generators require one or more disconnecting means that simultaneously open all ungrounded conductors and must be lockable open in accordance with which section?",
+    "o": [
+     "Article 110.25",
+     "Article 240.12",
+     "Article 430.75",
+     "Article 500.8"
+    ],
+    "a": 0,
+    "ex": "Generator disconnects must open all ungrounded conductors at once and be lockable in the open position per 110.25.",
+    "ref": "445.18, 110.25",
+    "hint": "Check NEC Section 445.18 for generator disconnecting means locking requirements."
+   },
+   {
+    "q": "For generators greater than 15 kW (other than one- and two-family dwellings), where must a readily accessible remote emergency shutdown device be located?",
+    "o": [
+     "Inside the main electrical control room only",
+     "Outside the equipment room or on the enclosure exterior",
+     "Directly adjacent to the utility revenue meter",
+     "Within 6 feet of the fuel storage tank"
+    ],
+    "a": 1,
+    "ex": "For generators over 15 kW (not in one- and two-family dwellings), a readily accessible shutdown device must be located outside the equipment room or generator enclosure so responders can stop the prime mover.",
+    "ref": "445.19",
+    "hint": "Review NEC Section 445.19 for commercial prime mover emergency shutdown placement."
+   },
+   {
+    "q": "For one- and two-family dwellings, where must the emergency generator shutdown device be located?",
+    "o": [
+     "In the primary living area",
+     "Outside the dwelling unit at a readily accessible location",
+     "Inside the main electrical panel board",
+     "Not required for residential generators"
+    ],
+    "a": 1,
+    "ex": "For one- and two-family dwellings, the emergency shutdown device must be outside the dwelling unit at a readily accessible location.",
+    "ref": "445.19",
+    "hint": "Check NEC Section 445.19 dwelling provisions."
+   },
+   {
+    "q": "Live parts of generators operating at more than what voltage ac or dc to ground must be guarded against accidental contact by unqualified persons?",
+    "o": [
+     "24 volts ac / 30 volts dc",
+     "50 volts ac / 60 volts dc",
+     "100 volts ac / 120 volts dc",
+     "1000 volts ac / 1500 volts dc"
+    ],
+    "a": 1,
+    "ex": "Live parts operating at more than 50 volts ac or 60 volts dc to ground must be guarded where accessible to unqualified persons.",
+    "ref": "445.14",
+    "hint": "Refer to NEC Section 445.14 for live parts guarding thresholds."
+   },
+   {
+    "q": "For unbonded portable generators rated 15 kW or smaller with 125V and 125/250V outlets, which receptacles require listed GFCI protection for personnel?",
+    "o": [
+     "Only 250V twist-lock receptacles",
+     "All 125V, 15- and 20-ampere receptacle outlets",
+     "Only outdoor receptacles exposed to weather",
+     "Receptacles are not required to have GFCI protection if bonded"
+    ],
+    "a": 1,
+    "ex": "Portable generators of 15 kW or less must provide listed GFCI protection for personnel on all 125-volt, 15- and 20-ampere receptacle outlets. The exception is where the neutral is bonded to the frame.",
+    "ref": "445.20",
+    "hint": "Check NEC Section 445.20 for portable generator GFCI protection rules."
+   },
+   {
+    "q": "Constant-voltage generators must be protected from overload by inherent design, circuit breakers, fuses, protective relays, or:",
+    "o": [
+     "Thermal magnetic motor starters",
+     "Other identified overcurrent protection means",
+     "Current-limiting reactors only",
+     "Ground-fault sensing isolation switches"
+    ],
+    "a": 1,
+    "ex": "The Code lists inherent design, circuit breakers, fuses, protective relays, or other identified overcurrent protection means as acceptable overload protection for constant-voltage generators.",
+    "ref": "445.12",
+    "hint": "Review NEC Section 445.12 for constant-voltage overload protection options."
+   },
+   {
+    "q": "When a generator's neutral bonding configuration is modified in the field, what is required?",
+    "o": [
+     "An AHJ inspection within 30 days",
+     "Updated labels indicating separately derived or non-separately derived status",
+     "Recertification by a Nationally Recognized Testing Laboratory (NRTL)",
+     "Replacement of the entire nameplate assembly"
+    ],
+    "a": 1,
+    "ex": "If the neutral bonding is changed in the field, the generator must be relabeled to show whether it is now separately derived or non-separately derived.",
+    "ref": "445.11(A)",
+    "hint": "Check NEC Section 445.11(A) for field modification labeling mandates."
+   },
+   {
+    "q": "According to NEC Insights under Section 450.5, what is the primary function of transformer secondary OCPDs?",
+    "o": [
+     "To protect the primary supply feeder conductors",
+     "To prevent the transformer and secondary conductors from being overloaded",
+     "To provide short-circuit protection for utility transformers",
+     "To clear high-impedance ground faults on the primary winding"
+    ],
+    "a": 1,
+    "ex": "Secondary overcurrent protection exists mainly to keep the transformer and its secondary conductors from being overloaded.",
+    "ref": "Article 450 (protection of transformers)",
+    "hint": "Review NEC Section 450.5 background and safety intent."
+   },
+   {
+    "q": "Why is an OCPD strictly prohibited in series with the shunt winding of an autotransformer under Section 450.6(B)?",
+    "o": [
+     "It causes excessive thermal heating under no-load conditions.",
+     "Opening it under load can cause dangerous overvoltages through voltage feedback.",
+     "It interferes with the required equipment grounding jumper.",
+     "Shunt windings are permanently fused by the manufacturer."
+    ],
+    "a": 1,
+    "ex": "If a protective device in series with the shunt winding opens while the transformer is loaded, voltage feedback through the series winding can cause dangerous overvoltages.",
+    "ref": "450.6(B)",
+    "hint": "Check NEC Section 450.6(B) regarding voltage feedback hazards."
+   },
+   {
+    "q": "Under standard conditions, what is the minimum fire-resistance rating required for the walls and roofs of transformer vaults?",
+    "o": [
+     "1 hour",
+     "2 hours",
+     "3 hours",
+     "4 hours"
+    ],
+    "a": 2,
+    "ex": "Transformer vault walls and roofs must have a minimum 3-hour fire-resistance rating under standard conditions. Reduced ratings apply only where specific protection such as automatic sprinklers is provided.",
+    "ref": "450.42",
+    "hint": "Review NEC Section 450.42 for equipment and transformer vault fire ratings."
+   },
+   {
+    "q": "Individual dry-type transformers rated at more than what kVA rating must be installed in a fire-resistant transformer room having a minimum 1-hour fire rating (unless specific exceptions apply)?",
+    "o": [
+     "50 kVA",
+     "75 kVA",
+     "112½ kVA",
+     "150 kVA"
+    ],
+    "a": 2,
+    "ex": "Dry-type transformers rated over 112½ kVA installed indoors must be in a fire-resistant room with a minimum 1-hour fire rating, unless an exception such as 80°C-rise insulation with separation applies.",
+    "ref": "450.21(B)",
+    "hint": "Check NEC Section 450.21(B) rating thresholds for indoor dry-type transformers."
+   },
+   {
+    "q": "Oil-insulated transformers installed indoors generally require installation in a vault, with an exception for units not exceeding what total capacity in fire-resistant structures (Exception No. 2)?",
+    "o": [
+     "10 kVA",
+     "75 kVA",
+     "112½ kVA",
+     "500 kVA"
+    ],
+    "a": 2,
+    "ex": "Exception No. 2 allows indoor oil-insulated transformers with a total capacity not over 112½ kVA to be installed in a vault of reinforced concrete at least 100 mm (4 in.) thick.",
+    "ref": "450.26 Exception No. 2",
+    "hint": "Review NEC Section 450.26 Exception No. 2."
+   },
+   {
+    "q": "Where secondary overcurrent protection is required for transformers rated over 1000 volts, what is the maximum number of circuit breakers or sets of fuses permitted to be grouped in one location?",
+    "o": [
+     "Not more than 3",
+     "Not more than 4",
+     "Not more than 6",
+     "Not more than 12"
+    ],
+    "a": 2,
+    "ex": "When secondary protection is provided by multiple devices, they may be grouped in one location, with no more than six circuit breakers or sets of fuses.",
+    "ref": "Table 450.3(A) notes",
+    "hint": "Check NEC Table 450.5(A) Note 2 / Table 450.3(A) grouping limits."
+   },
+   {
+    "q": "Voltage (potential) transformers installed indoors or enclosed shall be protected with:",
+    "o": [
+     "Thermal overload relays",
+     "Primary fuses",
+     "Ground-fault interrupters",
+     "Current-limiting reactors"
+    ],
+    "a": 1,
+    "ex": "Voltage (potential) transformers installed indoors or enclosed must be protected with primary fuses.",
+    "ref": "450.3(C)",
+    "hint": "Refer to NEC Section 450.5(C) for potential transformer protection."
+   },
+   {
+    "q": "Zigzag-connected grounding autotransformers shall not be installed on which side of any system grounding connection?",
+    "o": [
+     "Line side",
+     "Load side",
+     "Neutral bus side",
+     "Secondary termination side"
+    ],
+    "a": 1,
+    "ex": "A zigzag grounding autotransformer may not be installed on the load side of any system grounding connection, including a corner-grounded delta transformer connection.",
+    "ref": "450.5",
+    "hint": "Check NEC Section 450.7 for grounding autotransformer connection rules."
+   },
+   {
+    "q": "Where secondary ties are used in network distribution systems, what special type of high-interrupting-capacity fuse is commonly used to protect the tie conductors against short circuits?",
+    "o": [
+     "Dual-element time-delay fuse",
+     "Current limiter",
+     "Semiconductor rectifier fuse",
+     "Glass cartridge fuse"
+    ],
+    "a": 1,
+    "ex": "Current limiters are the high-interrupting-capacity devices used to protect network secondary ties against short circuits.",
+    "ref": "450.3 / 450.8",
+    "hint": "Review NEC Section 450.8(A)(3)."
+   },
+   {
+    "q": "What must be clearly marked on a transformer regarding ventilation and top surfaces?",
+    "o": [
+     "Maximum operating ambient temperature",
+     "Required clearances, and horizontal readily accessible top surfaces must be marked to prohibit storage",
+     "Total internal copper weight and core loss in watts",
+     "Recommended annual maintenance schedule"
+    ],
+    "a": 1,
+    "ex": "Transformers with ventilating openings must be marked with the required clearances. Readily accessible horizontal top surfaces must be marked to prohibit storage.",
+    "ref": "450.11(C)",
+    "hint": "Check NEC Section 450.11(C)."
+   },
+   {
+    "q": "Dry-type transformers rated 1000 volts, nominal, or less and not exceeding what kVA rating are permitted in hollow spaces of buildings not permanently closed in by structure?",
+    "o": [
+     "25 kVA",
+     "50 kVA",
+     "75 kVA",
+     "112½ kVA"
+    ],
+    "a": 1,
+    "ex": "Dry-type transformers of 1000 volts or less and not over 50 kVA are permitted in hollow spaces, such as above a suspended ceiling, that are not permanently closed in by the building structure, provided ventilation and access are maintained.",
+    "ref": "450.13(B)",
+    "hint": "Review NEC Section 450.15(B)."
+   },
+   {
+    "q": "Personnel doors leading into transformer vaults shall be capable of opening not less than 90 degrees in the direction of egress and be equipped with:",
+    "o": [
+     "Standard deadbolt locks",
+     "Listed fire exit hardware",
+     "Magnetic holding catches",
+     "Automatic sliding closures"
+    ],
+    "a": 1,
+    "ex": "Personnel doors must swing out at least 90 degrees and be equipped with listed panic hardware or fire exit hardware so someone inside can always get out.",
+    "ref": "450.43(C)",
+    "hint": "Check NEC Section 450.43(C) egress door requirements."
+   },
+   {
+    "q": "What does the NEC explicitly state regarding reconditioned phase converters under Section 455.3?",
+    "o": [
+     "They are permitted if tested and certified by a Nationally Recognized Testing Laboratory (NRTL).",
+     "They shall not be installed.",
+     "They are permitted only for agricultural and rural applications.",
+     "They require a special AHJ field evaluation label."
+    ],
+    "a": 1,
+    "ex": "Reconditioned phase converters are not permitted. They shall not be installed.",
+    "ref": "455.3",
+    "hint": "Check NEC Section 455.3 for the reconditioned phase converter ban."
+   },
+   {
+    "q": "When supplying variable loads from a phase converter, what is the minimum ampacity required for single-phase supply conductors based on nameplate input full-load amperes?",
+    "o": [
+     "100%",
+     "115%",
+     "125%",
+     "135%"
+    ],
+    "a": 2,
+    "ex": "For variable loads, single-phase supply conductors must have an ampacity not less than 125% of the phase converter's nameplate single-phase input full-load amperes. For fixed loads the percentage is different.",
+    "ref": "455.6(A)(1)",
+    "hint": "Review NEC Section 455.6(A)(1)."
+   },
+   {
+    "q": "How must manufactured phase conductors created by a phase converter be identified?",
+    "o": [
+     "Colored solid orange throughout the premises",
+     "With a distinctive marking consistent throughout the system and premises in all accessible locations",
+     "Tagged with yellow warning tape every 50 feet",
+     "Left unmarked if inside a locked panelboard"
+    ],
+    "a": 1,
+    "ex": "The manufactured phase must be identified by a distinctive marking that is used consistently throughout the system and premises, in all accessible locations.",
+    "ref": "455.6(B)",
+    "hint": "Check NEC Section 455.6(B)."
+   },
+   {
+    "q": "Where single-phase loads are connected on the load side of a phase converter, where are they strictly prohibited from being connected?",
+    "o": [
+     "To the grounded neutral conductor",
+     "To the equipment grounding conductor",
+     "To the manufactured phase",
+     "To the primary input terminals"
+    ],
+    "a": 2,
+    "ex": "Single-phase loads on the load side of a phase converter must not be connected to the manufactured phase, because that phase can have a different voltage and wave shape.",
+    "ref": "455.9",
+    "hint": "Review NEC Section 455.9."
+   },
+   {
+    "q": "The disconnecting means for a phase converter shall be readily accessible and located:",
+    "o": [
+     "Within sight from the phase converter",
+     "Outdoors adjacent to the utility meter",
+     "Within 50 feet of the main service panel",
+     "Inside a dedicated control room"
+    ],
+    "a": 0,
+    "ex": "The disconnecting means for a phase converter must be readily accessible and located within sight of the phase converter.",
+    "ref": "455.8(A)",
+    "hint": "Check NEC Section 455.8(A)."
+   },
+   {
+    "q": "The ampere rating of a phase converter disconnecting means shall not be less than what percentage of the rated maximum single-phase input full-load amperes?",
+    "o": [
+     "100%",
+     "115%",
+     "125%",
+     "135%"
+    ],
+    "a": 1,
+    "ex": "The disconnecting means must be rated at not less than 115% of the converter's rated maximum single-phase input full-load amperes.",
+    "ref": "455.8(C)",
+    "hint": "Review NEC Section 455.8(C)."
+   },
+   {
+    "q": "What does Section 455.21 mandate regarding power delivery in rotary phase converter systems?",
+    "o": [
+     "Power must be supplied simultaneously to the converter and utilization equipment.",
+     "Power to utilization equipment shall not be supplied until the rotary-phase converter has been started.",
+     "Utilization equipment must start 5 seconds prior to rotary converter engagement.",
+     "Manual starting switches are prohibited for rotary converters."
+    ],
+    "a": 1,
+    "ex": "The rotary phase converter must be started first. Power cannot be supplied to the utilization equipment until the converter is running.",
+    "ref": "455.21",
+    "hint": "Check NEC Section 455.21."
+   },
+   {
+    "q": "Utilization equipment supplied by a rotary-phase converter must be controlled so that power is automatically disconnected in the event of:",
+    "o": [
+     "A phase voltage unbalance exceeding 3 percent",
+     "A power interruption",
+     "An enclosure temperature rise over 40°C",
+     "Overload tripping of the primary supply breaker"
+    ],
+    "a": 1,
+    "ex": "The equipment must be controlled so that power is automatically disconnected in the event of a power interruption. It cannot restart on its own until the converter is running again.",
+    "ref": "455.22",
+    "hint": "Review NEC Section 455.22."
+   },
+   {
+    "q": "Capacitors installed for a motor load on a phase converter system (that are not an integral part of the converter) shall be connected to:",
+    "o": [
+     "The load side of the motor overload protective device",
+     "The line side of that motor overload protective device",
+     "Directly across the manufactured phase terminals",
+     "The secondary neutral busbar"
+    ],
+    "a": 1,
+    "ex": "Capacitors that are not part of the converter must be connected on the line side of the motor overload protective device.",
+    "ref": "455.23",
+    "hint": "Check NEC Section 455.23."
+   },
+   {
+    "q": "What requirement from Article 430 applies to phase converter terminal housings?",
+    "o": [
+     "They must be constructed of cast aluminum.",
+     "They must comply with the provisions of Section 430.12.",
+     "They must be equipped with quick-disconnect plugs.",
+     "They must maintain a minimum 2-inch wire-bending space."
+    ],
+    "a": 1,
+    "ex": "Terminal housings on phase converters must comply with 430.12, the motor terminal housing rule.",
+    "ref": "455.10, 430.12",
+    "hint": "Review NEC Section 455.10."
+   },
+   {
+    "q": "Where variable loads are supplied, overcurrent protection for the phase converter and supply conductors shall be set at not more than what percentage of nameplate single-phase input FLC?",
+    "o": [
+     "100%",
+     "115%",
+     "125%",
+     "150%"
+    ],
+    "a": 2,
+    "ex": "For variable loads, overcurrent protection must be set at not more than 125% of the converter's nameplate single-phase input full-load current.",
+    "ref": "455.7(A)",
+    "hint": "Check NEC Section 455.7(A)."
+   },
+   {
+    "q": "What does Section 460.3 mandate regarding reconditioned capacitors?",
+    "o": [
+     "They are permitted if oil is replaced with less-flammable fluid.",
+     "They shall not be installed.",
+     "They are permitted only in industrial supervised locations.",
+     "They require manufacturer recertification."
+    ],
+    "a": 1,
+    "ex": "Reconditioned capacitors shall not be installed.",
+    "ref": "460.3",
+    "hint": "Check NEC Section 460.3."
+   },
+   {
+    "q": "Capacitors containing more than what volume of flammable liquid must be enclosed in vaults or outdoor fenced enclosures?",
+    "o": [
+     "More than 4 L (1 gal)",
+     "More than 11 L (3 gal)",
+     "More than 38 L (10 gal)",
+     "More than 150 L (40 gal)"
+    ],
+    "a": 1,
+    "ex": "Capacitors containing more than 11 L (3 gal) of flammable liquid must be enclosed in vaults or outdoor fenced enclosures, as for transformers.",
+    "ref": "460.4(A)",
+    "hint": "Review NEC Section 460.4(A)."
+   },
+   {
+    "q": "For capacitors operating at 1000 volts, nominal, or less, within what time must the residual voltage be reduced to 50 volts, nominal, or less after disconnection?",
+    "o": [
+     "Within 15 seconds",
+     "Within 30 seconds",
+     "Within 1 minute",
+     "Within 5 minutes"
+    ],
+    "a": 2,
+    "ex": "For capacitors rated 1000 volts or less, the residual charge must drop to 50 volts or less within 1 minute after the capacitor is disconnected from its source.",
+    "ref": "460.6(A)",
+    "hint": "Check NEC Section 460.6(A)."
+   },
+   {
+    "q": "How must discharge circuits for capacitors be connected?",
+    "o": [
+     "Permanently connected to terminals or automatic upon removal of line voltage; manual switching is prohibited",
+     "Connected via a manually operated spring-loaded toggle switch",
+     "Interlocked with the main service disconnecting handle",
+     "Tied directly to the equipment grounding conductor"
+    ],
+    "a": 0,
+    "ex": "The discharge circuit must be either permanently connected to the capacitor terminals or arranged to connect automatically when line voltage is removed. Manual switching or connecting is not permitted.",
+    "ref": "460.6(B)",
+    "hint": "Review NEC Section 460.6(B)."
+   },
+   {
+    "q": "The ampacity of capacitor circuit conductors shall not be less than what percentage of the rated current of the capacitor?",
+    "o": [
+     "115%",
+     "125%",
+     "135%",
+     "150%"
+    ],
+    "a": 2,
+    "ex": "Capacitor circuit conductors must have an ampacity of at least 135% of the capacitor's rated current.",
+    "ref": "460.8(A)",
+    "hint": "Check NEC Section 460.8."
+   },
+   {
+    "q": "An OCPD shall be provided in each ungrounded conductor for each capacitor bank, and its rating or setting shall be:",
+    "o": [
+     "As high as permitted by the feeder ampacity",
+     "As low as practicable",
+     "Exactly 125% of capacitor rated current",
+     "Coordinated with upstream utility fuses"
+    ],
+    "a": 1,
+    "ex": "Each ungrounded conductor of a capacitor bank needs overcurrent protection, with a rating or setting as low as practicable.",
+    "ref": "460.8(B)",
+    "hint": "Review NEC Section 460.9."
+   },
+   {
+    "q": "The rating of the disconnecting means for each capacitor bank shall not be less than what percentage of the rated current of the capacitor?",
+    "o": [
+     "115%",
+     "125%",
+     "135%",
+     "150%"
+    ],
+    "a": 2,
+    "ex": "The disconnecting means for each capacitor bank must be rated not less than 135% of the capacitor's rated current.",
+    "ref": "460.8(C)",
+    "hint": "Check NEC Section 460.10(3)."
+   },
+   {
+    "q": "Where a capacitor is connected on the load side of a motor overload device, how must the rating or setting of the motor overload device be established?",
+    "o": [
+     "Based on the unimproved motor nameplate full-load current",
+     "Based on the improved power factor of the motor circuit",
+     "Increased by 15 percent to account for capacitor inrush",
+     "Set to 125 percent of the capacitor reactive rating"
+    ],
+    "a": 1,
+    "ex": "When a capacitor is on the load side of the overload device, the overload rating or setting is based on the improved power factor current of the motor circuit. The effect of the capacitor must be disregarded when sizing the motor circuit conductors.",
+    "ref": "460.9",
+    "hint": "Review NEC Section 460.11."
+   },
+   {
+    "q": "Capacitor cases shall be connected to:",
+    "o": [
+     "The neutral conductor",
+     "A separate driven ground rod",
+     "The equipment grounding conductor",
+     "The nearest structural steel column"
+    ],
+    "a": 2,
+    "ex": "Capacitor cases must be connected to the equipment grounding conductor. The exception is a case that is designed to operate at other than ground potential.",
+    "ref": "460.10",
+    "hint": "Check NEC Section 460.12."
+   },
+   {
+    "q": "For capacitors operating at over 1000 volts, within what time must residual voltage be reduced to 50 volts or less after disconnection?",
+    "o": [
+     "Within 1 minute",
+     "Within 2 minutes",
+     "Within 3 minutes",
+     "Within 5 minutes"
+    ],
+    "a": 3,
+    "ex": "Capacitors over 1000 volts must reduce residual voltage to 50 volts or less within 5 minutes of disconnection.",
+    "ref": "460.28(A)",
+    "hint": "Review NEC Section 460.28(A)."
+   },
+   {
+    "q": "Switches used for switching high-voltage capacitive loads must be capable of carrying continuously not less than what percentage of the rated current of the capacitor installation?",
+    "o": [
+     "115%",
+     "125%",
+     "135%",
+     "150%"
+    ],
+    "a": 2,
+    "ex": "Switches used to switch capacitors over 1000 volts must carry continuously at least 135% of the capacitor installation's rated current.",
+    "ref": "460.24(A)(1)",
+    "hint": "Check NEC Section 460.24(A)(1)."
+   },
+   {
+    "q": "Which of the following is excluded from the requirements of Article 470?",
+    "o": [
+     "Separate resistors installed in industrial control rooms",
+     "Resistors and reactors that are component parts of other apparatus",
+     "Current-limiting air-core reactors on main feeders",
+     "Oil-filled reactors operating at over 1000 volts"
+    ],
+    "a": 1,
+    "ex": "Article 470 does not apply to resistors and reactors that are component parts of other apparatus. It covers separate resistors and reactors installed in the circuit.",
+    "ref": "470.1",
+    "hint": "Check NEC Section 470.1 Exception."
+   },
+   {
+    "q": "How does Section 470.3 treat reconditioned reactors versus reconditioned resistors?",
+    "o": [
+     "Both reconditioned reactors and resistors are prohibited.",
+     "Reconditioned reactors are permitted to be installed, but reconditioned resistors shall not be installed.",
+     "Reconditioned resistors are permitted, but reconditioned reactors are prohibited.",
+     "Both are permitted without restriction."
+    ],
+    "a": 1,
+    "ex": "The Code treats the two differently: reconditioned reactors may be installed, but reconditioned resistors may not.",
+    "ref": "470.3",
+    "hint": "Review NEC Section 470.3."
+   },
+   {
+    "q": "Resistors and reactors (1000 volts or less) shall not be placed where exposed to:",
+    "o": [
+     "Ambient temperatures exceeding 40°C",
+     "Physical damage",
+     "Direct sunlight or outdoor precipitation",
+     "High humidity or corrosive chemical fumes"
+    ],
+    "a": 1,
+    "ex": "The location rule says resistors and reactors may not be placed where they are exposed to physical damage.",
+    "ref": "470.10",
+    "hint": "Check NEC Section 470.10."
+   },
+   {
+    "q": "A thermal barrier is required if the space between resistors or reactors and any combustible material is less than:",
+    "o": [
+     "150 mm (6 in.)",
+     "305 mm (12 in.)",
+     "460 mm (18 in.)",
+     "914 mm (36 in.)"
+    ],
+    "a": 1,
+    "ex": "Resistors and reactors must be separated from combustible material by at least 305 mm (12 in.), or a thermal barrier must be provided.",
+    "ref": "470.11",
+    "hint": "Review NEC Section 470.11."
+   },
+   {
+    "q": "Insulated conductors used for connections between resistance elements and controllers shall be suitable for an operating temperature of not less than:",
+    "o": [
+     "60°C (140°F)",
+     "75°C (167°F)",
+     "90°C (194°F)",
+     "125°C (257°F)"
+    ],
+    "a": 2,
+    "ex": "Conductors between resistance elements and controllers must be suitable for an operating temperature of not less than 90°C (194°F).",
+    "ref": "470.12",
+    "hint": "Check NEC Section 470.12."
+   },
+   {
+    "q": "Resistors and reactors operating at over 1000 volts shall be protected against physical damage and isolated by:",
+    "o": [
+     "Elevation or locked room access only",
+     "Enclosure or elevation to protect personnel from accidental contact",
+     "Automatic shunt tripping devices",
+     "Submerged oil insulation"
+    ],
+    "a": 1,
+    "ex": "Over 1000 volts, resistors and reactors must be isolated by enclosure or elevation so personnel cannot accidentally contact them.",
+    "ref": "470.20(B)",
+    "hint": "Review NEC Section 470.20(B)."
+   },
+   {
+    "q": "Resistors and reactors operating over 1000 volts shall have a clearance from combustible materials of not less than:",
+    "o": [
+     "150 mm (6 in.)",
+     "305 mm (12 in.)",
+     "460 mm (18 in.)",
+     "610 mm (24 in.)"
+    ],
+    "a": 1,
+    "ex": "Over 1000 volts, the required clearance from combustible material is not less than 305 mm (12 in.).",
+    "ref": "470.20(C)",
+    "hint": "Check NEC Section 470.20(C)."
+   },
+   {
+    "q": "Metallic enclosures of reactors and adjacent metal parts must be installed so that temperature rise from induced circulating currents is:",
+    "o": [
+     "Completely eliminated by copper shielding",
+     "Not hazardous to personnel and does not constitute a fire hazard",
+     "Monitored by continuous thermal sensors",
+     "Maintained below 85°C at full load"
+    ],
+    "a": 1,
+    "ex": "Metal enclosures and adjacent metal parts must be installed so the temperature rise from induced circulating currents is not hazardous to personnel and does not create a fire hazard.",
+    "ref": "470.20(E)",
+    "hint": "Review NEC Section 470.20(E)."
+   },
+   {
+    "q": "Resistor and reactor cases or enclosures shall be connected to:",
+    "o": [
+     "The grounded neutral service conductor",
+     "The equipment grounding conductor",
+     "A local water pipe electrode",
+     "An isolated grounding busbar"
+    ],
+    "a": 1,
+    "ex": "Cases and enclosures must be connected to the equipment grounding conductor.",
+    "ref": "470.21",
+    "hint": "Check NEC Section 470.21."
+   },
+   {
+    "q": "When are resistor or reactor cases/enclosures exempt from connecting to the equipment grounding conductor?",
+    "o": [
+     "When installed outdoors in fenced yards",
+     "When supported on a structure designed to operate at other than ground potential",
+     "When operating at voltages below 50 volts",
+     "When housed within a 3-hour fire-rated vault"
+    ],
+    "a": 1,
+    "ex": "The exception applies when the case or enclosure is supported on a structure that is designed to operate at other than ground potential.",
+    "ref": "470.21 Exception",
+    "hint": "Review NEC Section 470.21 Exception."
+   },
+   {
+    "q": "Installation of oil-filled reactors must comply with applicable requirements of Article 450, Parts:",
+    "o": [
+     "Part I and Part II",
+     "Part II and Part III",
+     "Part I and Part III",
+     "Part III only"
+    ],
+    "a": 2,
+    "ex": "Oil-filled reactors follow the transformer rules in Article 450: the general provisions in Part I and the vault rules in Part III.",
+    "ref": "470.22",
+    "hint": "Check NEC Section 470.22."
+   },
+   {
+    "q": "Article 480 applies to all installations of stationary batteries having a capacity greater than:",
+    "o": [
+     "1.8 MJ (0.5 kWh)",
+     "3.6 MJ (1 kWh)",
+     "7.2 MJ (2 kWh)",
+     "18.0 MJ (5 kWh)"
+    ],
+    "a": 1,
+    "ex": "Article 480 applies to stationary battery installations with a capacity greater than 3.6 MJ (1 kWh).",
+    "ref": "480.1",
+    "hint": "Check NEC Section 480.1 energy capacity scope threshold."
+   },
+   {
+    "q": "Stationary batteries and battery management equipment must be listed, but this requirement does NOT apply to:",
+    "o": [
+     "Lithium-ion stationary systems",
+     "Valve-regulated lead-acid (VRLA) batteries",
+     "Vented lead-acid or nickel-cadmium batteries",
+     "Sodium-nickel chloride batteries"
+    ],
+    "a": 2,
+    "ex": "The listing requirement does not apply to vented lead-acid or nickel-cadmium batteries. Other chemistries and battery management equipment must be listed.",
+    "ref": "480.2",
+    "hint": "Review NEC Section 480.2 listing exemptions."
+   },
+   {
+    "q": "Connections to and within a battery with acidic or caustic electrolyte must be assembled using:",
+    "o": [
+     "Petroleum jelly without inhibitors",
+     "An approved corrosion inhibitor in accordance with manufacturer instructions",
+     "Silicone dielectric grease",
+     "Anti-seize nickel compound"
+    ],
+    "a": 1,
+    "ex": "Connections must be assembled using an approved corrosion inhibitor, applied per the manufacturer's instructions, where the electrolyte is acidic or caustic.",
+    "ref": "480.4(A)",
+    "hint": "Check NEC Section 480.4(A)."
+   },
+   {
+    "q": "Overcurrent protection shall not be required for conductors from a battery with a voltage of what level or less if providing power for starting, ignition, or control of prime movers?",
+    "o": [
+     "24 volts dc",
+     "48 volts dc",
+     "60 volts dc",
+     "120 volts dc"
+    ],
+    "a": 2,
+    "ex": "Overcurrent protection is not required for conductors from a battery of 60 volts dc or less that provides power for starting, ignition, or control of prime movers.",
+    "ref": "480.6",
+    "hint": "Review NEC Section 480.6."
+   },
+   {
+    "q": "A disconnecting means shall be provided for all ungrounded conductors derived from a stationary battery with a voltage over 60 volts dc, and it must be readily accessible and located:",
+    "o": [
+     "Within sight of the stationary battery",
+     "Outdoors at the main service entrance",
+     "Within 50 feet in a separate room",
+     "Inside the battery management control panel"
+    ],
+    "a": 0,
+    "ex": "A battery over 60 volts dc needs a disconnect for all ungrounded conductors. It must be readily accessible and located within sight of the battery.",
+    "ref": "480.7(A)",
+    "hint": "Check NEC Section 480.7(A)."
+   },
+   {
+    "q": "For one- and two-family dwellings, where must the stationary battery disconnect be located, and how must it be labeled?",
+    "o": [
+     "Inside the garage; labeled \"BATTERY SHUTOFF\"",
+     "Outside the building at a readily accessible location; labeled \"EMERGENCY DISCONNECT\"",
+     "Adjacent to the main breaker; labeled \"ESS DC ISOLATOR\"",
+     "On the battery rack; labeled \"MAIN BATTERY DISCONNECT\""
+    ],
+    "a": 1,
+    "ex": "For one- and two-family dwellings, the disconnect must be at a readily accessible location outside the building and labeled as the emergency disconnect so responders can find it.",
+    "ref": "480.7(B)",
+    "hint": "Review NEC Section 480.7(B)."
+   },
+   {
+    "q": "Battery circuits exceeding what voltage nominal between conductors or to ground and subject to field servicing shall have provisions to disconnect strings into segments not exceeding that voltage?",
+    "o": [
+     "60 volts dc",
+     "150 volts dc",
+     "240 volts dc",
+     "600 volts dc"
+    ],
+    "a": 2,
+    "ex": "Battery circuits over 240 volts nominal that are subject to field servicing must have provisions to disconnect the strings into segments not over 240 volts.",
+    "ref": "480.7(C)",
+    "hint": "Check NEC Section 480.7(C)."
+   },
+   {
+    "q": "Where a disconnect is provided with remote controls not located within sight of the battery, the disconnecting means shall be lockable open in accordance with section:",
+    "o": [
+     "Section 110.25",
+     "Section 240.12",
+     "Section 430.75",
+     "Section 500.8"
+    ],
+    "a": 0,
+    "ex": "Where the disconnect has remote controls that are not within sight of the battery, it must be lockable in the open position per 110.25.",
+    "ref": "480.7(D), 110.25",
+    "hint": "Review NEC Section 480.7(D)."
+   },
+   {
+    "q": "For battery chemistries with corrosive electrolyte, supporting structures must be resistant to deterioration, and metallic structures must be provided with:",
+    "o": [
+     "An asphalt-based paint coating",
+     "Nonconducting support members for cells or be constructed with continuous insulating material",
+     "Sacrificial zinc anode protection",
+     "Rubber matting on top surfaces only"
+    ],
+    "a": 1,
+    "ex": "Metallic supporting structures must have nonconducting members that support the cells, or be built with continuous insulating material.",
+    "ref": "480.9",
+    "hint": "Check NEC Section 480.9."
+   },
+   {
+    "q": "What provisions must be made regarding battery room ventilation?",
+    "o": [
+     "Forced mechanical exhaust running continuously at 10 air changes per hour",
+     "Appropriate provisions for sufficient diffusion and ventilation of gases to prevent explosive mixture accumulations",
+     "Natural louvers positioned exclusively at floor level",
+     "Ventilation is optional for all modern battery chemistries"
+    ],
+    "a": 1,
+    "ex": "Provisions must be made for sufficient diffusion and ventilation of gases from the battery so explosive mixtures cannot accumulate.",
+    "ref": "480.10(A)",
+    "hint": "Review NEC Section 480.10(A)."
+   },
+   {
+    "q": "Personnel doors intended for entrance and egress from battery rooms shall open at least 90 degrees in the direction of egress and be equipped with:",
+    "o": [
+     "Standard key-operated latches",
+     "Listed panic or listed fire exit hardware",
+     "Hydraulic self-closing hinges",
+     "Sliding pocket door mechanisms"
+    ],
+    "a": 1,
+    "ex": "Personnel doors must swing at least 90 degrees in the direction of egress and be equipped with listed panic hardware or listed fire exit hardware.",
+    "ref": "480.10(E)",
+    "hint": "Check NEC Section 480.10(E)."
+   },
+   {
+    "q": "Battery circuits exceeding what voltage between conductors or to ground shall be permitted to operate ungrounded or impedance grounded if a ground-fault detector and indicator is installed?",
+    "o": [
+     "50 volts",
+     "100 volts",
+     "150 volts",
+     "300 volts"
+    ],
+    "a": 2,
+    "ex": "Battery circuits over 150 volts between conductors or to ground may operate ungrounded or impedance grounded if a ground-fault detector and indicator are installed.",
+    "ref": "480.13",
+    "hint": "Review NEC Section 480.13."
+   },
+   {
+    "q": "Article 495 covers general requirements for equipment operating at more than:",
+    "o": [
+     "600 volts ac / 600 volts dc",
+     "1000 volts ac / 1500 volts dc, nominal",
+     "1500 volts ac / 2000 volts dc, nominal",
+     "5000 volts ac / 5000 volts dc, nominal"
+    ],
+    "a": 1,
+    "ex": "Article 495 covers equipment operating at more than 1000 volts ac or 1500 volts dc, nominal.",
+    "ref": "495.1",
+    "hint": "Check NEC Section 495.1 scope threshold."
+   },
+   {
+    "q": "Switchgear and industrial control assemblies operating at not over 15,000 volts ac or dc, nominal, are required to be listed effective on what date?",
+    "o": [
+     "January 1, 2026",
+     "January 1, 2028",
+     "January 1, 2029",
+     "January 1, 2032"
+    ],
+    "a": 2,
+    "ex": "The listing requirement for switchgear and industrial control assemblies rated up to 15,000 volts takes effect on a delayed date so manufacturers have time to complete listings. Confirm the exact date in the 2026 text.",
+    "ref": "495.2(A)",
+    "hint": "Review NEC Section 495.2(A)."
+   },
+   {
+    "q": "Under Section 495.3(A), the installation of reconditioned equipment is permitted for:",
+    "o": [
+     "All high-voltage fuses and switches",
+     "Switchgear or sections of switchgear (after evaluation if damaged)",
+     "Instrument and control transformers",
+     "High-voltage surge arresters"
+    ],
+    "a": 1,
+    "ex": "Reconditioned switchgear, or sections of switchgear, may be installed, and must be evaluated if it has been damaged. Fuses, instrument transformers, and arresters are not on the permitted list.",
+    "ref": "495.3(A)",
+    "hint": "Check NEC Section 495.3(A)."
+   },
+   {
+    "q": "Enclosures installed in damp or wet locations shall be weatherproof, and raceways/cables entering above uninsulated live parts in wet locations shall use:",
+    "o": [
+     "Standard compression connectors",
+     "Fittings listed for wet locations",
+     "Sealing compound dams",
+     "Weather-resistant PVC adapters"
+    ],
+    "a": 1,
+    "ex": "Enclosures in damp or wet locations must be weatherproof. Raceways or cables entering above uninsulated live parts in wet locations must use fittings listed for wet locations.",
+    "ref": "495.4",
+    "hint": "Review NEC Section 495.4."
+   },
+   {
+    "q": "Non-load-break isolating switches must be interlocked with a series circuit-interrupting device or:",
+    "o": [
+     "Be equipped with an auxiliary tripping coil",
+     "Be field marked with a warning against opening or closing under load",
+     "Be padlocked in the closed position permanently",
+     "Be operated exclusively via fiber-optic remote control"
+    ],
+    "a": 1,
+    "ex": "A non-load-break isolating switch must be interlocked with a series circuit-interrupting device, or carry a permanent warning against opening or closing it under load.",
+    "ref": "495.22",
+    "hint": "Check NEC Section 495.22."
+   },
+   {
+    "q": "Where backfeed hazards exist on high-voltage equipment, what specific warning text must appear on the permanent sign?",
+    "o": [
+     "DANGER — DUAL FEEDER SYSTEM ACTIVE",
+     "WARNING — HIGH VOLTAGE ENERGIZED FROM UTILITY",
+     "DANGER — CONTACTS ON EITHER SIDE OF THIS DEVICE MAY BE ENERGIZED BY BACKFEED",
+     "CAUTION — ISOLATE ALL BREAKERS BEFORE TOUCHING"
+    ],
+    "a": 2,
+    "ex": "Where backfeed is possible, a permanent sign must warn that contacts on either side of the device may be energized by backfeed.",
+    "ref": "495.25(A)",
+    "hint": "Review NEC Section 495.25(A)."
+   },
+   {
+    "q": "Grounding switches must be interlocked with power source disconnects so that:",
+    "o": [
+     "The disconnect must be open prior to moving the grounding switch to the grounded position",
+     "The grounding switch automatically closes upon power loss",
+     "The disconnect cannot be opened while the grounding switch is open",
+     "Interlocking is optional for installations under single management"
+    ],
+    "a": 0,
+    "ex": "The interlock must prevent the grounding switch from closing until the source disconnect is open, so a live source is never grounded.",
+    "ref": "495.26(A)",
+    "hint": "Check NEC Section 495.26(A)."
+   },
+   {
+    "q": "Where access other than visual inspection is required to a compartment containing energized high-voltage parts, what must be provided to prevent accidental contact?",
+    "o": [
+     "Rubber insulating blankets",
+     "Barriers",
+     "Warning strobe lights",
+     "Automatic door sensors"
+    ],
+    "a": 1,
+    "ex": "Barriers must be provided to prevent accidental contact with energized parts when access beyond visual inspection is needed.",
+    "ref": "495.32",
+    "hint": "Review NEC Section 495.32."
+   },
+   {
+    "q": "Doors providing unqualified persons access to high-voltage parts must be locked and bear permanent signs reading:",
+    "o": [
+     "DANGER — HIGH VOLTAGE — KEEP OUT",
+     "CAUTION — AUTHORIZED PERSONNEL ONLY",
+     "WARNING — HIGH VOLTAGE SUBSTATION",
+     "DANGER — LIVE ELECTRICAL EQUIPMENT"
+    ],
+    "a": 0,
+    "ex": "Doors giving access to high-voltage parts must be locked and carry a permanent sign reading \"DANGER — HIGH VOLTAGE — KEEP OUT.\"",
+    "ref": "495.35(A)",
+    "hint": "Check NEC Section 495.35(A)."
+   },
+   {
+    "q": "Switchgear installed as high-voltage service equipment shall include what feature to facilitate safety grounds and cable shield connections?",
+    "o": [
+     "A dedicated copper ground rod driven beneath the gear",
+     "A ground bus extended into the compartment where service conductors terminate",
+     "An automatic grounding solenoid switch",
+     "A bonded aluminum enclosure shell"
+    ],
+    "a": 1,
+    "ex": "High-voltage service switchgear needs a ground bus extended into the compartment where the service conductors terminate, so safety grounds and cable shield connections can be made.",
+    "ref": "495.47",
+    "hint": "Review NEC Section 495.47."
+   },
+   {
+    "q": "Substations shall be designed by:",
+    "o": [
+     "A certified master electrician",
+     "A qualified licensed professional engineer",
+     "The equipment manufacturing company engineering division",
+     "The local electric utility distribution planner"
+    ],
+    "a": 1,
+    "ex": "Substations must be designed by a qualified licensed professional engineer.",
+    "ref": "495.10",
+    "hint": "Check NEC Section 495.10."
+   },
+   {
+    "q": "The walls and roofs of vaults for high-voltage equipment (other than transformers) shall be constructed with a minimum fire resistance rating of:",
+    "o": [
+     "1 hour",
+     "2 hours",
+     "3 hours",
+     "4 hours"
+    ],
+    "a": 2,
+    "ex": "Walls and roofs of high-voltage equipment vaults must have a minimum fire resistance of 3 hours.",
+    "ref": "495.58(A)",
+    "hint": "Review NEC Section 495.58(A) vault construction rules."
+   }
+  ]
+ },
+ {
+  "id": "bb23-1",
+  "title": "2023 Brain Busters: Set 1",
+  "edition": "2023",
+  "topic": "2023 NEC: small-appliance circuits, GFCI/AFCI, load calculations, raceway fill, grounding",
+  "questions": [
+   {
+    "q": "How many small-appliance branch circuits are required for the kitchen, pantry, dining room, and breakfast room of a dwelling unit?",
+    "o": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "a": 1,
+    "ex": "A minimum of two 20-ampere small-appliance branch circuits is required to serve the receptacle outlets in the kitchen, pantry, breakfast room, and dining room. Each one is calculated at 1,500 VA.",
+    "ref": "210.11(C)(1), 210.52(B)",
+    "hint": "Look at the minimum number of small-appliance branch circuits required for these dwelling-unit areas."
+   },
+   {
+    "q": "A hermetic refrigerant motor-compressor has a nameplate rated-load current of 20 amperes. No branch-circuit selection current is marked.\n\nAccording to the 2023 NEC, what is the minimum ampere rating permitted for the disconnecting means serving the motor-compressor?",
+    "o": [
+     "20 A",
+     "23 A",
+     "25 A",
+     "30 A"
+    ],
+    "a": 1,
+    "ex": "The disconnecting means for a hermetic motor-compressor must have an ampere rating of at least 115% of the nameplate rated-load current: 20 A x 1.15 = 23 A. The 125% figure applies to branch-circuit conductors.",
+    "ref": "440.12(A)(1)",
+    "hint": "For the disconnecting means, don't confuse the 115% requirement with the 125% conductor requirement."
+   },
+   {
+    "q": "A raceway contains the following copper THHN/THWN-2 conductors:\n- 8 x #2 AWG\n- 12 x #6 AWG\n- 10 x #10 AWG\n\nAssume all conductors are in one RMC raceway and no equipment grounding conductor is included.\n\nWhat is the minimum RMC trade size permitted by the 2023 NEC?",
+    "o": [
+     "3\"",
+     "3-1/2\"",
+     "4\"",
+     "5\""
+    ],
+    "a": 0,
+    "ex": "Conductor areas (Chapter 9, Table 5): #2 = 0.1158 sq in., #6 = 0.0507, #10 = 0.0211. Total = 8(0.1158) + 12(0.0507) + 10(0.0211) = 1.746 sq in. With more than two conductors, the fill limit is 40% (Table 1). Of the sizes listed, 3 in. is the smallest that meets this. Note: Table 4 may also allow a 2½ in. size, which is not offered here.",
+    "ref": "Chapter 9 Table 1, Table 4 (RMC), Table 5",
+    "hint": "Calculate the total conductor area, then compare it with the 40% allowable fill area for RMC."
+   },
+   {
+    "q": "A pool pump motor is supplied by a branch circuit. The motor is hardwired directly to the pump and is not connected by a cord-and-plug connection.\n\nAccording to the 2023 NEC, is GFCI protection required for the branch circuit supplying the pool pump motor?",
+    "o": [
+     "Yes, GFCI protection is required whether the motor is cord-and-plug connected or hardwired.",
+     "No, GFCI protection is required only when a receptacle is installed.",
+     "No, hardwired pool pump motors are exempt from GFCI requirements.",
+     "Yes, but only when the pump motor is rated 120 volts."
+    ],
+    "a": 0,
+    "ex": "The rule covers outlets supplying pool pump motors on 15 A or 20 A, 120 V through 240 V single-phase branch circuits. It applies whether the motor is connected by a receptacle or hardwired, and is not limited to 120 volts.",
+    "ref": "680.21(C)",
+    "hint": "Pay attention to the wording of the GFCI requirement for outlets supplying pool pump motors."
+   },
+   {
+    "q": "A pool-area motor is connected to the branch-circuit equipment grounding conductor as required. The motor is also bonded to the pool's equipotential bonding grid.\n\nWhich statement is most accurate?",
+    "o": [
+     "The additional bonding connection is prohibited because it creates a parallel grounding path.",
+     "The equipotential bonding grid is supplemental bonding; it does not replace the required equipment grounding conductor.",
+     "The equipment grounding conductor is not required when the motor is bonded to the equipotential bonding grid.",
+     "The additional bonding connection is permitted only when the motor is GFCI protected."
+    ],
+    "a": 1,
+    "ex": "The equipotential bonding grid reduces voltage gradients in the pool area. It is supplemental bonding and does not take the place of the equipment grounding conductor, which carries ground-fault current back to the source.",
+    "ref": "680.26, 250.4(A)(5)",
+    "hint": "Remember the different purposes of the EGC and the equipotential bonding grid."
+   },
+   {
+    "q": "A box with a flush-type cover is installed in a noncombustible wall surface. There is a gap between the edge of the box and the surrounding finished surface.\n\nAccording to the 2023 NEC, what is the maximum permitted gap at the edge of the box?",
+    "o": [
+     "1/16 in.",
+     "1/8 in.",
+     "1/4 in.",
+     "1/2 in."
+    ],
+    "a": 1,
+    "ex": "In walls or ceilings of concrete, tile, or other noncombustible material, a gap at the edge of a box or fitting must be repaired so it is not greater than 3 mm (1/8 in.).",
+    "ref": "314.21",
+    "hint": "Look at the NEC requirement dealing specifically with gaps around boxes."
+   },
+   {
+    "q": "A raceway contains 14 total #12 AWG copper THHN conductors:\n- 12 ungrounded conductors\n- 1 grounded conductor\n- 1 equipment grounding conductor\n\nThe raceway is RMC.\n\nWhat is the minimum RMC trade size permitted based on conductor fill?",
+    "o": [
+     "1/2\"",
+     "3/4\"",
+     "1\"",
+     "1-1/4\""
+    ],
+    "a": 1,
+    "ex": "All 14 conductors count for fill. #12 THHN = 0.0133 sq in. each, so 14 x 0.0133 = 0.186 sq in. At 40% fill, RMC 1/2 in. allows about 0.125 sq in. (too small) and RMC 3/4 in. allows about 0.22 sq in. So 3/4 in. is the minimum for fill.",
+    "ref": "Chapter 9 Table 1, Table 4 (RMC), Table 5",
+    "hint": "Use the conductor area from Chapter 9, Table 5 and the 40% raceway-fill limitation."
+   },
+   {
+    "q": "Using the 2023 NEC standard method, what is the calculated demand load for the following dwelling-unit general load?\n\nDwelling size: 2,000 ft²\nGeneral lighting load: based on the dwelling-unit unit load\nTwo required small-appliance branch circuits\nOne required laundry branch circuit\n\nWhat is the calculated demand load after applying the applicable dwelling-unit demand factor?",
+    "o": [
+     "4,925 VA",
+     "5,100 VA",
+     "5,625 VA",
+     "7,500 VA"
+    ],
+    "a": 2,
+    "ex": "2023 NEC: general lighting = 2,000 ft² x 3 VA = 6,000 VA. Small-appliance circuits: 2 x 1,500 = 3,000 VA. Laundry: 1,500 VA. Total = 10,500 VA. Demand: first 3,000 VA at 100% = 3,000, plus (10,500 - 3,000) x 35% = 2,625. 3,000 + 2,625 = 5,625 VA. (4,925 VA is the 2026 result, because the 2026 NEC uses 2 VA/ft² for feeder/service.)",
+    "ref": "220.12, 220.52, Table 220.42",
+    "hint": "For the 2023 NEC, remember the dwelling-unit general lighting unit load and the 1,500 VA load assigned to each required small-appliance and laundry circuit."
+   },
+   {
+    "q": "A 125-volt, 20-ampere receptacle is installed in the ceiling of a dwelling-unit garage to supply a garage door opener.\n\nAccording to the 2023 NEC, is GFCI protection required?",
+    "o": [
+     "Yes, because the receptacle is in a dwelling-unit garage.",
+     "No, because the receptacle is located on the ceiling.",
+     "No, because the receptacle serves a dedicated appliance.",
+     "Yes, but only if the receptacle is within 6 ft of a sink."
+    ],
+    "a": 0,
+    "ex": "GFCI protection applies to all 125 V through 250 V, 15 A and 20 A receptacles in dwelling-unit garages. Ceiling mounting and a dedicated garage-door-opener load do not create an exception.",
+    "ref": "210.8(A)(2)",
+    "hint": "The location of the receptacle matters more than what appliance is plugged into it."
+   },
+   {
+    "q": "A single-pole wall switch controls a ceiling luminaire in a finished habitable room. The switch box is wired using NM cable.\n\nThe switch box contains the line conductor, switched conductor, and equipment grounding conductor, but no grounded (neutral) conductor.\n\nThere is no raceway or accessible wiring method that would allow a neutral conductor to be added later without opening the finished wall.\n\nAccording to the 2023 NEC, is this installation compliant?",
+    "o": [
+     "Yes, because a neutral is not required when controlling only one lighting outlet.",
+     "Yes, because switch loops are permitted in NM cable.",
+     "Yes, because the neutral is present at the luminaire.",
+     "No, a grounded conductor is required at the switch location unless an applicable exception applies."
+    ],
+    "a": 3,
+    "ex": "A grounded conductor is required at switch locations that control lighting loads. The exceptions (such as a raceway or accessible space that lets a neutral be added later) do not apply to this finished wall, so the installation is not compliant.",
+    "ref": "404.2(C)",
+    "hint": "Look at 404.2(C) and determine whether one of its exceptions applies."
+   },
+   {
+    "q": "A 24-ampere continuous load is supplied by copper THHN conductors installed in EMT.\n\nThe conductors terminate on equipment rated 75°C.\n\nThe installation is in a 40°C ambient temperature, and there are 6 current-carrying conductors in the same raceway.\n\nWhat is the minimum conductor size required?",
+    "o": [
+     "#12 AWG copper",
+     "#10 AWG copper",
+     "#8 AWG copper",
+     "#6 AWG copper"
+    ],
+    "a": 2,
+    "ex": "Continuous load: 24 A x 125% = 30 A minimum after adjustment. Correction at 40°C for 90°C conductors = 0.91, and 6 conductors = 80%. #10 THHN: 40 A x 0.91 x 0.80 = 29.1 A (not enough). #8 THHN: 55 A x 0.91 x 0.80 = 40.0 A (works). Termination check: 30 A at 75°C needs #10, so #8 satisfies it.",
+    "ref": "210.19(A), 310.14, 310.15(B)(1), 310.15(C)(1), 110.14(C)",
+    "hint": "You need to account for the continuous load, conductor adjustment, and ambient-temperature correction. Use the 90°C rating of THHN for adjustment and correction, then verify the termination limitation."
+   },
+   {
+    "q": "An apprentice installs a subpanel in a detached garage supplied by a feeder from the dwelling.\n\nThe neutral and equipment grounding bars are bonded together in the detached-garage panel.\n\nThe feeder includes an equipment grounding conductor.\n\nWhat is the issue with this installation?",
+    "o": [
+     "No issue exists as long as the feeder is 100 amperes or less.",
+     "The neutral and equipment grounding conductors must be bonded together at every building disconnect.",
+     "Bonding the neutral and equipment grounding conductors at the detached building creates an objectionable parallel path for neutral current.",
+     "The installation violates conduit-fill requirements."
+    ],
+    "a": 2,
+    "ex": "The neutral may be bonded to the equipment grounding system only at the service or at a separately derived system. In a detached building supplied by a feeder with an equipment grounding conductor, bonding them again creates a parallel path that lets neutral current flow on the EGC and metal parts.",
+    "ref": "250.32(B), 250.142(B)",
+    "hint": "Think about where the grounded conductor is permitted to be connected to the equipment grounding system."
+   },
+   {
+    "q": "For a single electrical service, what is the maximum number of service disconnecting means permitted under the 2023 NEC when the requirements of 230.71(B) are met?",
+    "o": [
+     "1",
+     "2",
+     "6",
+     "Unlimited if grouped together"
+    ],
+    "a": 2,
+    "ex": "230.71(B) permits a service disconnect to consist of two to six switches or circuit breakers in a single enclosure, in a group of separate enclosures, or in or on a switchboard. The maximum is six.",
+    "ref": "230.71(A), (B)",
+    "hint": "Look at 230.71(B), titled \"Two to Six Service Disconnecting Means.\""
+   },
+   {
+    "q": "A 120-volt, 20-ampere residential branch circuit is installed in Schedule 40 PVC raceway beneath a dwelling-unit driveway.\n\nAssume the circuit is GFCI protected and has a maximum overcurrent protection of 20 amperes.\n\nWhat is the minimum cover required according to Table 300.5 of the 2023 NEC?",
+    "o": [
+     "6 inches",
+     "12 inches",
+     "18 inches",
+     "24 inches"
+    ],
+    "a": 1,
+    "ex": "Table 300.5 has a column for residential branch circuits rated 120 volts or less with GFCI protection and a maximum overcurrent protective device of 20 amperes. For a one- or two-family dwelling driveway, this column requires 12 inches of cover.",
+    "ref": "Table 300.5",
+    "hint": "Identify the correct row for a dwelling-unit driveway and the correct column for the wiring method."
+   },
+   {
+    "q": "A 120-volt branch circuit supplies a continuous load of 16 amperes.\n\nWhat is the minimum branch-circuit ampere rating permitted by the 2023 NEC?",
+    "o": [
+     "15 A",
+     "20 A",
+     "25 A",
+     "30 A"
+    ],
+    "a": 1,
+    "ex": "The branch-circuit rating must be at least 125% of the continuous load: 16 A x 1.25 = 20 A. A 20 A circuit is the minimum.",
+    "ref": "210.19(A)(1), 210.20(A)",
+    "hint": "A continuous load requires the branch-circuit rating to be at least 125% of the continuous load."
+   },
+   {
+    "q": "A dwelling unit has the following calculated connected loads:\n\nGeneral lighting = 3,000 VA\nThree required small-appliance branch circuits = 4,500 VA\nOne laundry branch circuit = 1,500 VA\n\nUsing the 2023 NEC dwelling-unit demand factors, what is the calculated load before adding other dwelling loads?",
+    "o": [
+     "4,500 VA",
+     "5,100 VA",
+     "6,000 VA",
+     "9,000 VA"
+    ],
+    "a": 1,
+    "ex": "Total general load = 3,000 + 4,500 + 1,500 = 9,000 VA. Demand: first 3,000 VA at 100% = 3,000, plus (9,000 - 3,000) x 35% = 2,100. 3,000 + 2,100 = 5,100 VA.",
+    "ref": "Table 220.42",
+    "hint": "First determine the total general load, then apply the dwelling-unit demand factor."
+   },
+   {
+    "q": "A dwelling unit contains four household electric ranges, each rated at 14 kW.\n\nUsing NEC Table 220.55 and the applicable notes, what is the calculated demand load?",
+    "o": [
+     "17 kW",
+     "18.7 kW",
+     "20 kW",
+     "22 kW"
+    ],
+    "a": 1,
+    "ex": "Column C for 4 ranges gives 17 kW. Note 1: for ranges of equal rating over 12 kW and not over 27 kW, increase Column C by 5% for each kW (or major fraction) over 12 kW. 14 kW is 2 kW over, so the increase is 10%. 17 kW x 1.10 = 18.7 kW.",
+    "ref": "Table 220.55, Column C, Note 1",
+    "hint": "Start with the demand value from Table 220.55 for four ranges, then apply the applicable adjustment for ranges rated over 12 kW."
+   },
+   {
+    "q": "A dwelling unit has a 120-volt branch circuit supplying 10 general-use receptacle outlets.\n\nFor dwelling-unit load calculations under the 2023 NEC, how are these general-use receptacle outlets calculated?",
+    "o": [
+     "1,200 VA",
+     "1,500 VA",
+     "1,800 VA",
+     "No separate load is calculated for these receptacle outlets; they are included in the dwelling-unit general lighting load."
+    ],
+    "a": 3,
+    "ex": "In a dwelling unit, the general-use receptacle outlets are included in the general lighting load (3 VA/ft² in the 2023 NEC). No separate 180 VA-per-receptacle calculation applies.",
+    "ref": "220.14(J)",
+    "hint": "Do not automatically apply the 180 VA-per-receptacle rule used for many other receptacle loads."
+   },
+   {
+    "q": "An electrician is laying out receptacles in a dwelling unit.\n\nAlong one wall is a stationary appliance that is 3 ft wide. The electrician is determining how the wall space is measured for the required receptacle outlets.\n\nAccording to the 2023 NEC, which statement is correct?",
+    "o": [
+     "The stationary appliance is included as wall space, so the entire wall must still be considered when determining receptacle spacing.",
+     "A stationary appliance interrupts the wall space for purposes of the receptacle-spacing requirements of 210.52(A).",
+     "A stationary appliance only interrupts wall space if it is permanently connected to the electrical system.",
+     "A stationary appliance does not affect receptacle spacing because only doorways and fireplaces interrupt wall space."
+    ],
+    "a": 1,
+    "ex": "Wall space is measured along the floor line and is interrupted by doorways, fireplaces, and similar openings. In the 2023 NEC, stationary appliances are included with those items, so the space they occupy is not counted as wall space for the spacing rule.",
+    "ref": "210.52(A)(2)",
+    "hint": "Pay close attention to the 2023 NEC change involving stationary appliances and the definition of wall space."
+   },
+   {
+    "q": "A 120-volt, 20-ampere branch circuit supplies receptacle outlets in a dwelling-unit bedroom. The circuit is protected by a circuit breaker, and the wiring method is NM cable.\n\nAccording to the 2023 NEC, which statement is correct regarding AFCI protection?",
+    "o": [
+     "AFCI protection is not required because the circuit is only 20 amperes.",
+     "AFCI protection is required because the branch circuit supplies outlets in a dwelling-unit bedroom.",
+     "AFCI protection is required only when the branch circuit supplies lighting outlets.",
+     "AFCI protection is required only if the bedroom contains a smoke alarm."
+    ],
+    "a": 1,
+    "ex": "AFCI protection is required on all 120-volt, single-phase, 15- and 20-ampere branch circuits supplying outlets or devices in dwelling-unit bedrooms and most other habitable rooms. It applies to receptacles as well as lighting.",
+    "ref": "210.12(A)",
+    "hint": "Look at 210.12 and determine which dwelling-unit locations require arc-fault circuit-interrupter protection."
+   }
+  ]
+ }
+];
+/* ==================== END PACKETS ==================== */
+
+var LTR = ["A","B","C","D","E"];
+var KEY = "jts_hub_v1";
+var app = document.getElementById("app");
+
+var P = {}, ALL = [], CANON = {};
+PACKETS.forEach(function(p){
+  P[p.id] = p;
+  p.questions.forEach(function(q,i){
+    var k = norm(q.q), ref = p.id+":"+i;
+    if(!CANON[k]){ CANON[k]=ref; ALL.push({ref:ref,k:k,edition:p.edition}); }
+  });
+});
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g," ").trim(); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function qByRef(ref){ var a=ref.split(":"), p=P[a[0]]; return p ? p.questions[+a[1]] : null; }
+
+var store = {};
+var S = {view:"home", pid:null, cur:0, hints:{}, warn:false, ed:"all", mixN:25, confirmReset:false};
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+function load(){ try{ var d=JSON.parse(localStorage.getItem(KEY)||"null"); if(d && typeof d==="object") store=d; }catch(e){} }
+
+function getSt(id){
+  var n = P[id].questions.length;
+  var st = store[id];
+  if(!st){ st = store[id] = {ans:[],cur:0,submitted:false,best:null}; }
+  if(st.ans.length!==n){
+    var had = st.ans.length;
+    while(st.ans.length<n) st.ans.push(null);
+    st.ans.length = n;
+    if(n>had && st.submitted) st.submitted=false;
+  }
+  return st;
+}
+function mixQs(){
+  var m = store.mixed; if(!m) return [];
+  return m.refs.map(qByRef).filter(Boolean);
+}
+function curSet(){
+  if(S.pid==="mixed"){ var m=store.mixed; return {id:"mixed",title:m.label,qs:mixQs(),st:m}; }
+  var p=P[S.pid]; return {id:p.id,title:p.title,qs:p.questions,st:getSt(p.id)};
+}
+function answeredOf(qs,st){ var c=0; for(var i=0;i<qs.length;i++) if(st.ans[i]!==null && st.ans[i]!==undefined) c++; return c; }
+function scoreOf(qs,st){ var c=0; for(var i=0;i<qs.length;i++) if(st.ans[i]===qs[i].a) c++; return c; }
+
+function resize(){ try{ parent.postMessage({type:"jts-quiz-height", height:document.documentElement.scrollHeight},"*"); }catch(e){} }
+function frame(title,right,inner){
+  return '<div class="window"><div class="titlebar"><span>&#9889; '+title+' &#9889;</span><span>'+right+'</span></div><div class="body">'+inner+'</div></div>'+
+    '<div class="footer">&#9889; ALWAYS LEARNING. &#9889;<small>JoshTheSparky.com</small></div>';
+}
+
+/* ---------- missed questions across all submitted packets ---------- */
+function missedRefs(){
+  var out=[], seen={};
+  PACKETS.forEach(function(p){
+    var st=store[p.id]; if(!st || !st.submitted) return;
+    p.questions.forEach(function(q,i){
+      if(st.ans[i]!==q.a){ var ref=CANON[norm(q.q)]; if(ref && !seen[ref]){ seen[ref]=1; out.push(ref); } }
+    });
+  });
+  return out;
+}
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function startMixed(refs,label){
+  store.mixed = {refs:refs, ans:refs.map(function(){return null;}), cur:0, submitted:false, label:label};
+  S.pid="mixed"; S.view="quiz"; S.cur=0; S.hints={}; S.warn=false; save();
+}
+
+/* ---------- views ---------- */
+function renderHome(){
+  var eds=[], totalQ=0, doneP=0, totalAns=0;
+  PACKETS.forEach(function(p){
+    if(eds.indexOf(p.edition)<0) eds.push(p.edition);
+    totalQ += p.questions.length;
+    var st=getSt(p.id); totalAns += answeredOf(p.questions,st); if(st.submitted) doneP++;
+  });
+  eds.sort().reverse();
+  var inner = '<h1>NEC Practice Hub</h1>'+
+    '<p class="sub">EVERY BRAIN BUSTER PACKET IN ONE PLACE</p>'+
+    '<div class="stats"><span>PACKETS: '+PACKETS.length+'</span><span>QUESTIONS: '+ALL.length+'</span><span>COMPLETED: '+doneP+'/'+PACKETS.length+'</span></div>'+
+    '<div class="chips"><button class="chip'+(S.ed==="all"?' on':'')+'" data-ed="all">ALL</button>';
+  eds.forEach(function(e){ inner += '<button class="chip'+(S.ed===e?' on':'')+'" data-ed="'+esc(e)+'">'+esc(e)+' NEC</button>'; });
+  inner += '</div>';
+
+  PACKETS.forEach(function(p){
+    if(S.ed!=="all" && p.edition!==S.ed) return;
+    var st=getSt(p.id), n=p.questions.length, a=answeredOf(p.questions,st), sc=scoreOf(p.questions,st);
+    var pct = st.submitted ? Math.round(sc/n*100) : Math.round(a/n*100);
+    var status, btn;
+    if(st.submitted){ status='FINISHED &mdash; '+sc+'/'+n+' ('+Math.round(sc/n*100)+'%)'+(st.best!==null?' &middot; BEST '+st.best+'%':''); btn='REVIEW'; }
+    else if(a>0){ status='IN PROGRESS &mdash; '+a+'/'+n+' answered'; btn='RESUME'; }
+    else { status='NOT STARTED'; btn='START'; }
+    inner += '<div class="card"><div class="meta"><span class="badge">'+esc(p.edition)+'</span>'+n+' QUESTIONS</div>'+
+      '<h3>'+esc(p.title)+'</h3>'+(p.topic?'<p class="desc">'+esc(p.topic)+'</p>':'')+
+      '<div class="mini"><i class="'+(st.submitted?'done':'')+'" style="width:'+pct+'%"></i></div>'+
+      '<div class="status">'+status+'</div>'+
+      '<div class="row left"><button class="btn sm" data-open="'+esc(p.id)+'">&#9654; '+btn+'</button></div></div>';
+  });
+
+  /* mixed practice */
+  var pool = ALL.filter(function(x){ return S.ed==="all" || x.edition===S.ed; });
+  var missed = missedRefs();
+  inner += '<div class="card special"><h3>&#127922; RANDOM MIXED PRACTICE</h3>'+
+    '<p class="desc">Random questions pulled from '+(S.ed==="all"?'every packet':'the '+esc(S.ed)+' NEC packets')+' ('+pool.length+' available). Duplicates removed.</p>'+
+    '<div class="chips" style="justify-content:flex-start;margin-bottom:8px">';
+  [10,25,50].forEach(function(n){ inner += '<button class="chip'+(S.mixN===n?' on':'')+'" data-n="'+n+'">'+n+' Q</button>'; });
+  inner += '</div><div class="row left"><button class="btn sm" data-act="mixed">&#9654; BUILD RANDOM SET</button>'+
+    (missed.length?'<button class="btn sm alt" data-act="missed">&#8635; PRACTICE MY MISSED ('+missed.length+')</button>':'')+
+    (store.mixed && !store.mixed.submitted && answeredOf(mixQs(),store.mixed)>0 ? '<button class="btn sm ghost" data-act="resumemix">RESUME LAST SET</button>':'')+
+    '</div></div>';
+
+  inner += '<div class="row">'+(S.confirmReset
+    ? '<button class="btn sm" data-act="resetall">YES, ERASE MY PROGRESS</button><button class="btn sm ghost" data-act="cancelreset">CANCEL</button>'
+    : '<button class="btn sm ghost" data-act="askreset">RESET ALL PROGRESS</button>')+'</div>';
+  app.innerHTML = frame("NEC PRACTICE HUB","HOME",inner);
+}
+
+function renderStart(){
+  var p=P[S.pid], st=getSt(p.id), n=p.questions.length, a=answeredOf(p.questions,st);
+  var resume = a>0 && !st.submitted;
+  var inner = '<h1>'+esc(p.title)+'</h1><p class="sub">'+n+' QUESTIONS &middot; '+esc(p.edition)+' NEC</p>'+
+    (p.topic?'<p class="center muted">'+esc(p.topic)+'</p>':'')+
+    '<p>Work through all '+n+' questions before checking the Explanation Key. Pick the answer you believe is correct and try to solve each one yourself first.</p>'+
+    '<p class="muted">Tap the numbered boxes to jump between questions. You can change answers any time before you submit.</p>'+
+    '<div class="row"><button class="btn" data-act="start">'+(resume?'&#9654; RESUME EXAM':(st.submitted?'&#9654; VIEW RESULTS':'&#9654; START EXAM'))+'</button>'+
+    (resume||st.submitted?'<button class="btn ghost" data-act="reset">RESTART</button>':'')+
+    '<button class="btn alt" data-act="print">&#128424; STUDY SHEET</button>'+
+    '<button class="btn ghost" data-act="home">&#8962; HUB</button></div>';
+  app.innerHTML = frame(esc(p.title.toUpperCase()),esc(p.edition)+" NEC",inner);
+}
+
+function progressBar(set){
+  var n=set.qs.length, st=set.st;
+  var h='<div class="prog"><div class="prog-top"><span>ANSWERED: '+answeredOf(set.qs,st)+'/'+n+'</span><span>'+(st.submitted?'REVIEW MODE':'EXAM MODE')+'</span></div><div class="bar">';
+  for(var i=0;i<n;i++){
+    var c="seg";
+    if(st.submitted) c += (st.ans[i]===set.qs[i].a)?" good":" bad";
+    else if(st.ans[i]!==null && st.ans[i]!==undefined) c+=" on";
+    h+='<div class="'+c+'"></div>';
+  }
+  return h+'</div></div>';
+}
+function tiles(set){
+  var n=set.qs.length, st=set.st, h='<div class="tiles">';
+  for(var i=0;i<n;i++){
+    var c="tile";
+    if(st.submitted) c += (st.ans[i]===set.qs[i].a)?" good":" bad";
+    else if(st.ans[i]!==null && st.ans[i]!==undefined) c+=" ans";
+    if(i===S.cur && S.view==="quiz") c+=" cur";
+    h+='<button class="'+c+'" data-go="'+i+'" aria-label="Question '+(i+1)+'">'+(i+1)+'</button>';
+  }
+  return h+'</div>';
+}
+
+function renderQuiz(){
+  var set=curSet(), n=set.qs.length, st=set.st;
+  if(S.cur>=n) S.cur=0;
+  var q=set.qs[S.cur], sel=st.ans[S.cur], i;
+  var inner = '<div class="row left" style="margin:0 0 10px"><button class="btn sm ghost" data-act="home">&#8962; HUB</button></div>'+progressBar(set)+tiles(set);
+  inner += '<div class="qlabel">&#9889; QUESTION '+(S.cur+1)+' OF '+n+' &#9889;</div>';
+  inner += '<p class="qtext">'+esc(q.q)+'</p><div class="opts">';
+  for(i=0;i<q.o.length;i++){
+    var c="opt";
+    if(st.submitted){ c+=" locked"; if(i===q.a) c+=" right"; else if(i===sel) c+=" wrong"; }
+    else if(sel===i) c+=" sel";
+    inner += '<button class="'+c+'" data-pick="'+i+'"'+(st.submitted?' disabled':'')+'><span class="ltr">'+LTR[i]+'</span><span>'+esc(q.o[i])+'</span></button>';
+  }
+  inner += '</div>';
+
+  if(!st.submitted){
+    if(q.hint){
+      inner += '<div class="row left"><button class="btn ghost" data-act="hint">&#128161; '+(S.hints[S.cur]?'HIDE':'SHOW')+' HINT</button></div>';
+      if(S.hints[S.cur]) inner += '<div class="hint">&#128161; '+esc(q.hint)+'</div>';
+    }
+  } else {
+    var ok = sel===q.a;
+    inner += '<div class="explain"><div class="verdict '+(ok?'good':'bad')+'">'+
+      (ok?'&#10004; CORRECT':((sel===null||sel===undefined)?'&#10008; NOT ANSWERED':'&#10008; INCORRECT'))+' &mdash; ANSWER: '+LTR[q.a]+'</div>'+
+      '<p style="margin:0 0 8px">'+esc(q.ex)+'</p>'+
+      '<p class="muted mono" style="margin:0"><b class="k">NEC REF:</b> '+esc(q.ref)+'</p></div>';
+  }
+
+  if(S.warn && !st.submitted){
+    var un=n-answeredOf(set.qs,st);
+    inner += '<div class="warn"><b>'+un+' question'+(un===1?'':'s')+' unanswered.</b> Unanswered questions count as incorrect.'+
+      '<div class="row left"><button class="btn alt" data-act="firstun">GO TO FIRST UNANSWERED</button><button class="btn" data-act="forcesubmit">SUBMIT ANYWAY</button></div></div>';
+  }
+
+  inner += '<div class="row split"><button class="btn alt" data-act="prev"'+(S.cur===0?' disabled':'')+'>&#9664; PREV</button>';
+  if(S.cur<n-1) inner += '<button class="btn" data-act="next">NEXT &#9654;</button>';
+  else if(st.submitted) inner += '<button class="btn" data-act="results">RESULTS &#9654;</button>';
+  else inner += '<button class="btn" data-act="submit">SUBMIT &#9654;</button>';
+  inner += '</div>';
+  if(!st.submitted && S.cur<n-1 && answeredOf(set.qs,st)===n) inner += '<div class="row"><button class="btn" data-act="submit">&#10004; SUBMIT ALL ANSWERS</button></div>';
+  if(st.submitted) inner += '<div class="row"><button class="btn ghost" data-act="results">BACK TO SCORE</button></div>';
+  app.innerHTML = frame(esc(set.title.toUpperCase()),(S.cur+1)+"/"+n,inner);
+}
+
+function renderResults(){
+  var set=curSet(), n=set.qs.length, sc=scoreOf(set.qs,set.st), pct=Math.round(sc/n*100), msg;
+  if(pct===100) msg="MASTER ELECTRICIAN STATUS!";
+  else if(pct>=80) msg="SOLID WORK, JOURNEYMAN!";
+  else if(pct>=70) msg="PASSING. KEEP STUDYING!";
+  else msg="HIT THE CODE BOOK AND TRY AGAIN!";
+  var hasMissed = sc<n;
+  var inner = '<h2 class="center">EXAM COMPLETE</h2><div class="score">'+sc+' / '+n+'</div>'+
+    '<div class="rating">'+pct+'% &mdash; '+msg+'</div>'+progressBar(set)+
+    '<p class="muted center">Tap a number to review that question and its explanation.</p>'+tiles(set)+
+    '<div class="row"><button class="btn" data-act="review">&#128270; EXPLANATION KEY</button>'+
+    (hasMissed?'<button class="btn alt" data-act="missedthis">&#8635; PRACTICE MISSED</button>':'')+
+    (S.pid!=="mixed"?'<button class="btn alt" data-act="retake">&#8635; RETAKE</button>':'')+
+    '<button class="btn alt" data-act="print">&#128424; PRINT</button>'+
+    '<button class="btn ghost" data-act="home">&#8962; HUB</button></div>';
+  app.innerHTML = frame("YOUR RESULTS","FINAL",inner);
+}
+
+function render(){
+  if(S.view==="home") renderHome();
+  else if(S.view==="start") renderStart();
+  else if(S.view==="results") renderResults();
+  else renderQuiz();
+  save(); resize();
+}
+
+function buildPrint(){
+  var set=curSet();
+  var h='<h1>'+esc(set.title)+' &mdash; JoshTheSparky.com</h1><p>Name: ________________________ &nbsp; Date: ____________ &nbsp; Score: ______ / '+set.qs.length+'</p>';
+  set.qs.forEach(function(q,i){
+    h+='<div class="pq"><b>#'+(i+1)+'.</b> '+esc(q.q).replace(/\n/g,'<br>');
+    q.o.forEach(function(o,j){ h+='<div class="po">'+LTR[j]+'. '+esc(o)+'</div>'; });
+    h+='<div class="po">My answer: <span class="line"></span></div></div>';
+  });
+  h+='<p style="page-break-before:always"><b>ANSWER KEY</b></p>';
+  set.qs.forEach(function(q,i){ h+='<div class="pq"><b>#'+(i+1)+': '+LTR[q.a]+'</b> &mdash; '+esc(q.ex)+' <i>('+esc(q.ref)+')</i></div>'; });
+  document.getElementById("printSheet").innerHTML=h;
+}
+function submitNow(set){
+  set.st.submitted=true; S.view="results"; S.warn=false;
+  if(S.pid!=="mixed"){
+    var pct=Math.round(scoreOf(set.qs,set.st)/set.qs.length*100);
+    if(set.st.best===null || set.st.best===undefined || pct>set.st.best) set.st.best=pct;
+  }
+}
+function blankAns(set){ set.st.ans=set.qs.map(function(){return null;}); set.st.cur=0; set.st.submitted=false; }
+
+app.addEventListener("click", function(e){
+  var t=e.target.closest("button"); if(!t) return;
+  var v;
+  if(t.hasAttribute("data-ed")){ S.ed=t.getAttribute("data-ed"); render(); return; }
+  if(t.hasAttribute("data-n")){ S.mixN=+t.getAttribute("data-n"); render(); return; }
+  if(t.hasAttribute("data-open")){
+    S.pid=t.getAttribute("data-open"); S.cur=0; S.hints={}; S.warn=false;
+    var st=getSt(S.pid), n=P[S.pid].questions.length;
+    S.view = st.submitted ? "results" : (answeredOf(P[S.pid].questions,st)>0 ? "quiz" : "start");
+    if(S.view==="quiz") S.cur=Math.min(st.cur||0,n-1);
+    render(); try{window.scrollTo(0,0);}catch(x){} return;
+  }
+  if(t.hasAttribute("data-go")){ S.cur=+t.getAttribute("data-go"); S.view="quiz"; S.warn=false; var s0=curSet(); s0.st.cur=S.cur; render(); return; }
+  if(t.hasAttribute("data-pick")){
+    var s1=curSet(); if(s1.st.submitted) return;
+    s1.st.ans[S.cur]=+t.getAttribute("data-pick"); s1.st.cur=S.cur; S.warn=false; render(); return;
+  }
+  var a=t.getAttribute("data-act"); if(!a) return;
+  var set;
+  switch(a){
+    case "home": S.view="home"; S.confirmReset=false; break;
+    case "start": set=curSet(); S.view = set.st.submitted ? "results" : "quiz"; S.cur=0; break;
+    case "reset": case "retake": set=curSet(); blankAns(set); S.cur=0; S.hints={}; S.warn=false; S.view="quiz"; break;
+    case "print": buildPrint(); window.print(); return;
+    case "hint": S.hints[S.cur]=!S.hints[S.cur]; break;
+    case "prev": if(S.cur>0) S.cur--; S.warn=false; curSet().st.cur=S.cur; break;
+    case "next": set=curSet(); if(S.cur<set.qs.length-1) S.cur++; S.warn=false; set.st.cur=S.cur; break;
+    case "submit": set=curSet(); if(answeredOf(set.qs,set.st)<set.qs.length) S.warn=true; else submitNow(set); break;
+    case "forcesubmit": submitNow(curSet()); break;
+    case "firstun": set=curSet(); for(var k=0;k<set.qs.length;k++){ if(set.st.ans[k]===null||set.st.ans[k]===undefined){ S.cur=k; break; } } S.warn=false; break;
+    case "review": S.cur=0; S.view="quiz"; break;
+    case "results": S.view="results"; break;
+    case "mixed":
+      var pool=ALL.filter(function(x){ return S.ed==="all" || x.edition===S.ed; }).map(function(x){return x.ref;});
+      shuffle(pool); var refs=pool.slice(0,S.mixN);
+      if(!refs.length) return;
+      startMixed(refs,"Random Mix ("+refs.length+")"); break;
+    case "missed":
+      var mr=missedRefs(); if(!mr.length) return; shuffle(mr);
+      startMixed(mr,"My Missed Questions ("+mr.length+")"); break;
+    case "missedthis":
+      set=curSet(); var mm=[], seen={};
+      set.qs.forEach(function(q,i){ if(set.st.ans[i]!==q.a){ var r=CANON[norm(q.q)]; if(r && !seen[r]){ seen[r]=1; mm.push(r); } } });
+      if(!mm.length) return; startMixed(mm,"Missed from "+set.title); break;
+    case "resumemix": S.pid="mixed"; S.view="quiz"; S.cur=Math.min(store.mixed.cur||0,mixQs().length-1); S.hints={}; break;
+    case "askreset": S.confirmReset=true; break;
+    case "cancelreset": S.confirmReset=false; break;
+    case "resetall": store={}; S.confirmReset=false; S.view="home"; break;
+  }
+  render();
+  try{ window.scrollTo(0,0); }catch(e2){}
+});
+
+window.addEventListener("resize", resize);
+load();
+render();
+})();
+</script>
+</body>
+</html>

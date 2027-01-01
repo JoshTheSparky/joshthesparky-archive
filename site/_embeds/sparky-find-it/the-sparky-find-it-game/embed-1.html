@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrical Match-Up</title>
+<style>
+:root{
+  --bg:#000036;
+  --panel:#0b0b5a;
+  --panel2:#14147a;
+  --line:#2b2ba0;
+  --text:#eef0ff;
+  --muted:#a9acd9;
+  --accent:#ffc400;
+  --accent-ink:#1a1400;
+  --good:#2fd17a;
+  --bad:#ff5a5f;
+  --tile:#e6ecf7;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh}
+#app{max-width:720px;margin:0 auto;padding:16px 16px 28px}
+h1{font-size:clamp(24px,5.5vw,34px);margin:0;line-height:1.1;letter-spacing:.2px}
+h1 .bolt{color:var(--accent)}
+.sub{color:var(--muted);margin:6px 0 0;font-size:15px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--accent);display:grid;place-items:center;flex:none}
+.logo svg{width:26px;height:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.card h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;font-weight:700}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.chip{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);
+  border-radius:999px;padding:9px 14px;cursor:pointer;font-size:15px;min-height:42px}
+.seg button[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.seg button:focus-visible,.chip:focus-visible,.btn:focus-visible,.ch:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-weight:800;font-size:18px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:14px;
+  padding:14px 20px;cursor:pointer;width:100%;min-height:52px;margin-top:16px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-top:10px;font-weight:600;font-size:16px}
+.btn:active{transform:translateY(1px)}
+.stat{color:var(--muted);font-size:14px;margin-top:12px;text-align:center}
+.hint{color:var(--muted);font-size:13px;margin:8px 0 0}
+
+/* game */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.hud b{color:var(--text)}
+.hud .pts{color:var(--accent);font-weight:800}
+.bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.qtag{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.qlabel{font-weight:700;font-size:17px;margin-bottom:10px}
+.qname{font-size:clamp(22px,6vw,30px);font-weight:800;line-height:1.2;padding:10px 4px 6px;color:var(--accent)}
+.pic{background:var(--tile);border-radius:12px;display:grid;place-items:center}
+.pic svg,.ic{width:100%;height:100%;display:block}
+.pic.big{width:min(300px,70vw);aspect-ratio:1;margin:0 auto}
+.choices{display:grid;gap:10px;margin-top:12px}
+.choices.n2p{grid-template-columns:1fr 1fr}
+.ch{position:relative;font:inherit;color:var(--text);text-align:left;background:var(--panel2);border:2px solid var(--line);
+  border-radius:14px;padding:14px 14px 14px 46px;cursor:pointer;font-size:17px;min-height:56px;line-height:1.25}
+.ch .key{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;
+  background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+.ch:hover:not(:disabled){border-color:var(--accent)}
+.ch.pic-ch{padding:8px;text-align:center}
+.ch.pic-ch .key{left:12px;top:12px;transform:none;z-index:1}
+.ch.pic-ch .pic{aspect-ratio:1;width:100%}
+.ch .cap{display:none;font-size:13px;margin-top:6px;line-height:1.25}
+.answered .ch .cap{display:block}
+.ch.right{border-color:var(--good);background:rgba(47,209,122,.18)}
+.ch.wrong{border-color:var(--bad);background:rgba(255,90,95,.18)}
+.ch:disabled{cursor:default;color:var(--text)}
+.answered .ch:not(.right):not(.wrong){opacity:.55}
+.fb{margin-top:12px;border-radius:14px;padding:14px;border:1px solid var(--line);background:var(--panel)}
+.fb.ok{border-color:var(--good)} .fb.no{border-color:var(--bad)}
+.fb strong{font-size:17px}
+.fb.ok strong{color:var(--good)} .fb.no strong{color:var(--bad)}
+.fb p{margin:6px 0 0;color:var(--text);font-size:15px;line-height:1.4}
+.fb p.ans{color:var(--accent);font-weight:700}
+
+/* results */
+.big{font-size:clamp(40px,12vw,64px);font-weight:900;color:var(--accent);line-height:1;margin:6px 0}
+.rank{font-size:20px;font-weight:800}
+.center{text-align:center}
+.miss{display:grid;gap:8px;margin-top:6px}
+.miss .row{display:flex;gap:12px;align-items:center;background:var(--panel2);border-radius:12px;padding:8px}
+.miss .pic{width:64px;height:64px;flex:none}
+.miss .t{font-size:15px;line-height:1.3}
+.miss .t small{display:block;color:var(--muted);font-size:13px}
+
+@media (max-width:420px){
+  .choices.n2p{gap:8px}
+  .ch.pic-ch .cap{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.pic{position:relative;overflow:hidden}
+.pic img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.credit{font-size:12px;color:var(--muted);margin:6px 0 0}
+.badge{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.search{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px;margin-bottom:10px}
+.search:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.scat{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:20px 0 8px}
+.srow{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
+.srow .pic{width:96px;height:96px;flex:none}
+.srow .t b{font-size:16px;display:block;margin-bottom:4px}
+.srow .t span{font-size:14px;line-height:1.4;color:var(--text)}
+@media (max-width:420px){.srow .pic{width:78px;height:78px}}
+.btn.sm{font-size:15px;min-height:44px;padding:10px 16px;margin-top:0;width:auto}
+/* art palette */
+.ic text{fill:#fff;font:700 14px system-ui,sans-serif}
+.ic .gl{fill:#cfe7ff;fill-opacity:.85;stroke:#3a5a8a;stroke-width:2;stroke-linejoin:round}
+.ic .tn{fill:#c9a36b;stroke:#7a5a2a;stroke-width:2;stroke-linejoin:round}
+.ic .nv{fill:#31407a;stroke:#151c3d;stroke-width:2;stroke-linejoin:round}
+.ic .mt{fill:#cfd8e6;stroke:#55637f;stroke-width:2;stroke-linejoin:round}
+.ic .dk{fill:#56627e;stroke:#2a3350;stroke-width:2;stroke-linejoin:round}
+.ic .gy{fill:#8e9ab0;stroke:#4a5470;stroke-width:2;stroke-linejoin:round}
+.ic .ln{fill:none;stroke:#55637f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic .tl{fill:none;stroke:#55637f;stroke-width:1.5;stroke-linecap:round}
+.ic .tw{fill:none;stroke:#b9c4da;stroke-width:1.5;stroke-linecap:round}
+.ic .yl{fill:#ffc400;stroke:#8a6a00;stroke-width:2;stroke-linejoin:round}
+.ic .rd{fill:#e0453a;stroke:#7a1d17;stroke-width:2;stroke-linejoin:round}
+.ic .bl{fill:#3b82f6;stroke:#1d3f8a;stroke-width:2;stroke-linejoin:round}
+.ic .wh{fill:#f7f9fc;stroke:#8793ab;stroke-width:2;stroke-linejoin:round}
+.ic .bk{fill:#2a2d36;stroke:#0b0c10;stroke-width:2;stroke-linejoin:round}
+.ic .or{fill:#ff8a1f;stroke:#8a4300;stroke-width:2;stroke-linejoin:round}
+.ic .gn{fill:#2fb35a;stroke:#146a31;stroke-width:2;stroke-linejoin:round}
+.ic .cu{fill:#d9894a;stroke:#7a4318;stroke-width:2;stroke-linejoin:round}
+.ic .hole{fill:#e6ecf7;stroke:#55637f;stroke-width:2}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/*PHOTOS-START*/
+const PHOTOS={};
+/*PHOTOS-END*/
+/*DATA-START*/
+const ITEMS=[];
+const slugOf=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+function add(cat,name,fact,svg,grp){ITEMS.push({id:ITEMS.length,cat,name,slug:slugOf(name),fact,svg,grp:grp||cat,img:'',credit:''});}
+const shank=(x,w,y1,y2,cls='mt',step=8,tw='tl')=>{let s=`<rect class="${cls}" x="${x}" y="${y1}" width="${w}" height="${y2-y1}"/>`;for(let y=y1+6;y<y2-3;y+=step)s+=`<path class="${tw}" d="M${x} ${y}l${w} -3"/>`;return s;};
+const ruler=(y,x0,count,step,major)=>{let s=`<path class="ln" d="M${x0} ${y}H${x0+count*step}"/>`;for(let i=0;i<=count;i++){const h=i%major===0?9:(i%(major/2)===0?6:3.5);s+=`<path class="ln" d="M${x0+i*step} ${y}v-${h}"/>`;}return s;};
+const holeSVG=d=>{const r=d*15,cx=10+r;return `<rect class="mt" x="4" y="4" width="92" height="66" rx="4"/><circle class="hole" cx="${cx}" cy="37" r="${r}"/>`+ruler(86,10,20,3.75,8);};
+const gaugeSVG=(mm,s=12)=>{const r=mm*s/2,cx=10+r,cy=Math.min(40,66-r);return `<circle class="cu" cx="${cx}" cy="${cy}" r="${r}"/><circle cx="${cx-r*.3}" cy="${cy-r*.3}" r="${r*.3}" fill="#f0b98a" opacity=".7"/>`+ruler(78,10,Math.floor(80/s),s,2)+`<text x="50" y="94" text-anchor="middle" style="font:700 7px system-ui,sans-serif;fill:#55637f">each tick = 1 mm</text>`;};
+const romexSection=(jacket,top,mid)=>`<rect class="${jacket}" x="8" y="26" width="84" height="48" rx="24"/><circle class="${top}" cx="30" cy="50" r="12"/><circle class="cu" cx="50" cy="50" r="7"/><circle class="${mid}" cx="70" cy="50" r="12"/>`;
+
+/* ---------- FITTINGS ---------- */
+add('Fittings','EMT Set-Screw Connector','Slides onto EMT and locks with a set screw, then a locknut holds it at the box. Keep the screw tight so the fitting stays bonded.',
+`<rect class="mt" x="8" y="38" width="48" height="28" rx="3"/><path class="ln" d="M56 38v28"/><rect class="mt" x="56" y="42" width="26" height="20"/><path class="tl" d="M62 42v20M68 42v20M74 42v20"/><rect class="dk" x="26" y="26" width="14" height="12" rx="2"/><path class="tw" d="M29 32h8"/><rect class="mt" x="82" y="36" width="9" height="32" rx="2"/>`);
+add('Fittings','EMT Compression Coupling','Gland nuts squeeze the tubing for a tight joint, so compression fittings are often chosen where moisture is a concern.',
+`<rect class="mt" x="28" y="40" width="44" height="22"/><rect class="dk" x="10" y="34" width="20" height="34" rx="3"/><rect class="dk" x="70" y="34" width="20" height="34" rx="3"/><path class="tw" d="M15 34v34M22 34v34M78 34v34M85 34v34"/>`);
+add('Fittings','Conduit Locknut','Threads onto conduit inside a box. Its teeth bite into the metal so the connection stays tight and bonded.',
+`<circle class="mt" cx="50" cy="50" r="36"/><circle class="hole" cx="50" cy="50" r="18"/><path class="ln" d="M50 14v10M50 76v10M14 50h10M76 50h10M25 25l7 7M68 68l7 7M25 75l7-7M68 32l7-7"/><circle class="ln" cx="50" cy="50" r="26" stroke-dasharray="3 4"/>`);
+add('Fittings','Insulating Bushing','Screws onto the end of conduit inside the box so sharp edges can\u2019t damage the conductors being pulled through.',
+`<circle class="bk" cx="50" cy="50" r="36"/><circle class="hole" cx="50" cy="50" r="19"/><circle cx="50" cy="50" r="28" fill="none" stroke="#5a5f6e" stroke-width="2" stroke-dasharray="3 4"/>`);
+add('Fittings','Liquidtight Connector','Seals liquidtight flex to a box with a gland and gasket. Common on motors, HVAC and outdoor equipment.',
+`<rect class="bk" x="6" y="40" width="34" height="24" rx="3"/><path class="tw" d="M14 40v24M21 40v24M28 40v24M35 40v24"/><polygon class="mt" points="40,34 58,34 66,52 58,70 40,70 34,52"/><rect class="mt" x="62" y="42" width="24" height="20"/><path class="tl" d="M68 42v20M74 42v20M80 42v20"/>`);
+add('Fittings','Romex (NM) Cable Connector','Clamps Romex at a metal box knockout. Two screws grip the cable for strain relief and a locknut holds it in the box.',
+`<rect class="wh" x="0" y="44" width="14" height="16" rx="2"/><rect class="mt" x="14" y="36" width="44" height="32" rx="3"/><circle class="dk" cx="28" cy="36" r="6"/><circle class="dk" cx="46" cy="36" r="6"/><path class="tw" d="M25 36h6M43 36h6"/><rect class="mt" x="58" y="42" width="24" height="20"/><path class="tl" d="M64 42v20M70 42v20M76 42v20"/>`);
+add('Fittings','LB Conduit Body','An L-shaped body with a removable cover for pulling wire around a 90\u00b0 turn. LB, LL and LR say which side the opening is on.',
+`<path class="mt" d="M20 16H50V52H80V82H20Z"/><rect class="mt" x="24" y="6" width="22" height="10"/><rect class="mt" x="80" y="56" width="12" height="22"/><rect class="dk" x="28" y="30" width="44" height="44" rx="6"/><circle class="mt" cx="34" cy="36" r="3"/><circle class="mt" cx="66" cy="36" r="3"/><circle class="mt" cx="34" cy="68" r="3"/><circle class="mt" cx="66" cy="68" r="3"/>`);
+add('Fittings','90\u00b0 Conduit Elbow','A factory sweep gives a smooth 90\u00b0 bend. The NEC limits a run to 360\u00b0 of total bends between pull points.',
+`<path d="M30 10V50Q30 72 52 72H90" fill="none" stroke="#55637f" stroke-width="22"/><path d="M30 10V50Q30 72 52 72H90" fill="none" stroke="#cfd8e6" stroke-width="17"/><path class="tl" d="M19 36h22M19 22h22M62 61v22M76 61v22"/>`);
+add('Fittings','PVC Terminal Adapter','Glues onto PVC conduit on one end and threads into a box or fitting on the other, held with a locknut.',
+`<rect class="wh" x="8" y="36" width="32" height="30" rx="2"/><rect class="wh" x="40" y="42" width="34" height="18"/><path class="tl" d="M48 42v18M55 42v18M62 42v18M69 42v18"/><rect class="wh" x="74" y="38" width="9" height="26" rx="2"/>`);
+
+/* ---------- CLAMPS, STRAPS & BRACKETS ---------- */
+add('Clamps, Straps & Brackets','One-Hole Conduit Strap','Holds EMT to a surface with a single screw. EMT is typically supported within 3 ft of each box or fitting and every 10 ft.',
+`<circle class="mt" cx="50" cy="40" r="20"/><circle class="hole" cx="50" cy="40" r="12"/><path d="M26 40a24 24 0 0 1 48 0" fill="none" stroke="#55637f" stroke-width="8"/><path d="M26 40a24 24 0 0 1 48 0" fill="none" stroke="#aeb9cf" stroke-width="4"/><path class="mt" d="M26 40V66H74V40"/><rect class="mt" x="38" y="64" width="24" height="8" rx="2"/><circle class="hole" cx="50" cy="68" r="2.5"/>`);
+add('Clamps, Straps & Brackets','Two-Hole Conduit Strap','Does the same job as a one-hole strap but uses two screws for a firmer hold, especially on larger or heavier conduit.',
+`<circle class="mt" cx="50" cy="38" r="20"/><circle class="hole" cx="50" cy="38" r="12"/><path d="M26 38a24 24 0 0 1 48 0" fill="none" stroke="#55637f" stroke-width="8"/><path d="M26 38a24 24 0 0 1 48 0" fill="none" stroke="#aeb9cf" stroke-width="4"/><path class="mt" d="M26 38V62H12V72H88V62H74V38"/><circle class="hole" cx="22" cy="67" r="3"/><circle class="hole" cx="78" cy="67" r="3"/>`);
+add('Clamps, Straps & Brackets','Insulated Cable Staple','Secures Romex to framing. NM cable is supported within 12 in. of a box and every 4\u00bd ft.',
+`<ellipse class="wh" cx="50" cy="52" rx="24" ry="12"/><path class="ln" style="stroke-width:6;stroke:#8e9ab0" d="M28 40V84M72 40V84"/><rect class="or" x="22" y="30" width="56" height="12" rx="5"/>`);
+add('Clamps, Straps & Brackets','Nylon Cable Tie','Bundles conductors neatly. If a tie is holding up cable, make sure it is listed for support.',
+`<path d="M30 50H62c14 0 24 8 24 18s-10 18-24 18H46" fill="none" stroke="#8793ab" stroke-width="10" stroke-linecap="round"/><path d="M30 50H62c14 0 24 8 24 18s-10 18-24 18H46" fill="none" stroke="#f7f9fc" stroke-width="6" stroke-linecap="round"/><rect class="wh" x="10" y="38" width="22" height="24" rx="4"/><rect class="hole" x="16" y="46" width="10" height="8" rx="2"/><path class="tl" d="M44 78v14M52 78v14"/><path class="wh" d="M44 86H58V94H44Z"/>`);
+add('Clamps, Straps & Brackets','Strut Channel (Unistrut)','Slotted steel channel for supporting conduit, boxes and equipment with spring nuts, clamps and threaded rod.',
+`<path class="mt" d="M10 26H34V36H20V68H80V36H66V26H90V80H10Z"/><path class="tl" d="M10 26V80M90 26V80"/><rect class="dk" x="38" y="42" width="24" height="12" rx="2"/>`);
+add('Clamps, Straps & Brackets','Beam Clamp','Grips an I-beam flange and holds threaded rod to hang conduit trapezes or equipment.',
+`<path class="gy" d="M8 18H92V28H56V56H92V66H8V56H44V28H8Z"/><path class="dk" d="M68 50H96V82H68V74H88V58H68Z"/><rect class="mt" x="76" y="82" width="8" height="14"/><circle class="mt" cx="62" cy="56" r="0"/>`);
+add('Clamps, Straps & Brackets','Right-Angle Bracket','A simple L-shaped steel bracket for mounting equipment to a wall, strut or framing.',
+`<path class="mt" d="M20 12H42V58H88V80H20Z"/><circle class="hole" cx="31" cy="26" r="4"/><circle class="hole" cx="31" cy="46" r="4"/><circle class="hole" cx="31" cy="66" r="4"/><circle class="hole" cx="58" cy="69" r="4"/><circle class="hole" cx="76" cy="69" r="4"/>`);
+add('Clamps, Straps & Brackets','J-Hook Cable Support','Supports low-voltage and data cable, typically every 4\u20135 ft, keeping it up off the ceiling grid.',
+`<path d="M32 8V60Q32 88 54 88Q76 88 76 60" fill="none" stroke="#55637f" stroke-width="13" stroke-linecap="round"/><path d="M32 8V60Q32 88 54 88Q76 88 76 60" fill="none" stroke="#cfd8e6" stroke-width="8" stroke-linecap="round"/><rect class="dk" x="22" y="6" width="20" height="10" rx="2"/>`);
+add('Clamps, Straps & Brackets','Adjustable Bar Hanger','Spans between joists or studs and holds an outlet box at the right depth. Common for ceiling lights.',
+`<rect class="mt" x="6" y="40" width="88" height="10"/><path class="dk" d="M6 40V22l9 8zM94 40V22l-9 8z"/><rect class="dk" x="36" y="50" width="28" height="12" rx="2"/><path class="ln" d="M42 62v16M58 62v16"/><polygon class="mt" points="36,78 64,78 70,90 30,90"/><circle class="hole" cx="50" cy="45" r="2.5"/>`);
+
+/* ---------- BOXES ---------- */
+add('Boxes','Single-Gang Box (New Work)','Nailed to a stud before the drywall goes up. Holds one switch or receptacle.',
+`<rect class="bl" x="30" y="14" width="40" height="72" rx="4"/><rect class="hole" x="38" y="24" width="24" height="52" rx="2"/><path class="ln" d="M30 32H12M30 68H12" style="stroke-width:4"/><circle class="dk" cx="50" cy="19" r="3"/><circle class="dk" cx="50" cy="81" r="3"/>`);
+add('Boxes','Old-Work Box (Cut-In)','Goes into an existing wall. Swing-out wings tighten behind the drywall to hold it in place.',
+`<path class="gy" d="M30 24H12v14h18zM70 24h18v14H70z"/><rect class="bl" x="30" y="14" width="40" height="72" rx="4"/><rect class="hole" x="38" y="24" width="24" height="52" rx="2"/><circle class="dk" cx="50" cy="19" r="3"/><circle class="dk" cx="50" cy="81" r="3"/><path class="ln" d="M20 30h8M72 30h8"/>`);
+add('Boxes','4-Square Box','A 4\u2033 \u00d7 4\u2033 metal box with room for more conductors than a single-gang. Takes a cover or mud ring.',
+`<path class="mt" d="M8 8h18v18H8z"/><path class="mt" d="M74 74h18v18H74z"/><rect class="mt" x="16" y="16" width="68" height="68" rx="3"/><rect class="hole" x="26" y="26" width="48" height="48" rx="2"/><circle class="dk" cx="50" cy="20" r="3"/><circle class="dk" cx="50" cy="80" r="3"/><circle class="dk" cx="20" cy="50" r="3"/><circle class="dk" cx="80" cy="50" r="3"/><circle class="hole" cx="17" cy="17" r="3"/><circle class="hole" cx="83" cy="83" r="3"/>`);
+add('Boxes','Octagon Box','A common ceiling box for light fixtures. A fan needs a box that is specifically listed for fan support.',
+`<polygon class="mt" points="35,8 65,8 92,35 92,65 65,92 35,92 8,65 8,35"/><polygon class="hole" points="38,22 62,22 78,38 78,62 62,78 38,78 22,62 22,38"/><circle class="dk" cx="50" cy="50" r="7"/><circle class="hole" cx="50" cy="50" r="2.5"/>`);
+add('Boxes','Weatherproof (Bell) Box','Outdoor box with threaded hubs. Use with a listed in-use cover for outdoor receptacles.',
+`<circle class="gy" cx="50" cy="16" r="10"/><circle class="gy" cx="50" cy="84" r="10"/><circle class="gy" cx="16" cy="50" r="10"/><circle class="gy" cx="84" cy="50" r="10"/><rect class="gy" x="22" y="22" width="56" height="56" rx="6"/><rect class="hole" x="31" y="31" width="38" height="38" rx="3"/><circle class="hole" cx="50" cy="16" r="4"/><circle class="hole" cx="50" cy="84" r="4"/><circle class="hole" cx="16" cy="50" r="4"/><circle class="hole" cx="84" cy="50" r="4"/>`);
+add('Boxes','Breaker Panel','Houses the breakers that protect each circuit. Keep the required working space around it clear.',
+`<rect class="gy" x="18" y="6" width="64" height="88" rx="4"/><rect class="hole" x="25" y="12" width="50" height="76"/><rect class="rd" x="29" y="16" width="42" height="9" rx="2"/>`+[0,1,2,3,4,5].map(i=>`<rect class="dk" x="29" y="${30+i*9.5}" width="19" height="7" rx="1.5"/><rect class="dk" x="52" y="${30+i*9.5}" width="19" height="7" rx="1.5"/>`).join(''));
+
+/* ---------- WIRE & CABLE ---------- */
+add('Wire & Cable','THHN Building Wire','A single insulated conductor with a nylon jacket, pulled through conduit. Rated for 90\u00b0C in dry locations.',
+`<path d="M10 78L58 44" stroke="#7a1d17" stroke-width="18" stroke-linecap="round"/><path d="M10 78L58 44" stroke="#e0453a" stroke-width="13" stroke-linecap="round"/><path d="M58 44L90 22" stroke="#7a4318" stroke-width="9" stroke-linecap="round"/><path d="M58 44L90 22" stroke="#d9894a" stroke-width="5" stroke-linecap="round"/><path class="tw" d="M22 66l6 8M38 54l6 8" style="stroke:#fff;opacity:.5"/>`);
+add('Wire & Cable','MC (Metal-Clad) Cable','Flexible metal armor around insulated conductors, including a separate green ground wire.',
+`<rect class="gy" x="6" y="34" width="52" height="32" rx="4"/><path class="tl" d="M14 34l8 32M24 34l8 32M34 34l8 32M44 34l8 32" style="stroke:#e6ecf7"/><path d="M58 42H92" stroke="#2a2d36" stroke-width="6" stroke-linecap="round"/><path d="M58 50H92" stroke="#e0453a" stroke-width="6" stroke-linecap="round"/><path d="M58 58H92" stroke="#2fb35a" stroke-width="6" stroke-linecap="round"/><path d="M58 66H88" stroke="#f7f9fc" stroke-width="6" stroke-linecap="round"/>`);
+add('Conduit & Raceway','Flexible Metal Conduit (Greenfield)','An empty flexible raceway you pull conductors into. Often used for short whips to equipment.',
+`<path d="M8 74C28 74 28 28 50 28S72 74 92 74" fill="none" stroke="#55637f" stroke-width="22"/><path d="M8 74C28 74 28 28 50 28S72 74 92 74" fill="none" stroke="#cfd8e6" stroke-width="17"/><path d="M8 74C28 74 28 28 50 28S72 74 92 74" fill="none" stroke="#55637f" stroke-width="17" stroke-dasharray="2 5"/>`);
+add('Conduit & Raceway','Liquidtight Flexible Conduit','Flex conduit with a plastic jacket for wet locations. Used at outdoor equipment and motor connections.',
+`<path d="M8 74C28 74 28 28 50 28S72 74 92 74" fill="none" stroke="#0b0c10" stroke-width="22"/><path d="M8 74C28 74 28 28 50 28S72 74 92 74" fill="none" stroke="#2a2d36" stroke-width="18"/><path d="M8 74C28 74 28 28 50 28S72 74 92 74" fill="none" stroke="#6d7385" stroke-width="18" stroke-dasharray="1.5 7"/>`);
+add('Wire & Cable','UF-B Underground Feeder','Gray-sheathed cable rated for direct burial and wet locations.',
+romexSection('gy','bk','wh'));
+add('Wire & Cable','14/2 NM-B Romex (White Sheath)','14 AWG copper with a white sheath. Used on 15-amp circuits.',
+romexSection('wh','bk','wh'));
+add('Wire & Cable','12/2 NM-B Romex (Yellow Sheath)','12 AWG copper with a yellow sheath. Used on 20-amp circuits.',
+romexSection('yl','bk','wh'));
+add('Wire & Cable','10/2 NM-B Romex (Orange Sheath)','10 AWG copper with an orange sheath. Used on 30-amp circuits like dryers and water heaters.',
+romexSection('or','bk','wh'));
+add('Wire & Cable','8/3 & 6/3 NM-B (Black Sheath)','Black sheath is used on the larger sizes, 8 AWG and up. Often used for ranges and subpanel feeders.',
+romexSection('bk','rd','wh'));
+
+/* ---------- GAUGES & HOLE SIZES ---------- */
+add('Gauges & Hole Sizes','14 AWG Copper','1.63 mm across. Limited to 15 A overcurrent protection on a typical branch circuit.',gaugeSVG(1.63),'gauge');
+add('Gauges & Hole Sizes','12 AWG Copper','2.05 mm across. Limited to 20 A overcurrent protection on a typical branch circuit.',gaugeSVG(2.05),'gauge');
+add('Gauges & Hole Sizes','10 AWG Copper','2.59 mm across. Limited to 30 A overcurrent protection on a typical branch circuit.',gaugeSVG(2.59),'gauge');
+add('Gauges & Hole Sizes','8 AWG Copper','3.26 mm across. Rated up to 40 A in the 60\u00b0C column of the ampacity table.',gaugeSVG(3.26),'gauge');
+add('Gauges & Hole Sizes','1/2\u2033 Knockout (7/8\u2033 hole)','A 7/8\u2033 hole fits 1/2\u2033 trade-size conduit fittings and most NM cable connectors.',holeSVG(0.875),'hole');
+add('Gauges & Hole Sizes','3/4\u2033 Knockout (1-1/8\u2033 hole)','A 1-1/8\u2033 hole fits 3/4\u2033 trade-size fittings.',holeSVG(1.125),'hole');
+add('Gauges & Hole Sizes','1\u2033 Knockout (1-3/8\u2033 hole)','A 1-3/8\u2033 hole fits 1\u2033 trade-size fittings.',holeSVG(1.375),'hole');
+add('Gauges & Hole Sizes','1-1/4\u2033 Knockout (1-3/4\u2033 hole)','A 1-3/4\u2033 hole fits 1-1/4\u2033 trade-size fittings.',holeSVG(1.75),'hole');
+add('Gauges & Hole Sizes','1-1/2\u2033 Knockout (2\u2033 hole)','A 2\u2033 hole fits 1-1/2\u2033 trade-size fittings.',holeSVG(2),'hole');
+
+/* ---------- SCREWS & FASTENERS ---------- */
+add('Screws & Fasteners','Pan Head Machine Screw','6-32 pan head screws mount receptacles and switches to the box.',
+`<path class="mt" d="M28 26Q28 10 50 10Q72 10 72 26Z"/><path class="ln" d="M50 11V24"/>`+shank(43,14,26,90));
+add('Screws & Fasteners','Flat (Countersunk) Head Screw','The cone-shaped head sits flush with the surface when driven into a countersunk hole.',
+`<path class="mt" d="M22 14H78L58 30H42Z"/><path class="ln" d="M38 20h24"/>`+shank(43,14,30,90));
+add('Screws & Fasteners','Self-Drilling (TEK) Screw','Drills its own hole in thin steel. Used for strut, boxes and equipment on metal studs.',
+`<rect class="mt" x="34" y="8" width="32" height="14" rx="1"/><rect class="mt" x="26" y="22" width="48" height="6" rx="2"/>`+shank(44,12,28,74)+`<path class="mt" d="M44 74H56L50 96Z"/><path class="tl" d="M47 78l3 12"/>`);
+add('Screws & Fasteners','Drywall Screw','The bugle head pulls flush without tearing drywall. Not meant for heavy structural loads.',
+`<path class="dk" d="M24 12Q50 6 76 12L58 30H42Z"/><path class="tw" d="M44 14H56M50 10V20"/><path class="dk" d="M43 30H57V78L50 96L43 78Z"/>`+[36,44,52,60,68,76].map(y=>`<path class="tw" d="M43 ${y}l14 -3"/>`).join(''));
+add('Screws & Fasteners','Green Ground Screw','A green-headed 10-32 screw for bonding the grounding conductor to a metal box.',
+`<path class="gn" d="M28 26Q28 10 50 10Q72 10 72 26Z"/><path class="ln" d="M50 11V24" style="stroke:#146a31"/>`+shank(43,14,26,80));
+add('Screws & Fasteners','Tapcon Concrete Screw','A blue masonry screw. Drill the pilot hole first with a carbide masonry bit.',
+`<rect class="bl" x="34" y="8" width="32" height="14" rx="1"/><rect class="bl" x="26" y="22" width="48" height="6" rx="2"/>`+shank(43,14,28,92,'bl',8,'tw'));
+add('Screws & Fasteners','Lag Screw','A heavy hex-head wood screw for mounting heavy equipment to framing.',
+`<polygon class="mt" points="32,8 68,8 74,20 68,32 32,32 26,20"/>`+shank(39,22,32,84,'mt',11)+`<path class="mt" d="M39 84H61L50 98Z"/>`);
+add('Screws & Fasteners','Spring-Wing Toggle Bolt','The spring wings open behind a hollow wall to hold equipment to drywall.',
+`<path class="mt" d="M36 12Q50 2 64 12V18H36Z"/><rect class="mt" x="46" y="18" width="8" height="44"/><path class="gy" d="M50 60L16 72L20 82L50 70L80 82L84 72Z"/><rect class="dk" x="42" y="54" width="16" height="12" rx="2"/>`);
+
+/* ---------- BITS ---------- */
+add('Bits','Spade Bit','A flat paddle bit for fast holes through wood studs for cable runs.',
+`<rect class="mt" x="46" y="4" width="8" height="30"/><path class="mt" d="M24 34H76V72H56L50 90L44 72H24Z"/><circle class="hole" cx="50" cy="46" r="3.5"/>`);
+add('Bits','Auger (Ship) Bit','A spiral bit with a screw tip that pulls itself through deep holes in joists and studs.',
+`<rect class="mt" x="46" y="4" width="8" height="20"/><rect class="mt" x="47" y="24" width="6" height="58"/>`+[0,1,2,3,4,5].map(i=>`<path class="mt" d="M36 ${28+i*9}L64 ${34+i*9}L64 ${40+i*9}L36 ${34+i*9}Z"/>`).join('')+`<path class="mt" d="M44 82H56L50 96Z"/>`);
+add('Bits','Self-Feed Bit','The screw tip pulls it in quickly. Good for large holes in framing. Use a powerful, preferably right-angle, drill.',
+`<rect class="mt" x="46" y="4" width="8" height="22"/><rect class="mt" x="44" y="26" width="12" height="26"/><path class="mt" d="M22 52H78V74H22Z"/><path class="mt" d="M22 52l-6-8 8 3zM78 52l6-8-8 3z"/><path class="mt" d="M44 74H56L50 96Z"/><path class="tl" d="M34 52v22M66 52v22"/>`);
+add('Bits','Hole Saw','A toothed cup that cuts large holes for boxes, conduit and recessed lights.',
+`<rect class="dk" x="44" y="6" width="12" height="34"/><rect class="mt" x="20" y="40" width="60" height="38" rx="2"/><path class="mt" d="M20 78l7.5 10 7.5-10 7.5 10 7.5-10 7.5 10 7.5-10 7.5 10 7.5-10z"/><rect class="dk" x="47" y="40" width="6" height="52"/>`);
+add('Bits','Step Bit','A cone with stepped sizes that punches clean holes in sheet metal and enclosures.',
+`<rect class="mt" x="45" y="4" width="10" height="16"/><rect class="yl" x="22" y="20" width="56" height="14" rx="2"/><rect class="yl" x="31" y="34" width="38" height="14" rx="2"/><rect class="yl" x="38" y="48" width="24" height="14" rx="2"/><rect class="yl" x="43" y="62" width="14" height="14" rx="2"/><path class="yl" d="M43 76H57L50 94Z"/>`);
+add('Bits','Twist Drill Bit','The standard spiral-fluted bit for drilling metal and wood.',
+`<rect class="mt" x="46" y="4" width="8" height="30"/><path class="mt" d="M41 34H59V78L50 94L41 78Z"/><path class="ln" d="M41 42l18 6M41 52l18 6M41 62l18 6M41 72l18 6"/>`);
+add('Bits','Masonry Bit','Has a carbide tip. Use it with a hammer drill for brick and concrete.',
+`<rect class="mt" x="46" y="4" width="8" height="30"/><path class="mt" d="M41 34H59V74H41Z"/><path class="ln" d="M41 42l18 6M41 52l18 6M41 62l18 6"/><path class="dk" d="M38 74H62L50 96Z"/>`);
+add('Bits','Flex (Installer) Bit','Has a hole in the tip so you can hook a fish line or wire through a drilled hole in framing.',
+`<rect class="mt" x="47" y="4" width="6" height="60"/><path class="mt" d="M38 64H62L58 92H42Z"/><circle class="hole" cx="50" cy="82" r="3.5"/><path class="tl" d="M42 70l16 4"/>`);
+
+/* ---------- TOOLS ---------- */
+add('Tools','Lineman\u2019s Pliers','Grips, bends, twists and cuts wire. The all-rounder in every electrician\u2019s pouch.',
+`<path d="M38 66L22 96M62 66L78 96" stroke="#7a1d17" stroke-width="15" stroke-linecap="round"/><path d="M38 66L22 96M62 66L78 96" stroke="#e0453a" stroke-width="11" stroke-linecap="round"/><path class="mt" d="M32 56L30 10H70L68 56Z"/><path class="ln" d="M50 12v34"/><path class="ln" d="M36 22h8M56 22h8"/><circle class="dk" cx="50" cy="60" r="7"/>`);
+add('Tools','Wire Strippers','Notches for each gauge strip insulation without nicking the copper.',
+`<path d="M40 60L24 96M60 60L76 96" stroke="#8a6a00" stroke-width="15" stroke-linecap="round"/><path d="M40 60L24 96M60 60L76 96" stroke="#ffc400" stroke-width="11" stroke-linecap="round"/><path class="mt" d="M34 58L36 14Q50 6 64 14L66 58Z"/><circle class="hole" cx="40" cy="26" r="2.5"/><circle class="hole" cx="40" cy="36" r="3.5"/><circle class="hole" cx="40" cy="47" r="4.5"/><circle class="dk" cx="50" cy="60" r="6"/>`);
+add('Tools','Diagonal Cutters (Dikes)','Cuts wire close and flush. Electricians call them dikes.',
+`<path d="M40 64L26 96M60 64L74 96" stroke="#1d3f8a" stroke-width="15" stroke-linecap="round"/><path d="M40 64L26 96M60 64L74 96" stroke="#3b82f6" stroke-width="11" stroke-linecap="round"/><path class="mt" d="M34 60C28 44 30 26 38 12L56 22C52 34 56 48 66 60Z"/><path class="ln" d="M38 14L56 24"/><circle class="dk" cx="50" cy="62" r="6"/>`);
+add('Tools','Multimeter','Measures voltage, current and resistance. Prove it on a known source before and after testing.',
+`<rect class="yl" x="24" y="6" width="52" height="88" rx="9"/><rect class="hole" x="31" y="13" width="38" height="22" rx="3"/><path class="ln" d="M37 24h8M52 24h12"/><circle class="bk" cx="50" cy="56" r="15"/><path class="tw" d="M50 56V44"/><circle class="bk" cx="36" cy="84" r="4"/><circle class="bk" cx="50" cy="84" r="4"/><circle class="bk" cx="64" cy="84" r="4"/>`);
+add('Tools','Non-Contact Voltage Tester','A quick check for voltage, but it can miss live circuits. Confirm with a multimeter.',
+`<rect class="rd" x="38" y="10" width="24" height="66" rx="7"/><rect class="wh" x="42" y="76" width="16" height="6"/><path class="wh" d="M44 82H56L52 94H48Z"/><rect class="dk" x="64" y="18" width="4" height="40" rx="2"/><circle class="yl" cx="50" cy="24" r="5"/><rect class="dk" x="44" y="40" width="12" height="8" rx="2"/>`);
+add('Tools','Fish Tape','A steel or fiberglass tape pushed through conduit so you can pull wire.',
+`<circle class="bk" cx="44" cy="52" r="36"/><circle class="yl" cx="44" cy="52" r="30"/><circle class="hole" cx="44" cy="52" r="14"/><circle class="dk" cx="44" cy="52" r="4"/><rect class="dk" x="34" y="6" width="20" height="10" rx="3"/><path d="M80 60H96" stroke="#55637f" stroke-width="4" stroke-linecap="round"/><circle class="hole" cx="94" cy="60" r="2"/>`);
+add('Tools','Conduit Bender','Bends EMT. Marks and arrows on the head help set 90\u00b0 bends, offsets and kicks.',
+`<rect class="mt" x="46" y="34" width="8" height="62"/><path class="mt" d="M22 40V30Q22 8 50 8Q78 8 78 30V40H62V32Q62 24 50 24Q38 24 38 32V40Z"/><rect class="dk" x="38" y="66" width="24" height="7" rx="2"/><path class="ln" d="M44 12v8M56 12v8"/>`);
+add('Tools','Nut Driver','A hex socket on a handle for tightening hex-head screws and hardware.',
+`<rect class="or" x="34" y="4" width="32" height="46" rx="10"/><path class="tw" d="M42 12v30M50 12v30M58 12v30" style="stroke:#8a4300"/><rect class="mt" x="46" y="50" width="8" height="30"/><path class="dk" d="M40 80H60V96H40Z"/><circle class="hole" cx="50" cy="90" r="3"/>`);
+/* ================= v2 ADDITIONS ================= */
+const hexP=(cx,cy,r,rot=Math.PI/6)=>[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i+rot;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1);}).join(' ');
+const dot=(cx,cy,r,fill,cu)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#7d8aa5" stroke-width="1.5"/>`+(cu?`<circle class="cu" cx="${cx}" cy="${cy}" r="${r*0.5}" style="stroke-width:1"/>`:'');
+const pair=(x,y,a,b)=>`<circle cx="${x-5}" cy="${y-3}" r="7" fill="${a}" stroke="#55637f" stroke-width="1.2"/><circle cx="${x+5}" cy="${y+3}" r="7" fill="${b}" stroke="#55637f" stroke-width="1.2"/>`;
+const strand7=(fill,stroke)=>[[50,50]].concat([0,1,2,3,4,5].map(i=>[50+19*Math.cos(Math.PI/3*i),50+19*Math.sin(Math.PI/3*i)])).map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.5" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`).join('');
+const endRing=(cx,cy,r,w,cls)=>`<circle class="${cls}" cx="${cx}" cy="${cy}" r="${r}"/><circle class="hole" cx="${cx}" cy="${cy}" r="${r-w}"/>`;
+const hand=cls=>`<g class="${cls}"><rect x="8" y="48" width="11" height="34" rx="5.5" transform="rotate(-35 13 65)"/><rect x="28" y="8" width="11" height="46" rx="5.5"/><rect x="40.5" y="3" width="11" height="50" rx="5.5"/><rect x="53" y="6" width="11" height="48" rx="5.5"/><rect x="65.5" y="14" width="11" height="42" rx="5.5"/><rect x="27" y="40" width="50" height="48" rx="14"/><rect x="29" y="42" width="46" height="40" rx="12" style="stroke:none"/></g>`;
+const outlet=(y,t)=>`<rect x="30" y="${y-15}" width="40" height="34" rx="6" fill="#eef2f8" stroke="#8793ab" stroke-width="1.5"/><rect class="bk" x="38" y="${y-9}" width="4" height="10" rx="1"/><rect class="bk" x="58" y="${y-9}" width="4" height="12" rx="1"/>`+(t?`<rect class="bk" x="55" y="${y-5}" width="11" height="3"/>`:'')+`<circle class="bk" cx="50" cy="${y+9}" r="3.5"/>`;
+const brk=(w,label,fs)=>{const x=50-w/2;return `<rect class="dk" x="${x}" y="8" width="${w}" height="84" rx="4"/><rect class="bk" x="${x+4}" y="14" width="${w-8}" height="26" rx="3"/><rect class="wh" x="${x+6}" y="16" width="${w-12}" height="6" rx="2"/><text x="50" y="66" text-anchor="middle" style="font-size:${fs||14}px">${label}</text>`;};
+
+/* ---- Nuts, Bolts & Washers ---- */
+add('Nuts, Bolts & Washers','Hex Nut','Matches a bolt or threaded-rod size. “1/4-20” means 1/4″ diameter with 20 threads per inch.',
+`<polygon class="mt" points="${hexP(50,50,40)}"/><circle class="tw" cx="50" cy="50" r="32"/><circle class="hole" cx="50" cy="50" r="17"/><circle class="tl" cx="50" cy="50" r="17" stroke-dasharray="2 3"/>`);
+add('Nuts, Bolts & Washers','Nylon-Insert Lock Nut','A nylon ring in the top grips the threads so vibration can’t back the nut off. Not for high-heat spots.',
+`<rect class="mt" x="20" y="52" width="60" height="34" rx="3"/><path class="tl" d="M40 52v34M60 52v34"/><path class="bl" d="M26 52V42Q26 22 50 22Q74 22 74 42V52Z"/><path class="tw" d="M36 36Q50 26 64 36" style="stroke:#dbeafe"/>`);
+add('Nuts, Bolts & Washers','Wing Nut','Has “wings” so it can be tightened and loosened by hand, with no tools.',
+`<path class="mt" d="M36 62Q8 64 8 30Q8 22 16 26Q32 34 38 50Z"/><path class="mt" d="M64 62Q92 64 92 30Q92 22 84 26Q68 34 62 50Z"/><path class="mt" d="M34 48H66V86H34Z"/><ellipse class="hole" cx="50" cy="48" rx="10" ry="4"/>`);
+add('Nuts, Bolts & Washers','Flat Washer','Spreads a fastener’s clamping load over a larger area so it doesn’t dig into the material.',
+`<circle class="mt" cx="50" cy="50" r="40"/><circle class="tw" cx="50" cy="50" r="33"/><circle class="hole" cx="50" cy="50" r="15"/>`);
+add('Nuts, Bolts & Washers','Split Lock Washer','Its spring action keeps tension on the fastener to help resist loosening from vibration.',
+`<g transform="rotate(-60 50 50)"><circle cx="50" cy="50" r="30" fill="none" stroke="#55637f" stroke-width="17" stroke-dasharray="172 17"/><circle cx="50" cy="50" r="30" fill="none" stroke="#cfd8e6" stroke-width="12" stroke-dasharray="172 17"/></g>`);
+add('Nuts, Bolts & Washers','Hex Bolt','Hex head turned with a wrench or socket. Used with a nut or tapped hole to mount equipment and strut hardware.',
+`<rect class="mt" x="28" y="6" width="44" height="20" rx="2"/><path class="tl" d="M42 6v20M58 6v20"/><rect class="mt" x="42" y="26" width="16" height="26"/>`+shank(42,16,52,86)+`<path class="mt" d="M42 86H58L55 94H45Z"/>`);
+add('Nuts, Bolts & Washers','Carriage Bolt','Smooth domed head with a square neck that bites into wood or a square hole so it won’t spin while you tighten the nut.',
+`<path class="mt" d="M24 28Q24 6 50 6Q76 6 76 28Z"/><rect class="dk" x="38" y="28" width="24" height="12"/><path class="tw" d="M44 28v12M50 28v12M56 28v12"/>`+shank(42,16,40,90));
+add('Nuts, Bolts & Washers','Threaded Rod (All-Thread)','Fully threaded rod, commonly 3/8″ or 1/2″. With strut and beam clamps it hangs conduit trapezes and equipment.',
+`<g transform="rotate(-35 50 50)">`+shank(40,20,-20,120,'mt',8)+`</g>`);
+add('Nuts, Bolts & Washers','Strut Channel (Spring) Nut','A spring holds the nut up inside the strut slot so you can drop a bolt in and tighten it anywhere along the channel.',
+`<rect class="dk" x="14" y="56" width="72" height="16" rx="2"/><circle class="hole" cx="50" cy="64" r="5"/><path class="ln" d="M30 56L24 48L36 42L24 34L36 28L30 22M70 56L76 48L64 42L76 34L64 28L70 22" style="stroke:#8793ab;stroke-width:3"/>`);
+add('Nuts, Bolts & Washers','K-Lock (Keps) Nut','A hex nut with a captive toothed washer already attached, so it bites in and resists loosening.',
+`<circle class="gy" cx="50" cy="50" r="42"/><circle class="tl" cx="50" cy="50" r="42" stroke-dasharray="3 3.2"/><polygon class="mt" points="${hexP(50,50,28)}"/><circle class="hole" cx="50" cy="50" r="12"/>`);
+
+/* ---- more Screws & Fasteners ---- */
+add('Screws & Fasteners','Sheet Metal Screw','Sharp point and coarse threads cut their own threads in thin metal. Common for fastening enclosures and covers.',
+`<path class="mt" d="M28 22Q28 8 50 8Q72 8 72 22Z"/><path class="ln" d="M42 14h16M50 10v8"/>`+shank(43,14,22,74,'mt',5)+`<path class="mt" d="M43 74H57L50 96Z"/>`);
+add('Screws & Fasteners','Wood Screw','Tapered shank with a smooth upper section that pulls two pieces tight. Used for mounting to framing.',
+`<path class="mt" d="M22 10H78L58 28H42Z"/><path class="ln" d="M38 18h24"/><rect class="mt" x="45" y="28" width="10" height="24"/>`+shank(42,16,52,84,'mt',6)+`<path class="mt" d="M42 84H58L50 98Z"/>`);
+add('Screws & Fasteners','Plastic Wall Anchor','Expands in a drilled hole in drywall or masonry to give a screw something to grip. For light loads only.',
+`<rect class="bl" x="28" y="8" width="44" height="9" rx="3"/><path class="bl" d="M34 17H66L61 80Q50 96 39 80Z"/><path class="tw" d="M40 30h20M41 42h18M42 54h16M43 66h14" style="stroke:#dbeafe"/><path class="tl" d="M50 17V84" style="stroke:#1d3f8a"/>`);
+add('Screws & Fasteners','Wedge Anchor','Set in concrete. Tightening the nut pulls the stud against an expansion clip that locks it in the hole.',
+`<rect class="mt" x="34" y="6" width="32" height="16" rx="2"/><path class="tl" d="M44 6v16M56 6v16"/><rect class="gy" x="28" y="22" width="44" height="6" rx="2"/><rect class="mt" x="45" y="28" width="10" height="62"/><path class="dk" d="M42 62H58V82H42Z"/><path class="mt" d="M44 82H56L50 96Z"/>`);
+
+/* ---- Conduit & Raceway ---- */
+add('Conduit & Raceway','EMT (Electrical Metallic Tubing)','Thin-wall steel tubing joined with set-screw or compression fittings. Light and easy to bend, so it is the go-to for indoor work.',
+`<rect class="mt" x="6" y="34" width="58" height="32" rx="2"/><path class="tw" d="M8 42H62"/>`+endRing(80,50,16,3,'mt'));
+add('Conduit & Raceway','RMC (Rigid Metal Conduit)','Heavy threaded galvanized steel pipe with the thickest wall of the metal conduits. Allowed in nearly every location, including hazardous ones.',
+`<rect class="gy" x="6" y="34" width="58" height="32" rx="2"/><path class="tw" d="M8 42H62"/><path class="tl" d="M10 34v32M16 34v32M22 34v32"/>`+endRing(80,50,16,8,'gy'));
+add('Conduit & Raceway','IMC (Intermediate Metal Conduit)','Threaded steel conduit with a thinner wall than RMC. Lighter, but still much tougher than EMT.',
+`<rect class="mt" x="6" y="34" width="58" height="32" rx="2" style="fill:#b7c3d8"/><path class="tw" d="M8 42H62"/><path class="tl" d="M10 34v32M16 34v32M22 34v32"/>`+endRing(80,50,16,5,'mt'));
+add('Conduit & Raceway','PVC Conduit (Schedule 40)','Rigid plastic conduit joined with solvent cement. It won’t corrode, so it is common underground and in wet areas, but it expands with heat and needs expansion fittings on long runs.',
+`<rect class="wh" x="6" y="36" width="46" height="28" rx="2"/><rect class="wh" x="48" y="31" width="18" height="38" rx="3"/>`+endRing(82,50,15,4,'wh'));
+add('Conduit & Raceway','ENT (Smurf Tube)','Blue corrugated nonmetallic tubing you can bend by hand. It is limited to concealed locations such as inside walls and under slabs.',
+`<rect class="bl" x="6" y="34" width="58" height="32" rx="6"/>`+[14,21,28,35,42,49,56].map(x=>`<path class="tl" d="M${x} 34v32" style="stroke:#1d3f8a"/>`).join('')+endRing(80,50,16,3,'bl'));
+
+/* ---- more Fittings ---- */
+add('Fittings','RMC Threaded Coupling','Threads onto two lengths of threaded conduit. It must be wrench-tight to keep a solid electrical connection along the run.',
+`<rect class="mt" x="18" y="34" width="64" height="32" rx="4"/><path class="tw" d="M26 40v20M32 40v20M38 40v20M62 40v20M68 40v20M74 40v20"/>`);
+add('Fittings','Grounding Bushing','A bushing with a lug for a bonding jumper. It bonds the raceway at service equipment or where oversized knockouts need it.',
+`<circle class="bk" cx="42" cy="56" r="32"/><circle class="hole" cx="42" cy="56" r="17"/><rect class="mt" x="62" y="10" width="28" height="28" rx="3"/><circle class="dk" cx="76" cy="24" r="7"/><path class="tw" d="M72 24h8"/>`);
+add('Fittings','Threaded Conduit Hub (Myers)','Gives a watertight conduit entry into a box or enclosure. A rubber sealing ring seals against the box.',
+`<polygon class="mt" points="${hexP(50,28,26,0)}"/><circle class="hole" cx="50" cy="28" r="11"/><rect class="bk" x="28" y="52" width="44" height="8" rx="4"/><rect class="mt" x="34" y="60" width="32" height="34"/>`+[0,1,2,3,4].map(i=>`<path class="tl" d="M34 ${66+i*6}l32 -3"/>`).join(''));
+add('Fittings','Conduit Nipple','A short piece of conduit, threaded on both ends. For nipples 24″ or shorter the NEC permits a 60% fill instead of 40%.',
+`<rect class="mt" x="8" y="36" width="84" height="28" rx="2"/><path class="tw" d="M10 44H90"/>`+[10,16,22,28].map(x=>`<path class="tl" d="M${x} 36v28"/>`).join('')+[72,78,84,90].map(x=>`<path class="tl" d="M${x} 36v28"/>`).join(''));
+
+/* ---- more Boxes ---- */
+add('Boxes','Handy Box (Utility Box)','A shallow surface-mount metal box for one device. Common with exposed EMT in garages, shops and unfinished spaces.',
+`<rect class="mt" x="20" y="10" width="60" height="80" rx="5"/><rect class="hole" x="30" y="20" width="40" height="60" rx="3"/><circle class="dk" cx="14" cy="50" r="4"/><circle class="dk" cx="86" cy="50" r="4"/><circle class="dk" cx="50" cy="15" r="2.5"/><circle class="dk" cx="50" cy="85" r="2.5"/>`);
+add('Boxes','Pull / Junction Box','A larger box for pulling or splicing conductors. A straight pull must be at least 8× the trade size of the largest raceway.',
+`<rect class="gy" x="8" y="8" width="84" height="84" rx="4"/><rect class="mt" x="16" y="16" width="68" height="68"/><circle class="dk" cx="22" cy="22" r="4"/><circle class="dk" cx="78" cy="22" r="4"/><circle class="dk" cx="22" cy="78" r="4"/><circle class="dk" cx="78" cy="78" r="4"/>`);
+add('Boxes','Safety Switch (Disconnect)','A lockable means of shutting equipment off at the equipment, such as an AC unit. It can be fused or non-fused.',
+`<rect class="gy" x="22" y="6" width="56" height="88" rx="4"/><rect class="hole" x="28" y="12" width="44" height="12"/><rect class="bk" x="44" y="32" width="12" height="38" rx="2"/><rect class="rd" x="40" y="74" width="20" height="8" rx="2"/>`);
+add('Boxes','Meter Socket','Mounts the utility’s kWh meter. The utility usually owns the meter, while the socket is installed by the electrician to the utility’s specs.',
+`<rect class="gy" x="20" y="6" width="60" height="88" rx="5"/><circle class="wh" cx="50" cy="46" r="26"/><circle class="hole" cx="50" cy="46" r="18"/><path class="ln" d="M42 44h16M42 52h16"/><rect class="dk" x="38" y="78" width="24" height="8" rx="2"/>`);
+add('Boxes','Wireway (Gutter)','A sheet-metal trough with a hinged cover for routing and splicing many conductors. Conductor fill is limited to 20% of its cross-section.',
+`<rect class="gy" x="6" y="32" width="88" height="36" rx="3"/><path class="tw" d="M6 40H94M6 60H94" style="stroke:#e6ecf7"/><circle class="dk" cx="14" cy="50" r="3"/><circle class="dk" cx="86" cy="50" r="3"/><rect class="hole" x="30" y="44" width="40" height="12" rx="2"/>`);
+
+/* ---- Devices ---- */
+add('Devices','Duplex Receptacle (15 A)','The standard 15 A, 125 V outlet. The round hole is the ground and the taller slot is the neutral.',
+`<rect class="wh" x="22" y="4" width="56" height="92" rx="6"/>`+outlet(27,0)+outlet(72,0)+`<circle class="gy" cx="50" cy="7" r="2.5"/><circle class="gy" cx="50" cy="93" r="2.5"/>`);
+add('Devices','GFCI Receptacle','Has TEST and RESET buttons. It trips when about 4–6 mA leaks to ground, protecting people. Test it monthly.',
+`<rect class="wh" x="22" y="2" width="56" height="96" rx="6"/>`+outlet(20,0)+outlet(80,0)+`<rect class="bk" x="33" y="44" width="15" height="12" rx="2"/><rect class="rd" x="52" y="44" width="15" height="12" rx="2"/>`);
+add('Devices','Single-Pole Toggle Switch','Opens or closes the hot conductor to control a load from one location. Switch the hot, not the neutral.',
+`<rect class="wh" x="26" y="4" width="48" height="92" rx="6"/><rect class="hole" x="40" y="26" width="20" height="48" rx="5"/><rect class="dk" x="44" y="30" width="12" height="22" rx="4"/><circle class="gy" cx="50" cy="12" r="2.5"/><circle class="gy" cx="50" cy="88" r="2.5"/>`);
+add('Devices','20 A Receptacle (T-Slot)','Rated 20 A (NEMA 5-20R). The T-shaped neutral slot accepts 20 A plugs as well as standard 15 A plugs.',
+`<rect class="wh" x="22" y="4" width="56" height="92" rx="6"/>`+outlet(27,1)+outlet(72,1)+`<circle class="gy" cx="50" cy="7" r="2.5"/><circle class="gy" cx="50" cy="93" r="2.5"/>`);
+
+/* ---- Breakers & Fuses ---- */
+add('Breakers & Fuses','Single-Pole Breaker','Protects one ungrounded conductor on 120 V circuits. Typically 15 or 20 A for lighting and receptacles.',
+brk(30,'20'));
+add('Breakers & Fuses','Double-Pole Breaker','Two linked poles with a common trip, used on 240 V circuits such as dryers, ranges and water heaters.',
+`<rect class="dk" x="20" y="8" width="60" height="84" rx="4"/><rect class="bk" x="25" y="14" width="22" height="26" rx="3"/><rect class="bk" x="53" y="14" width="22" height="26" rx="3"/><rect class="gy" x="25" y="12" width="50" height="5" rx="2"/><text x="50" y="66" text-anchor="middle" style="font-size:14px">40</text>`);
+add('Breakers & Fuses','GFCI Breaker','Trips on ground-fault current of about 4–6 mA, protecting people on the whole circuit. Has a test button and a white pigtail.',
+brk(34,'GFCI',10)+`<circle class="yl" cx="50" cy="80" r="6"/><path d="M33 84Q8 84 8 62" fill="none" stroke="#f7f9fc" stroke-width="4" stroke-linecap="round"/>`);
+add('Breakers & Fuses','AFCI Breaker','Detects dangerous arcing in the wiring and trips before it starts a fire. Required for many living areas.',
+brk(34,'AFCI',10)+`<circle class="gn" cx="50" cy="80" r="6"/><path d="M33 84Q8 84 8 62" fill="none" stroke="#f7f9fc" stroke-width="4" stroke-linecap="round"/>`);
+add('Breakers & Fuses','Main Breaker','Shuts off everything in the panel. Its rating, commonly 100–200 A, matches the service size.',
+`<rect class="dk" x="14" y="8" width="72" height="84" rx="5"/><rect class="bk" x="24" y="14" width="52" height="32" rx="4"/><rect class="rd" x="30" y="19" width="40" height="8" rx="2"/><text x="50" y="68" text-anchor="middle" style="font-size:12px">MAIN</text><text x="50" y="84" text-anchor="middle" style="font-size:12px">200</text>`);
+add('Breakers & Fuses','Cartridge Fuse (Ferrule)','Ferrule-type cartridge fuses cover ratings up to 60 A. Larger fuses use knife-blade ends.',
+`<rect class="wh" x="14" y="38" width="72" height="24"/><rect class="mt" x="6" y="36" width="16" height="28" rx="2"/><rect class="mt" x="78" y="36" width="16" height="28" rx="2"/><rect x="34" y="38" width="32" height="24" fill="#ffc400"/>`);
+add('Breakers & Fuses','Plug Fuse (Edison Base)','A screw-in fuse for older residential panels, rated up to 30 A. Type S versions use non-interchangeable bases.',
+`<path class="mt" d="M30 56H70V88Q50 98 30 88Z"/>`+[0,1,2,3].map(i=>`<path class="tl" d="M30 ${62+i*7}l40 -3"/>`).join('')+`<path class="wh" d="M26 56V34Q26 12 50 12Q74 12 74 34V56Z"/><circle class="hole" cx="50" cy="34" r="13"/><path class="ln" d="M40 34h20" style="stroke:#8a6a00"/>`);
+
+/* ---- Cables & conductors ---- */
+add('Wire & Cable','Solid Copper Conductor','One solid copper core. It holds its shape and terminates well, so it is used for branch circuit wiring.',
+`<circle class="bl" cx="50" cy="50" r="42"/><circle class="cu" cx="50" cy="50" r="28"/><circle cx="42" cy="42" r="9" fill="#f0b98a" opacity=".7"/>`,'conductor');
+add('Wire & Cable','Stranded Copper Conductor','Many small strands twisted together. More flexible and easier to pull; larger sizes such as 8 AWG and up are normally stranded.',
+`<circle class="bl" cx="50" cy="50" r="42"/>`+strand7('#d9894a','#7a4318'),'conductor');
+add('Wire & Cable','Aluminum Stranded Conductor','Lighter and cheaper than copper and common on services and feeders. Use AL-rated lugs and antioxidant compound.',
+`<circle class="bk" cx="50" cy="50" r="42"/>`+strand7('#cfd8e6','#7d8aa5'),'conductor');
+add('Wire & Cable','Bare Copper Ground Wire','Uncovered copper used for grounding and bonding, such as the grounding electrode conductor.',
+`<g fill="none" stroke="#7a4318" stroke-width="9"><ellipse cx="50" cy="32" rx="36" ry="13"/><ellipse cx="50" cy="50" rx="36" ry="13"/><ellipse cx="50" cy="68" rx="36" ry="13"/></g><g fill="none" stroke="#d9894a" stroke-width="5"><ellipse cx="50" cy="32" rx="36" ry="13"/><ellipse cx="50" cy="50" rx="36" ry="13"/><ellipse cx="50" cy="68" rx="36" ry="13"/></g>`,'conductor');
+add('Wire & Cable','SER Cable','Round service-entrance cable, commonly used for sub-panel feeders, ranges and dryers.',
+`<circle class="gy" cx="50" cy="50" r="42"/>`+dot(34,36,12,'#2a2d36',1)+dot(66,36,12,'#e0453a',1)+dot(34,64,12,'#f7f9fc',1)+`<circle class="cu" cx="66" cy="64" r="10"/>`);
+add('Wire & Cable','SEU Cable','Flat gray service-entrance cable with a bare neutral. Often used from the meter to the panel on overhead services.',
+`<rect class="gy" x="5" y="28" width="90" height="44" rx="22"/>`+dot(30,50,13,'#2a2d36',1)+dot(70,50,13,'#2a2d36',1)+`<circle class="cu" cx="50" cy="40" r="5"/><circle class="cu" cx="50" cy="60" r="5"/><circle class="cu" cx="50" cy="50" r="4"/>`);
+add('Wire & Cable','Cat6 Data Cable','Four twisted pairs for data, carrying gigabit Ethernet up to 100 m. It is limited-energy wiring and stays separate from power.',
+`<circle class="bl" cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="35" fill="#dbeafe"/><path class="tw" d="M50 20V80M20 50H80" style="stroke:#8793ab"/>`+pair(34,34,'#ff8a1f','#f7f9fc')+pair(66,34,'#2fb35a','#f7f9fc')+pair(34,66,'#3b82f6','#f7f9fc')+pair(66,66,'#8b5a2b','#f7f9fc'));
+add('Wire & Cable','Coaxial Cable (RG-6)','Carries TV, cable internet and satellite signals. A center conductor is surrounded by insulation, a shield and a jacket.',
+`<circle class="bk" cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="33" fill="#aab4c8" stroke="#55637f" stroke-width="1.5"/><circle cx="50" cy="50" r="33" fill="none" stroke="#e6ecf7" stroke-width="2" stroke-dasharray="2 2"/><circle class="wh" cx="50" cy="50" r="24"/><circle class="cu" cx="50" cy="50" r="8"/>`);
+add('Wire & Cable','SO Cord (Hard-Usage Cord)','Heavy-duty flexible cord with a tough, oil-resistant jacket. Used for extension cords, portable tools and equipment.',
+`<circle class="bk" cx="50" cy="50" r="42"/>`+dot(50,34,12,'#f7f9fc',1)+dot(34,62,12,'#2fb35a',1)+dot(66,62,12,'#2a2d36',1));
+add('Wire & Cable','Thermostat Wire','Small low-voltage control cable, often 18 AWG with several conductors, such as 18/5 for HVAC thermostats.',
+`<circle cx="50" cy="50" r="42" fill="#e8dcc0" stroke="#8a7a50" stroke-width="2"/>`+dot(50,30,9,'#f7f9fc',1)+dot(69,44,9,'#e0453a',1)+dot(62,67,9,'#2fb35a',1)+dot(38,67,9,'#ffc400',1)+dot(31,44,9,'#3b82f6',1));
+add('Wire & Cable','Lamp Cord (SPT-2)','Light-duty parallel cord for lamps and small appliances. The ribbed or silver-colored side is the neutral.',
+`<path class="wh" d="M30 26H44L50 32L56 26H70A24 24 0 0 1 70 74H56L50 68L44 74H30A24 24 0 0 1 30 26Z"/><circle class="cu" cx="30" cy="50" r="9"/><circle cx="70" cy="50" r="9" fill="#cfd8e6" stroke="#55637f" stroke-width="2"/><path class="tl" d="M78 30l6 4M82 40h8M82 50h8M82 60h8M78 70l6-4"/>`);
+add('Wire & Cable','Fire Alarm Cable (FPL)','Power-limited fire alarm cable. The red jacket makes fire alarm circuits easy to identify.',
+`<circle class="rd" cx="50" cy="50" r="42"/>`+dot(34,50,14,'#2a2d36',1)+dot(66,50,14,'#e0453a',1));
+
+/* ---- more Gauges ---- */
+add('Gauges & Hole Sizes','6 AWG Copper','4.11 mm across (solid). Rated 65 A in the 75°C column; common on 50 A range circuits.',gaugeSVG(4.11,9),'gauge');
+add('Gauges & Hole Sizes','4 AWG Copper','5.19 mm across (solid). Rated 85 A in the 75°C column.',gaugeSVG(5.19,9),'gauge');
+add('Gauges & Hole Sizes','2 AWG Copper','6.54 mm across (solid). Rated 115 A in the 75°C column.',gaugeSVG(6.54,7),'gauge');
+add('Gauges & Hole Sizes','1/0 AWG Copper','About 8.3 mm across (solid), often called “one-aught.” Rated 150 A in the 75°C column.',gaugeSVG(8.25,6),'gauge');
+
+/* ---- Connectors & Grounding ---- */
+add('Connectors & Grounding','Wire Nut (Twist-On Connector)','Twist on clockwise until the conductors twist together. The color indicates a size range that varies by brand, so check the package.',
+`<path class="or" d="M30 90V52Q30 16 50 12Q70 16 70 52V90Z"/><path class="tl" d="M38 28V90M46 20V90M54 20V90M62 28V90" style="stroke:#8a4300"/><path d="M44 90v8M56 90v8" stroke="#d9894a" stroke-width="5" stroke-linecap="round"/>`);
+add('Connectors & Grounding','Lever Connector (Wago 221)','Lift the lever, insert the stripped conductor, close the lever. Works with solid and stranded wire and can be reused.',
+`<rect class="wh" x="6" y="32" width="88" height="40" rx="6"/><rect class="or" x="14" y="22" width="16" height="12" rx="2"/><rect class="or" x="42" y="22" width="16" height="12" rx="2"/><rect class="or" x="70" y="22" width="16" height="12" rx="2"/><path d="M2 52H14M86 52H98" stroke="#d9894a" stroke-width="5"/>`);
+add('Connectors & Grounding','Split-Bolt Connector','A bronze bolt that clamps two large conductors, or a tap onto a feeder. Insulate it fully after tightening.',
+`<rect class="cu" x="14" y="34" width="56" height="32" rx="6"/><path class="ln" d="M14 50H70"/><polygon class="cu" points="${hexP(82,50,14,0)}"/><path class="tl" d="M26 34v32M36 34v32M46 34v32M56 34v32" style="stroke:#7a4318"/>`);
+add('Connectors & Grounding','Mechanical Lug','A barrel with a set screw clamps the conductor and a flat tongue bolts to a bus or terminal. Torque to the manufacturer’s value.',
+`<rect class="mt" x="8" y="38" width="48" height="28" rx="3"/><rect class="mt" x="56" y="44" width="36" height="16"/><circle class="hole" cx="78" cy="52" r="5"/><circle class="dk" cx="30" cy="38" r="8"/><path class="tw" d="M26 38h8"/>`);
+add('Connectors & Grounding','Ring Terminal (Blue)','Crimped onto a stranded wire so it can slide under a screw or stud. Blue fits 16–14 AWG; red is 22–18 and yellow is 12–10.',
+`<rect class="bl" x="6" y="40" width="42" height="20" rx="4"/><rect class="mt" x="48" y="44" width="14" height="12"/><circle class="mt" cx="78" cy="50" r="17"/><circle class="hole" cx="78" cy="50" r="8"/>`);
+add('Connectors & Grounding','Butt Splice (Yellow)','A crimp sleeve that joins two wires end to end. Yellow fits 12–10 AWG.',
+`<rect class="yl" x="14" y="38" width="72" height="24" rx="8"/><rect class="mt" x="4" y="44" width="14" height="12" rx="2"/><rect class="mt" x="82" y="44" width="14" height="12" rx="2"/><path class="tl" d="M40 38v24M60 38v24" style="stroke:#8a6a00"/>`);
+add('Connectors & Grounding','Ground Rod','Typically a 5/8″ × 8 ft copper-bonded steel rod driven into the earth. The NEC calls for 8 ft minimum in contact with soil.',
+`<rect class="cu" x="43" y="8" width="14" height="78" rx="2"/><path class="cu" d="M43 86H57L50 98Z"/><path class="tw" d="M47 12V82" style="stroke:#f0b98a;stroke-width:3"/><rect class="dk" x="40" y="4" width="20" height="8" rx="2"/>`);
+add('Connectors & Grounding','Acorn Ground Clamp','Bronze clamp that bonds the grounding electrode conductor to the rod. Use a listed clamp, direct-burial rated if it will be buried.',
+`<path class="cu" d="M18 74V46Q18 16 50 16Q82 16 82 46V74Z"/><rect class="cu" x="14" y="72" width="72" height="12" rx="3"/><circle class="hole" cx="50" cy="48" r="10"/><path class="tw" d="M30 36Q40 24 52 24" style="stroke:#f0b98a;stroke-width:3"/>`);
+add('Connectors & Grounding','Neutral / Ground Bus Bar','Panel bar where grounded (neutral) or equipment grounding conductors land. In a main panel they are bonded, in a subpanel they are separated.',
+`<rect class="mt" x="8" y="34" width="84" height="32" rx="3"/>`+[0,1,2,3,4].map(i=>`<circle class="dk" cx="${20+i*15}" cy="44" r="4.5"/><circle class="hole" cx="${20+i*15}" cy="58" r="3"/>`).join(''));
+
+/* ---- Components ---- */
+add('Components','Resistor','Limits current: V = I × R. Color bands give the value; brown-black-red is 1 kΩ and a gold band means ±5%.',
+`<path class="ln" d="M4 50H26M74 50H96" style="stroke-width:3"/><rect x="22" y="34" width="56" height="32" rx="14" fill="#e8d1a0" stroke="#8a6a00" stroke-width="2"/><rect x="32" y="34" width="6" height="32" fill="#7a4318"/><rect x="43" y="34" width="6" height="32" fill="#2a2d36"/><rect x="54" y="34" width="6" height="32" fill="#e0453a"/><rect x="66" y="34" width="6" height="32" fill="#ffc400"/>`);
+add('Components','Electrolytic Capacitor','Stores charge and smooths DC. It is polarized: the stripe marks the negative lead. Rated in farads, usually µF.',
+`<rect class="bl" x="30" y="12" width="40" height="62" rx="5"/><rect x="30" y="12" width="9" height="62" rx="3" fill="#e6ecf7"/><path class="tw" d="M38 20h24M50 14v12" style="stroke:#dbeafe"/><path class="ln" d="M42 74v22M58 74v18" style="stroke-width:3"/>`);
+add('Components','Motor Run Capacitor','An oval metal can that keeps a motor’s windings in phase while running. A common cause of an HVAC fan not starting. It can hold a charge, so discharge it first.',
+`<rect class="gy" x="22" y="26" width="56" height="62" rx="20"/><rect class="mt" x="32" y="12" width="9" height="16" rx="1"/><rect class="mt" x="59" y="12" width="9" height="16" rx="1"/><rect class="mt" x="45.5" y="16" width="9" height="12" rx="1"/><path class="tw" d="M32 52H68" style="stroke:#e6ecf7"/>`);
+add('Components','Inductor (Coil)','A coil that stores energy in a magnetic field and resists changes in current. Measured in henries (H). It is the basis of chokes, motors and transformers.',
+`<path class="ln" d="M4 62H10" style="stroke-width:3"/><path d="M10 62C10 30 30 30 30 62C30 30 50 30 50 62C50 30 70 30 70 62C70 30 90 30 90 62" fill="none" stroke="#7a4318" stroke-width="9" stroke-linecap="round"/><path d="M10 62C10 30 30 30 30 62C30 30 50 30 50 62C50 30 70 30 70 62C70 30 90 30 90 62" fill="none" stroke="#d9894a" stroke-width="5" stroke-linecap="round"/><path class="ln" d="M90 62H96" style="stroke-width:3"/>`);
+add('Components','Control Transformer','Transfers energy between two coils. The turns ratio sets the voltage change, such as 120 V down to 24 V for controls. AC only.',
+`<rect class="gy" x="12" y="14" width="76" height="72" rx="4"/><rect class="hole" x="34" y="30" width="32" height="40"/><rect class="cu" x="20" y="28" width="16" height="44" rx="3"/><rect class="cu" x="64" y="28" width="16" height="44" rx="3"/><path class="tl" d="M20 40h16M20 50h16M20 60h16M64 40h16M64 50h16M64 60h16" style="stroke:#7a4318"/>`);
+add('Components','Relay','An electromagnet-operated switch. A small coil current opens or closes contacts that handle a larger load.',
+`<rect class="bl" x="20" y="12" width="60" height="56" rx="4"/><rect class="hole" x="30" y="22" width="40" height="22" rx="2"/><path class="ln" d="M36 33h28" style="stroke:#1d3f8a"/>`+[28,40,50,60,72].map(x=>`<rect class="mt" x="${x-2}" y="68" width="4" height="26"/>`).join(''));
+add('Components','Contactor','A heavy-duty relay for switching motors, lighting and HVAC loads. A low-voltage coil pulls the power contacts in.',
+`<rect class="bk" x="18" y="6" width="64" height="88" rx="5"/>`+[0,1,2].map(i=>`<circle class="mt" cx="${32+i*18}" cy="18" r="6"/><circle class="mt" cx="${32+i*18}" cy="82" r="6"/>`).join('')+`<rect class="gy" x="30" y="36" width="40" height="28" rx="3"/><rect class="rd" x="40" y="44" width="20" height="12" rx="2"/>`);
+add('Components','LED','A light-emitting diode. Current flows one way only, and the longer lead is the anode (+). It needs a series resistor.',
+`<path class="rd" d="M34 56V32Q34 8 50 8Q66 8 66 32V56Z"/><rect class="rd" x="28" y="56" width="44" height="7" rx="2"/><path class="tw" d="M40 24Q42 16 48 14" style="stroke:#ffd0cc;stroke-width:3"/><path class="ln" d="M42 63V94M58 63V82" style="stroke-width:3"/>`);
+add('Components','Diode','Passes current in one direction only; the band marks the cathode. Diodes in a rectifier turn AC into DC.',
+`<path class="ln" d="M4 50H24M76 50H96" style="stroke-width:3"/><rect class="bk" x="24" y="38" width="52" height="24" rx="5"/><rect x="62" y="38" width="9" height="24" fill="#cfd8e6"/>`);
+add('Components','Potentiometer','A variable resistor with a knob and three terminals. Used in dimmers and volume controls.',
+`<circle class="gy" cx="50" cy="44" r="30"/><circle class="dk" cx="50" cy="44" r="18"/><path class="ln" d="M50 44V28" style="stroke:#e6ecf7;stroke-width:4"/><path class="ln" d="M34 74V94M50 74V94M66 74V94" style="stroke-width:3"/>`);
+
+/* ---- PPE & Safety ---- */
+add('PPE & Safety','Hard Hat','Class E (electrical) hats are proof-tested to 20,000 V, Class G to 2,200 V, and Class C offers no electrical protection.',
+`<path class="yl" d="M14 62Q14 20 50 20Q86 20 86 62Z"/><path class="yl" d="M44 18H56V62H44Z" style="fill:#ffd84d"/><path class="yl" d="M4 62H96V72Q50 78 4 72Z"/><path class="tw" d="M28 36Q36 28 46 26" style="stroke:#fff3b0;stroke-width:3"/>`);
+add('PPE & Safety','Safety Glasses','Look for ANSI Z87.1 marking and side protection. Avoid metal-framed glasses around energized parts.',
+`<path class="gl" d="M8 34Q8 28 16 28H40Q48 28 48 36V48Q48 62 34 62H22Q8 62 8 48Z"/><path class="gl" d="M92 34Q92 28 84 28H60Q52 28 52 36V48Q52 62 66 62H78Q92 62 92 48Z"/><path class="ln" d="M48 38Q50 35 52 38M8 36L2 34M92 36L98 34"/>`);
+add('PPE & Safety','Rubber Insulating Gloves','Class 0 gloves are rated for 1,000 V AC maximum use. Air-test before each use and retest on schedule (about every 6 months in service).',
+hand('rd')+`<rect class="dk" x="24" y="84" width="56" height="12" rx="3"/>`);
+add('PPE & Safety','Leather Protector Gloves','Worn over rubber insulating gloves to protect them from cuts and punctures. The leather itself gives no electrical protection.',
+hand('tn')+`<rect class="dk" x="24" y="84" width="56" height="12" rx="3"/><path class="tl" d="M46 20V40M58 20V40" style="stroke:#7a5a2a"/>`);
+add('PPE & Safety','Arc-Flash Face Shield','An arc-rated shield with a cal/cm² rating, worn with a balaclava and hard hat for arc-flash work.',
+`<path class="gl" d="M12 34Q50 8 88 34V74Q50 96 12 74Z"/><path class="dk" d="M8 22Q50 -4 92 22V34Q50 10 8 34Z"/><path class="tw" d="M30 54Q50 46 70 54" style="stroke:#fff;stroke-width:3;opacity:.7"/>`);
+add('PPE & Safety','Arc-Rated (FR) Coveralls','Flame-resistant clothing rated in cal/cm². Never wear melting synthetics, such as nylon or polyester, underneath.',
+`<path class="nv" d="M30 8Q50 20 70 8L92 24L84 46L72 38V56L76 94H54L50 64L46 94H24L28 56V38L16 46L8 24Z"/><path d="M27 74H47M53 74H73M14 34L26 41M86 34L74 41" stroke="#e6ecf7" stroke-width="5" stroke-linecap="round"/>`);
+add('PPE & Safety','EH-Rated Work Boots','Electrical Hazard (EH) boots under ASTM F2413 give secondary protection against open circuits up to 18,000 V for 1 minute, when dry.',
+`<path class="tn" d="M26 8H56V52Q56 60 64 62L88 70Q96 72 96 82V90H20V8Z"/><rect class="bk" x="20" y="84" width="76" height="8" rx="2"/><path class="tl" d="M28 28H56M28 38H56" style="stroke:#7a5a2a"/>`);
+add('PPE & Safety','Earmuffs (Hearing Protection)','Rated by NRR in decibels. OSHA’s action level is 85 dBA averaged over 8 hours. Think hammer drills and loud mechanical rooms.',
+`<path d="M20 56V42Q20 14 50 14Q80 14 80 42V56" fill="none" stroke="#55637f" stroke-width="7"/><rect class="rd" x="8" y="50" width="24" height="36" rx="10"/><rect class="rd" x="68" y="50" width="24" height="36" rx="10"/>`);
+add('PPE & Safety','Fall-Arrest Harness','A full-body harness with a dorsal D-ring. Construction fall protection is required at 6 ft. Inspect it before every use.',
+`<path d="M30 4L50 42L70 4" fill="none" stroke="#a65500" stroke-width="10" stroke-linejoin="round"/><path d="M30 4L50 42L70 4" fill="none" stroke="#ff8a1f" stroke-width="6" stroke-linejoin="round"/><path d="M36 22H64" stroke="#ff8a1f" stroke-width="6"/><path d="M50 42V60M22 60H78" stroke="#a65500" stroke-width="10"/><path d="M50 42V60M22 60H78" stroke="#ff8a1f" stroke-width="6"/><ellipse cx="30" cy="78" rx="10" ry="16" fill="none" stroke="#a65500" stroke-width="8"/><ellipse cx="30" cy="78" rx="10" ry="16" fill="none" stroke="#ff8a1f" stroke-width="4"/><ellipse cx="70" cy="78" rx="10" ry="16" fill="none" stroke="#a65500" stroke-width="8"/><ellipse cx="70" cy="78" rx="10" ry="16" fill="none" stroke="#ff8a1f" stroke-width="4"/><ellipse cx="50" cy="38" rx="8" ry="6" fill="none" stroke="#55637f" stroke-width="3"/>`);
+add('PPE & Safety','Lockout / Tagout Padlock','Your personal lock keeps a disconnect or breaker off while you work. Each worker uses their own lock and key.',
+`<path d="M34 48V30Q34 10 50 10Q66 10 66 30V48" fill="none" stroke="#8793ab" stroke-width="9"/><rect class="rd" x="22" y="44" width="56" height="44" rx="6"/><circle class="bk" cx="50" cy="62" r="5"/><path class="bk" d="M47 64H53L55 76H45Z"/>`);
+add('PPE & Safety','Hi-Vis Vest','High-visibility vest with reflective stripes (ANSI/ISEA 107). Around electrical hazards, use an arc-rated version.',
+`<path class="or" d="M24 6H40L50 24L60 6H76L82 92H18Z" style="fill:#c6f432;stroke:#6b8a00"/><path d="M22 56H78M21 74H79" stroke="#e6ecf7" stroke-width="7"/><path d="M40 6L38 92M60 6L62 92" stroke="#6b8a00" stroke-width="2"/>`);
+add('PPE & Safety','Half-Mask Respirator','Filters dust, fumes and fibers from cutting concrete, fiberglass or insulation. Match the cartridge to the hazard and get fit-tested.',
+`<path class="gy" d="M12 38Q50 16 88 38V58Q88 86 62 86H38Q12 86 12 58Z"/><circle class="bk" cx="28" cy="62" r="13"/><circle class="bk" cx="72" cy="62" r="13"/><circle cx="28" cy="62" r="6" fill="#8793ab"/><circle cx="72" cy="62" r="6" fill="#8793ab"/><path class="ln" d="M12 44H2M88 44H98" style="stroke-width:5"/>`);
+
+/* ---- more Bits ---- */
+add('Bits','SDS-Plus Bit','The grooved shank locks into an SDS rotary hammer for fast, accurate holes in concrete and masonry.',
+`<rect class="mt" x="46" y="4" width="8" height="26"/><rect class="dk" x="46" y="8" width="8" height="5"/><rect class="dk" x="46" y="18" width="8" height="5"/><path class="mt" d="M41 30H59V78H41Z"/><path class="ln" d="M41 40l18 6M41 52l18 6M41 64l18 6"/><path class="dk" d="M38 78H62L50 96Z"/>`);
+add('Bits','Phillips Driver Bit','A 1/4″ hex shank for drills and impact drivers. #2 is the most common size.',
+`<rect class="mt" x="40" y="6" width="20" height="62"/><path class="tl" d="M46 6V68M54 6V68"/><path class="dk" d="M40 68H60L56 88H44Z"/><path class="ln" d="M44 80H56M50 72V88"/>`);
+add('Bits','Magnetic Nut Setter','A hex socket on a 1/4″ shank drives hex-head screws in panels, boxes and strut hardware. 1/4″ and 5/16″ are common.',
+`<rect class="mt" x="42" y="4" width="16" height="36"/><path class="tl" d="M47 4V40M53 4V40"/><rect class="dk" x="32" y="40" width="36" height="46" rx="4"/><polygon class="hole" points="${hexP(50,86,10)}" transform="translate(0 -6)"/>`);
+
+/* ---- more Tools ---- */
+add('Tools','Tape Measure','Used to set box heights, mark conduit bends and measure cable runs. A 25 ft blade is typical.',
+`<rect class="yl" x="12" y="22" width="58" height="54" rx="14"/><rect class="hole" x="26" y="36" width="30" height="26" rx="6"/><rect class="mt" x="70" y="46" width="28" height="9"/><path class="ln" d="M76 46v5M82 46v5M88 46v5M94 46v5"/><rect class="dk" x="94" y="40" width="4" height="21"/>`);
+add('Tools','Torpedo Level','A short level for plumbing up boxes and setting conduit. Magnetic edges hold on strut and steel.',
+`<rect class="yl" x="6" y="34" width="88" height="32" rx="6"/><ellipse class="hole" cx="50" cy="50" rx="14" ry="7"/><circle fill="#2fb35a" cx="50" cy="50" r="4"/><rect class="hole" x="14" y="44" width="10" height="12" rx="3"/><rect class="hole" x="76" y="44" width="10" height="12" rx="3"/>`);
+add('Tools','Insulated Screwdriver (1000 V)','Rated to 1,000 V AC under IEC 60900. Insulated tools add protection but never replace de-energizing and testing.',
+`<rect class="rd" x="36" y="4" width="28" height="42" rx="10"/><path class="tw" d="M44 12v26M50 12v26M56 12v26" style="stroke:#7a1d17"/><rect class="yl" x="45" y="46" width="10" height="34"/><rect class="mt" x="48" y="80" width="4" height="16"/>`);
+add('Tools','Phillips Screwdriver','Cross-shaped tip. #2 is the common size for receptacle, switch and breaker screws.',
+`<rect class="bl" x="36" y="4" width="28" height="42" rx="10"/><path class="tw" d="M44 12v26M50 12v26M56 12v26" style="stroke:#dbeafe"/><rect class="mt" x="46" y="46" width="8" height="40"/><path class="dk" d="M46 86H54L51 96H49Z"/><path class="ln" d="M46 92h8"/>`);
+add('Tools','Slotted Screwdriver','Choose a tip that fills the slot so it doesn’t chew the screw. Many device terminals accept either slotted or Phillips.',
+`<rect class="or" x="36" y="4" width="28" height="42" rx="10"/><path class="tw" d="M44 12v26M50 12v26M56 12v26" style="stroke:#8a4300"/><rect class="mt" x="46" y="46" width="8" height="38"/><path class="mt" d="M44 84H56L55 96H45Z"/>`);
+add('Tools','Clamp Meter','Reads current by clamping around a single conductor without breaking the circuit. Clamping a whole cable reads about zero because the currents cancel.',
+`<rect class="yl" x="26" y="34" width="48" height="60" rx="8"/><path d="M26 40Q26 6 50 6Q74 6 74 40" fill="none" stroke="#2a2d36" stroke-width="14"/><path d="M26 40Q26 6 50 6Q74 6 74 40" fill="none" stroke="#6d7385" stroke-width="7"/><rect class="hole" x="34" y="44" width="32" height="14" rx="2"/><circle class="bk" cx="50" cy="76" r="9"/>`);
+add('Tools','Solenoid Voltage Tester (Wiggy)','A two-probe tester that loads the circuit, so it avoids the ghost voltages that high-impedance meters can show. Always prove it on a known source.',
+`<rect class="rd" x="20" y="30" width="60" height="34" rx="8"/><rect class="yl" x="30" y="38" width="20" height="18" rx="3"/><circle class="hole" cx="66" cy="47" r="7"/><path d="M28 64L14 96M72 64L86 96" stroke="#2a2d36" stroke-width="5" stroke-linecap="round"/><path d="M14 96L12 98M86 96L88 98" stroke="#55637f" stroke-width="3"/>`);
+add('Tools','Hacksaw','Cuts conduit, strut and threaded rod. Use 24–32 teeth per inch for thin-wall tubing like EMT.',
+`<path d="M14 40H88M14 40V66M88 40V54" fill="none" stroke="#55637f" stroke-width="6" stroke-linejoin="round"/><rect class="mt" x="14" y="62" width="76" height="6"/><path class="tw" d="M16 68l4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4" style="stroke:#55637f"/><rect class="rd" x="2" y="30" width="16" height="40" rx="6"/>`);
+add('Tools','Knockout Punch','Cuts a clean round hole in a box or enclosure. Drill a pilot hole, run the draw stud through the punch and die, then tighten.',
+`<rect class="mt" x="42" y="4" width="16" height="22" rx="2"/><polygon class="dk" points="${hexP(50,32,12,0)}" transform="translate(0 -2)"/><rect class="mt" x="46" y="42" width="8" height="26"/><path class="dk" d="M18 66H82V80H18Z"/><path class="mt" d="M22 80H78V92H22Z"/><path class="tl" d="M30 80v12M42 80v12M54 80v12M66 80v12"/>`);
+add('Tools','Ratcheting Crimper','The ratchet won’t release until the crimp is complete, giving consistent crimps. Match the die color to the terminal.',
+`<path d="M40 60L24 96M60 60L76 96" stroke="#1d3f8a" stroke-width="15" stroke-linecap="round"/><path d="M40 60L24 96M60 60L76 96" stroke="#3b82f6" stroke-width="11" stroke-linecap="round"/><path class="mt" d="M30 58L32 22Q50 4 68 22L70 58Z"/><rect class="dk" x="42" y="26" width="16" height="12" rx="2"/><path class="ln" d="M36 48h28" stroke-dasharray="3 3"/>`);
+add('Tools','Hammer Drill','Combines rotation with a rapid hammering action for drilling masonry and concrete. Use a carbide masonry or SDS bit.',
+`<path class="yl" d="M8 22H72V44H56V84H34V44H8Z"/><rect class="bk" x="72" y="26" width="18" height="14" rx="2"/><rect class="mt" x="90" y="30" width="8" height="6"/><rect class="bk" x="28" y="84" width="34" height="10" rx="3"/><rect class="dk" x="14" y="28" width="24" height="8" rx="2"/>`);
+add('Tools','Reciprocating Saw','A back-and-forth blade cuts conduit, studs, nails and old-work openings. The blade choice sets wood or metal.',
+`<path class="yl" d="M6 40H64V58H38V84H18V58H6Z"/><rect class="bk" x="64" y="44" width="10" height="10"/><rect class="mt" x="74" y="46" width="24" height="6"/><path class="tw" d="M76 52l3 3 3-3 3 3 3-3 3 3 3-3" style="stroke:#55637f"/>`);
+
+ITEMS.forEach(i=>{const p=PHOTOS[i.slug];if(p){i.img=p.src||'';i.credit=p.credit||'';}});
+/*DATA-END*/
+
+/* ================= GAME ================= */
+const app=document.getElementById('app');
+const CATS=[...new Set(ITEMS.map(i=>i.cat))];
+const BOLT=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="#000036"/></svg>`;
+const ic=s=>`<svg class="ic" viewBox="0 0 100 100" aria-hidden="true">${s}</svg>`;
+const art=it=>ic(it.svg)+(it.img?`<img class="ph" src="${esc(it.img)}" alt="" loading="lazy" onerror="this.remove()">`:'');
+const photoCount=()=>ITEMS.filter(i=>i.img).length;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const settings={mode:'mixed',rounds:10,sel:new Set()};
+let G=null;
+
+function getBest(){try{return +localStorage.getItem('sparkyMatchBest')||0;}catch(e){return 0;}}
+function setBest(v){try{localStorage.setItem('sparkyMatchBest',String(v));}catch(e){}}
+function sendH(){try{parent.postMessage({sparkyMatchHeight:document.documentElement.scrollHeight},'*');}catch(e){}}
+function head(){return `<div class="brand"><div class="logo">${BOLT}</div><div><h1>Electrical <span class="bolt">Match-Up</span></h1><p class="sub">Name it. Match it. Know your materials.</p></div></div>`;}
+
+function showStart(){
+  const best=getBest();
+  app.innerHTML=`${head()}
+  <div class="card"><h2>Game mode</h2><div class="seg" id="modes">
+    <button data-v="p2n" aria-pressed="${settings.mode==='p2n'}">Picture \u2192 Name</button>
+    <button data-v="n2p" aria-pressed="${settings.mode==='n2p'}">Name \u2192 Picture</button>
+    <button data-v="mixed" aria-pressed="${settings.mode==='mixed'}">Mixed</button></div></div>
+  <div class="card"><h2>Categories</h2><div class="chips" id="cats">
+    <button class="chip" data-c="*" aria-pressed="${settings.sel.size===0}">All (${ITEMS.length})</button>
+    ${CATS.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${settings.sel.has(c)}">${esc(c)} (${ITEMS.filter(i=>i.cat===c).length})</button>`).join('')}
+  </div></div>
+  <div class="card"><h2>Questions</h2><div class="seg" id="rounds">
+    ${[5,10,20].map(n=>`<button data-v="${n}" aria-pressed="${settings.rounds===n}">${n}</button>`).join('')}</div></div>
+  <button class="btn" id="go">Start</button>
+  <button class="btn ghost" id="study">Study cards (${ITEMS.length} items)</button>
+  <p class="stat">${best?`Best score: <b>${best}</b> pts`:'Get a streak going for bonus points.'}</p>`;
+  app.querySelector('#modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;settings.mode=b.dataset.v;showStart();};
+  app.querySelector('#rounds').onclick=e=>{const b=e.target.closest('button');if(!b)return;settings.rounds=+b.dataset.v;showStart();};
+  app.querySelector('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
+    if(c==='*')settings.sel.clear();else{settings.sel.has(c)?settings.sel.delete(c):settings.sel.add(c);if(settings.sel.size===CATS.length)settings.sel.clear();}showStart();};
+  app.querySelector('#go').onclick=startGame;
+  app.querySelector('#study').onclick=()=>showStudy('');
+  sendH();
+}
+
+function showStudy(q){
+  app.innerHTML=`${head()}
+  <button class="btn ghost sm" id="back">← Back</button>
+  <div class="card"><input class="search" id="q" type="search" placeholder="Search ${ITEMS.length} items…" aria-label="Search items" value="${esc(q)}">
+    <div class="chips" id="cats"><button class="chip" data-c="*" aria-pressed="${settings.sel.size===0}">All</button>
+    ${CATS.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${settings.sel.has(c)}">${esc(c)}</button>`).join('')}</div></div>
+  <div id="list"></div>`;
+  const list=app.querySelector('#list'),box=app.querySelector('#q');
+  const draw=()=>{
+    const t=box.value.trim().toLowerCase();
+    const items=ITEMS.filter(i=>(!settings.sel.size||settings.sel.has(i.cat))&&(!t||(i.name+' '+i.fact+' '+i.cat).toLowerCase().includes(t)));
+    let h='',last='';
+    for(const i of items){
+      if(i.cat!==last){last=i.cat;h+=`<div class="scat">${esc(i.cat)}</div>`;}
+      h+=`<div class="srow"><div class="pic">${art(i)}</div><div class="t"><b>${esc(i.name)}</b><span>${esc(i.fact)}</span>${i.credit?`<p class="credit">Photo: ${esc(i.credit)}</p>`:''}</div></div>`;
+    }
+    list.innerHTML=h||'<p class="stat">No matches.</p>';sendH();
+  };
+  box.oninput=draw;
+  app.querySelector('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
+    if(c==='*')settings.sel.clear();else{settings.sel.has(c)?settings.sel.delete(c):settings.sel.add(c);if(settings.sel.size===CATS.length)settings.sel.clear();}
+    showStudy(box.value);};
+  app.querySelector('#back').onclick=showStart;
+  draw();
+}
+
+function pickChoices(item,pool){
+  const same=shuffle(pool.filter(x=>x!==item&&x.grp===item.grp));
+  const sameCat=shuffle(pool.filter(x=>x!==item&&x.cat===item.cat&&x.grp!==item.grp));
+  const rest=shuffle(ITEMS.filter(x=>x!==item&&x.cat!==item.cat));
+  const out=[];
+  for(const l of [same,sameCat,shuffle(pool.filter(x=>x!==item&&x.cat!==item.cat)),rest]){
+    for(const x of l){if(out.length>=3)break;if(!out.includes(x))out.push(x);}
+  }
+  return shuffle([item,...out]);
+}
+
+function startGame(){
+  let pool=ITEMS.filter(i=>!settings.sel.size||settings.sel.has(i.cat));
+  const n=Math.min(settings.rounds,pool.length);
+  const qs=shuffle(pool).slice(0,n).map(item=>({
+    item,type:settings.mode==='mixed'?(Math.random()<.5?'p2n':'n2p'):settings.mode,choices:pickChoices(item,pool)}));
+  G={qs,i:0,pts:0,right:0,streak:0,best:0,missed:[],locked:false};
+  showQ();
+}
+
+function showQ(){
+  const q=G.qs[G.i];G.locked=false;
+  const pct=Math.round(G.i/G.qs.length*100);
+  const choices=q.type==='p2n'
+    ?q.choices.map((c,k)=>`<button class="ch" data-k="${k}"><span class="key">${k+1}</span>${esc(c.name)}</button>`).join('')
+    :q.choices.map((c,k)=>`<button class="ch pic-ch" data-k="${k}" aria-label="Option ${k+1}"><span class="key">${k+1}</span><div class="pic">${art(c)}</div><span class="cap">${esc(c.name)}</span></button>`).join('');
+  app.innerHTML=`<div class="hud"><span>Question <b>${G.i+1}</b> / ${G.qs.length}</span><span>Streak <b>${G.streak}</b></span><span class="pts">${G.pts} pts</span></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+  <div class="qcard"><div class="qtag">${esc(q.item.cat)}</div>
+    ${q.type==='p2n'?`<div class="qlabel">What is this?</div><div class="pic big" role="img" aria-label="Item to identify">${art(q.item)}</div>`
+                   :`<div class="qlabel">Which picture is this?</div><div class="qname">${esc(q.item.name)}</div>`}
+  </div>
+  <div class="choices ${q.type}" id="choices">${choices}</div><div id="fb" aria-live="polite"></div>`;
+  app.querySelector('#choices').onclick=e=>{const b=e.target.closest('.ch');if(b)answer(+b.dataset.k);};
+  sendH();
+}
+
+function answer(k){
+  if(G.locked)return;G.locked=true;
+  const q=G.qs[G.i],ok=q.choices[k]===q.item,last=G.i===G.qs.length-1;
+  if(ok){G.streak++;G.right++;G.pts+=100+Math.min(G.streak-1,5)*10;}else{G.streak=0;G.missed.push(q.item);}
+  const ch=app.querySelector('#choices');ch.classList.add('answered');
+  [...ch.children].forEach((b,idx)=>{b.disabled=true;if(q.choices[idx]===q.item)b.classList.add('right');else if(idx===k)b.classList.add('wrong');});
+  app.querySelector('.hud .pts').textContent=G.pts+' pts';
+  app.querySelector('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><strong>${ok?'Correct!':'Not quite.'}</strong>
+    <p class="ans">${esc(q.item.name)}</p><p>${esc(q.item.fact)}</p>${q.item.credit?`<p class="credit">Photo: ${esc(q.item.credit)}</p>`:''}
+    <button class="btn" id="next">${last?'See results':'Next'}</button></div>`;
+  const nb=app.querySelector('#next');nb.onclick=()=>{G.i++;last?showResults():showQ();};
+  nb.focus({preventScroll:true});nb.scrollIntoView({block:'nearest',behavior:'smooth'});
+  sendH();
+}
+
+function showResults(){
+  const total=G.qs.length,pct=Math.round(G.right/total*100);
+  const prev=getBest(),isBest=G.pts>prev;if(isBest)setBest(G.pts);
+  const rank=pct>=90?'Master Electrician':pct>=70?'Journeyman':pct>=40?'Apprentice':'Pre-Apprentice';
+  app.innerHTML=`${head()}
+  <div class="card center"><div class="rank">${rank}</div><div class="big">${G.pts}</div>
+    <div>${G.right} of ${total} correct (${pct}%)</div>
+    <p class="stat">${isBest&&G.pts>0?'New best score!':`Best score: <b>${Math.max(prev,G.pts)}</b> pts`}</p></div>
+  ${G.missed.length?`<div class="card"><h2>Review what you missed</h2><div class="miss">${G.missed.map(m=>`<div class="row"><div class="pic">${art(m)}</div><div class="t"><b>${esc(m.name)}</b><small>${esc(m.fact)}</small></div></div>`).join('')}</div></div>`:''}
+  <button class="btn" id="again">Play again</button>
+  <button class="btn ghost" id="settings">Change settings</button>`;
+  app.querySelector('#again').onclick=startGame;
+  app.querySelector('#settings').onclick=showStart;
+  window.scrollTo({top:0});sendH();
+}
+
+document.addEventListener('keydown',e=>{
+  if(!G||!document.querySelector('#choices'))return;
+  if(e.key>='1'&&e.key<='4'&&!G.locked){answer(+e.key-1);}
+  else if(e.key==='Enter'&&G.locked){const n=document.querySelector('#next');if(n&&document.activeElement!==n)n.click();}
+});
+window.addEventListener('resize',sendH);
+showStart();
+</script>
+</body>
+</html>

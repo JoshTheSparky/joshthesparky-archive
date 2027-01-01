@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 NEC Brain Busters (80) | JoshTheSparky</title>
+<!--
+  EMBED: host this file on your site and drop it in with:
+  <iframe src="/path/JoshTheSparky-NEC-Brain-Busters-80.html" style="width:100%;border:0;min-height:700px" id="jts-quiz80" title="2026 NEC Brain Busters"></iframe>
+  Optional auto-resize (paste on the parent page):
+  <script>addEventListener('message',function(e){if(e.data&&e.data.type==='jts-quiz-height'){document.getElementById('jts-quiz80').style.height=e.data.height+'px'}})</script>
+-->
+<style>
+:root{
+  --bg:#000036; --panel:#06065e; --line:#3a3aff;
+  --gold:#ffd400; --cyan:#00e5ff; --text:#f2f4ff; --muted:#9fa6e8;
+  --good:#39ff14; --bad:#ff5a5a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:Verdana,Tahoma,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+body{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 3px)}
+.mono{font-family:"Courier New",Courier,monospace}
+#app{max-width:760px;margin:0 auto;padding:12px}
+.window{border:3px solid var(--gold);background:var(--panel);box-shadow:6px 6px 0 #00001a}
+.titlebar{background:linear-gradient(90deg,#1a1aff,#000036);color:var(--gold);padding:8px 12px;
+  font-family:"Courier New",Courier,monospace;font-weight:700;letter-spacing:1px;font-size:15px;
+  border-bottom:3px solid var(--gold);display:flex;justify-content:space-between;gap:8px}
+.titlebar span:last-child{color:var(--cyan);white-space:nowrap}
+.body{padding:14px}
+h1,h2{font-family:"Courier New",Courier,monospace;color:var(--gold);margin:0 0 8px;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:24px;text-align:center;text-shadow:3px 3px 0 #000}
+h2{font-size:18px}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.sub{color:var(--cyan);font-family:"Courier New",monospace;text-align:center;margin:0 0 14px}
+
+.btn{font-family:"Courier New",Courier,monospace;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:1px;
+  background:var(--gold);color:#000036;border:3px outset #fff27a;padding:10px 16px;min-height:46px;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:#ffe84d}
+.btn:active{border-style:inset;transform:translate(1px,1px)}
+.btn.alt{background:#1a1aff;color:#fff;border-color:#6d6dff}
+.btn.alt:hover{background:#3030ff}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.row.split{justify-content:space-between}
+.row.split .btn{flex:1 1 0;min-width:110px}
+
+.prog{margin-bottom:12px}
+.prog-top{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:14px;color:var(--cyan);margin-bottom:4px}
+.bar{height:20px;background:#000020;border:2px solid var(--gold);padding:2px;display:flex;gap:1px}
+.seg{flex:1;background:#14145a}
+.seg.on{background:var(--gold)}
+.seg.good{background:var(--good)}
+.seg.bad{background:var(--bad)}
+
+.tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:14px}
+.tile{font-family:"Courier New",monospace;font-weight:700;font-size:15px;padding:0;min-height:40px;
+  background:#14145a;color:var(--text);border:2px solid var(--line);cursor:pointer;touch-action:manipulation}
+.tile.ans{background:#2a2ad0;border-color:var(--cyan)}
+.tile.cur{outline:3px solid var(--gold);outline-offset:1px;color:var(--gold)}
+.tile.good{background:#0d5a0d;border-color:var(--good)}
+.tile.bad{background:#6a0f0f;border-color:var(--bad)}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(8,1fr)}.tile{min-height:42px;font-size:13px}}
+
+.qlabel{font-family:"Courier New",monospace;color:var(--gold);font-weight:700;font-size:15px;letter-spacing:1px;margin-bottom:6px}
+.qtext{font-size:17px;margin:0 0 14px;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:#0f0f8f;color:var(--text);border:3px outset #5a5aff;padding:11px 12px;font:inherit;font-size:16px;
+  cursor:pointer;min-height:52px;touch-action:manipulation}
+.opt:hover{background:#1c1cb8}
+.opt .ltr{flex:0 0 32px;height:32px;display:flex;align-items:center;justify-content:center;
+  background:var(--gold);color:#000036;font-family:"Courier New",monospace;font-weight:700;font-size:17px}
+.opt.sel{background:#2a2ad0;border:3px solid var(--gold)}
+.opt.sel .ltr{background:var(--cyan)}
+.opt.locked{cursor:default}
+.opt.right{background:#0d5a0d;border:3px solid var(--good)}
+.opt.wrong{background:#6a0f0f;border:3px solid var(--bad)}
+.hint{margin-top:12px;border:2px dashed var(--cyan);padding:10px 12px;color:var(--cyan);background:#00002a}
+.explain{margin-top:14px;border:3px solid var(--gold);background:#00002a;padding:12px}
+.explain b.k{color:var(--gold);font-family:"Courier New",monospace;letter-spacing:1px}
+.verdict{font-family:"Courier New",monospace;font-weight:700;font-size:18px;margin-bottom:6px}
+.verdict.good{color:var(--good)}.verdict.bad{color:var(--bad)}
+.warn{margin-top:12px;border:3px solid var(--bad);background:#2a0000;padding:10px 12px}
+
+.score{font-family:"Courier New",monospace;font-size:56px;font-weight:700;color:var(--gold);text-align:center;text-shadow:4px 4px 0 #000;line-height:1.1}
+.rating{text-align:center;color:var(--cyan);font-family:"Courier New",monospace;font-size:18px;margin:6px 0 14px}
+.footer{text-align:center;color:var(--gold);font-family:"Courier New",monospace;margin:14px 0 6px;letter-spacing:1px;font-size:14px}
+.footer small{color:var(--muted);display:block}
+
+#printSheet{display:none}
+@media print{
+  body{background:#fff;color:#000;background-image:none}
+  #app{display:none}
+  #printSheet{display:block;font-family:Arial,sans-serif;padding:0 8px}
+  #printSheet h1{color:#000;text-shadow:none;font-size:20px;text-align:left}
+  #printSheet .pq{margin:0 0 12px;page-break-inside:avoid}
+  #printSheet .po{margin-left:18px}
+  #printSheet .line{display:inline-block;width:80px;border-bottom:1px solid #000}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="printSheet"></div>
+
+<script>
+(function(){
+"use strict";
+
+var QUESTIONS = [
+ {
+  "o": [
+   "277 volts",
+   "600 volts",
+   "1000 volts",
+   "1500 volts"
+  ],
+  "q": "Stationary generators rated at what voltage or less, used in emergency or standby systems, must be listed unless custom-manufactured or field-labeled?",
+  "hint": "Check NEC Section 445.1 for the voltage scope threshold for stationary generator listing.",
+  "ex": "Stationary generators rated 600 volts or less, including those used for emergency or standby service, must be listed unless they are custom-manufactured or field-labeled.",
+  "ref": "445.6",
+  "a": 1
+ },
+ {
+  "o": [
+   "The exact grounding electrode conductor size required",
+   "Whether the generator neutral is bonded to its frame",
+   "The internal winding resistance in ohms",
+   "The maximum fault clearing time in milliseconds"
+  ],
+  "q": "What must manufacturers indicate on a generator nameplate regarding the system neutral?",
+  "hint": "Review NEC Section 445.11(A) regarding required nameplate markings for neutrals.",
+  "ex": "The nameplate must state whether the generator's neutral is bonded to the frame. This tells installers whether the generator is a separately derived system or not.",
+  "ref": "445.11(A)",
+  "a": 1
+ },
+ {
+  "o": [
+   "5 kW",
+   "10 kW",
+   "15 kW",
+   "25 kW"
+  ],
+  "q": "Portable generators larger than what kW rating, along with all stationary generators, must be marked with subtransient, transient, synchronous, and zero-sequence reactances?",
+  "hint": "Check NEC Section 445.11(B) for the portable generator kW reactance marking threshold.",
+  "ex": "Portable generators rated more than 15 kW and all stationary generators must be marked with the four reactance values, which are needed for fault-current and coordination studies.",
+  "ref": "445.11(B)",
+  "a": 2
+ },
+ {
+  "o": [
+   "100%",
+   "115%",
+   "125%",
+   "135%"
+  ],
+  "q": "Where no overcurrent protective device is provided on a generator output, conductors feeding the first distribution device must have an ampacity of not less than what percentage of the generator's nameplate current rating?",
+  "hint": "Refer to NEC Section 445.13 for generator output conductor ampacity multipliers.",
+  "ex": "Generator output conductors must have an ampacity of at least 115% of the nameplate current rating, unless the generator's design prevents overload.",
+  "ref": "445.13",
+  "a": 1
+ },
+ {
+  "o": [
+   "Article 110.25",
+   "Article 240.12",
+   "Article 430.75",
+   "Article 500.8"
+  ],
+  "q": "Generators require one or more disconnecting means that simultaneously open all ungrounded conductors and must be lockable open in accordance with which section?",
+  "hint": "Check NEC Section 445.18 for generator disconnecting means locking requirements.",
+  "ex": "Generator disconnects must open all ungrounded conductors at once and be lockable in the open position per 110.25.",
+  "ref": "445.18, 110.25",
+  "a": 0
+ },
+ {
+  "o": [
+   "Inside the main electrical control room only",
+   "Outside the equipment room or on the enclosure exterior",
+   "Directly adjacent to the utility revenue meter",
+   "Within 6 feet of the fuel storage tank"
+  ],
+  "q": "For generators greater than 15 kW (other than one- and two-family dwellings), where must a readily accessible remote emergency shutdown device be located?",
+  "hint": "Review NEC Section 445.19 for commercial prime mover emergency shutdown placement.",
+  "ex": "For generators over 15 kW (not in one- and two-family dwellings), a readily accessible shutdown device must be located outside the equipment room or generator enclosure so responders can stop the prime mover.",
+  "ref": "445.19",
+  "a": 1
+ },
+ {
+  "o": [
+   "In the primary living area",
+   "Outside the dwelling unit at a readily accessible location",
+   "Inside the main electrical panel board",
+   "Not required for residential generators"
+  ],
+  "q": "For one- and two-family dwellings, where must the emergency generator shutdown device be located?",
+  "hint": "Check NEC Section 445.19 dwelling provisions.",
+  "ex": "For one- and two-family dwellings, the emergency shutdown device must be outside the dwelling unit at a readily accessible location.",
+  "ref": "445.19",
+  "a": 1
+ },
+ {
+  "o": [
+   "24 volts ac / 30 volts dc",
+   "50 volts ac / 60 volts dc",
+   "100 volts ac / 120 volts dc",
+   "1000 volts ac / 1500 volts dc"
+  ],
+  "q": "Live parts of generators operating at more than what voltage ac or dc to ground must be guarded against accidental contact by unqualified persons?",
+  "hint": "Refer to NEC Section 445.14 for live parts guarding thresholds.",
+  "ex": "Live parts operating at more than 50 volts ac or 60 volts dc to ground must be guarded where accessible to unqualified persons.",
+  "ref": "445.14",
+  "a": 1
+ },
+ {
+  "o": [
+   "Only 250V twist-lock receptacles",
+   "All 125V, 15- and 20-ampere receptacle outlets",
+   "Only outdoor receptacles exposed to weather",
+   "Receptacles are not required to have GFCI protection if bonded"
+  ],
+  "q": "For unbonded portable generators rated 15 kW or smaller with 125V and 125/250V outlets, which receptacles require listed GFCI protection for personnel?",
+  "hint": "Check NEC Section 445.20 for portable generator GFCI protection rules.",
+  "ex": "Portable generators of 15 kW or less must provide listed GFCI protection for personnel on all 125-volt, 15- and 20-ampere receptacle outlets. The exception is where the neutral is bonded to the frame.",
+  "ref": "445.20",
+  "a": 1
+ },
+ {
+  "o": [
+   "Thermal magnetic motor starters",
+   "Other identified overcurrent protection means",
+   "Current-limiting reactors only",
+   "Ground-fault sensing isolation switches"
+  ],
+  "q": "Constant-voltage generators must be protected from overload by inherent design, circuit breakers, fuses, protective relays, or:",
+  "hint": "Review NEC Section 445.12 for constant-voltage overload protection options.",
+  "ex": "The Code lists inherent design, circuit breakers, fuses, protective relays, or other identified overcurrent protection means as acceptable overload protection for constant-voltage generators.",
+  "ref": "445.12",
+  "a": 1
+ },
+ {
+  "o": [
+   "An AHJ inspection within 30 days",
+   "Updated labels indicating separately derived or non-separately derived status",
+   "Recertification by a Nationally Recognized Testing Laboratory (NRTL)",
+   "Replacement of the entire nameplate assembly"
+  ],
+  "q": "When a generator's neutral bonding configuration is modified in the field, what is required?",
+  "hint": "Check NEC Section 445.11(A) for field modification labeling mandates.",
+  "ex": "If the neutral bonding is changed in the field, the generator must be relabeled to show whether it is now separately derived or non-separately derived.",
+  "ref": "445.11(A)",
+  "a": 1
+ },
+ {
+  "o": [
+   "To protect the primary supply feeder conductors",
+   "To prevent the transformer and secondary conductors from being overloaded",
+   "To provide short-circuit protection for utility transformers",
+   "To clear high-impedance ground faults on the primary winding"
+  ],
+  "q": "According to NEC Insights under Section 450.5, what is the primary function of transformer secondary OCPDs?",
+  "hint": "Review NEC Section 450.5 background and safety intent.",
+  "ex": "Secondary overcurrent protection exists mainly to keep the transformer and its secondary conductors from being overloaded.",
+  "ref": "Article 450 (protection of transformers)",
+  "a": 1
+ },
+ {
+  "o": [
+   "It causes excessive thermal heating under no-load conditions.",
+   "Opening it under load can cause dangerous overvoltages through voltage feedback.",
+   "It interferes with the required equipment grounding jumper.",
+   "Shunt windings are permanently fused by the manufacturer."
+  ],
+  "q": "Why is an OCPD strictly prohibited in series with the shunt winding of an autotransformer under Section 450.6(B)?",
+  "hint": "Check NEC Section 450.6(B) regarding voltage feedback hazards.",
+  "ex": "If a protective device in series with the shunt winding opens while the transformer is loaded, voltage feedback through the series winding can cause dangerous overvoltages.",
+  "ref": "450.6(B)",
+  "a": 1
+ },
+ {
+  "o": [
+   "1 hour",
+   "2 hours",
+   "3 hours",
+   "4 hours"
+  ],
+  "q": "Under standard conditions, what is the minimum fire-resistance rating required for the walls and roofs of transformer vaults?",
+  "hint": "Review NEC Section 450.42 for equipment and transformer vault fire ratings.",
+  "ex": "Transformer vault walls and roofs must have a minimum 3-hour fire-resistance rating under standard conditions. Reduced ratings apply only where specific protection such as automatic sprinklers is provided.",
+  "ref": "450.42",
+  "a": 2
+ },
+ {
+  "o": [
+   "50 kVA",
+   "75 kVA",
+   "112½ kVA",
+   "150 kVA"
+  ],
+  "q": "Individual dry-type transformers rated at more than what kVA rating must be installed in a fire-resistant transformer room having a minimum 1-hour fire rating (unless specific exceptions apply)?",
+  "hint": "Check NEC Section 450.21(B) rating thresholds for indoor dry-type transformers.",
+  "ex": "Dry-type transformers rated over 112½ kVA installed indoors must be in a fire-resistant room with a minimum 1-hour fire rating, unless an exception such as 80°C-rise insulation with separation applies.",
+  "ref": "450.21(B)",
+  "a": 2
+ },
+ {
+  "o": [
+   "10 kVA",
+   "75 kVA",
+   "112½ kVA",
+   "500 kVA"
+  ],
+  "q": "Oil-insulated transformers installed indoors generally require installation in a vault, with an exception for units not exceeding what total capacity in fire-resistant structures (Exception No. 2)?",
+  "hint": "Review NEC Section 450.26 Exception No. 2.",
+  "ex": "Exception No. 2 allows indoor oil-insulated transformers with a total capacity not over 112½ kVA to be installed in a vault of reinforced concrete at least 100 mm (4 in.) thick.",
+  "ref": "450.26 Exception No. 2",
+  "a": 2
+ },
+ {
+  "o": [
+   "Not more than 3",
+   "Not more than 4",
+   "Not more than 6",
+   "Not more than 12"
+  ],
+  "q": "Where secondary overcurrent protection is required for transformers rated over 1000 volts, what is the maximum number of circuit breakers or sets of fuses permitted to be grouped in one location?",
+  "hint": "Check NEC Table 450.5(A) Note 2 / Table 450.3(A) grouping limits.",
+  "ex": "When secondary protection is provided by multiple devices, they may be grouped in one location, with no more than six circuit breakers or sets of fuses.",
+  "ref": "Table 450.3(A) notes",
+  "a": 2
+ },
+ {
+  "o": [
+   "Thermal overload relays",
+   "Primary fuses",
+   "Ground-fault interrupters",
+   "Current-limiting reactors"
+  ],
+  "q": "Voltage (potential) transformers installed indoors or enclosed shall be protected with:",
+  "hint": "Refer to NEC Section 450.5(C) for potential transformer protection.",
+  "ex": "Voltage (potential) transformers installed indoors or enclosed must be protected with primary fuses.",
+  "ref": "450.3(C)",
+  "a": 1
+ },
+ {
+  "o": [
+   "Line side",
+   "Load side",
+   "Neutral bus side",
+   "Secondary termination side"
+  ],
+  "q": "Zigzag-connected grounding autotransformers shall not be installed on which side of any system grounding connection?",
+  "hint": "Check NEC Section 450.7 for grounding autotransformer connection rules.",
+  "ex": "A zigzag grounding autotransformer may not be installed on the load side of any system grounding connection, including a corner-grounded delta transformer connection.",
+  "ref": "450.5",
+  "a": 1
+ },
+ {
+  "o": [
+   "Dual-element time-delay fuse",
+   "Current limiter",
+   "Semiconductor rectifier fuse",
+   "Glass cartridge fuse"
+  ],
+  "q": "Where secondary ties are used in network distribution systems, what special type of high-interrupting-capacity fuse is commonly used to protect the tie conductors against short circuits?",
+  "hint": "Review NEC Section 450.8(A)(3).",
+  "ex": "Current limiters are the high-interrupting-capacity devices used to protect network secondary ties against short circuits.",
+  "ref": "450.3 / 450.8",
+  "a": 1
+ },
+ {
+  "o": [
+   "Maximum operating ambient temperature",
+   "Required clearances, and horizontal readily accessible top surfaces must be marked to prohibit storage",
+   "Total internal copper weight and core loss in watts",
+   "Recommended annual maintenance schedule"
+  ],
+  "q": "What must be clearly marked on a transformer regarding ventilation and top surfaces?",
+  "hint": "Check NEC Section 450.11(C).",
+  "ex": "Transformers with ventilating openings must be marked with the required clearances. Readily accessible horizontal top surfaces must be marked to prohibit storage.",
+  "ref": "450.11(C)",
+  "a": 1
+ },
+ {
+  "o": [
+   "25 kVA",
+   "50 kVA",
+   "75 kVA",
+   "112½ kVA"
+  ],
+  "q": "Dry-type transformers rated 1000 volts, nominal, or less and not exceeding what kVA rating are permitted in hollow spaces of buildings not permanently closed in by structure?",
+  "hint": "Review NEC Section 450.15(B).",
+  "ex": "Dry-type transformers of 1000 volts or less and not over 50 kVA are permitted in hollow spaces, such as above a suspended ceiling, that are not permanently closed in by the building structure, provided ventilation and access are maintained.",
+  "ref": "450.13(B)",
+  "a": 1
+ },
+ {
+  "o": [
+   "Standard deadbolt locks",
+   "Listed fire exit hardware",
+   "Magnetic holding catches",
+   "Automatic sliding closures"
+  ],
+  "q": "Personnel doors leading into transformer vaults shall be capable of opening not less than 90 degrees in the direction of egress and be equipped with:",
+  "hint": "Check NEC Section 450.43(C) egress door requirements.",
+  "ex": "Personnel doors must swing out at least 90 degrees and be equipped with listed panic hardware or fire exit hardware so someone inside can always get out.",
+  "ref": "450.43(C)",
+  "a": 1
+ },
+ {
+  "o": [
+   "They are permitted if tested and certified by a Nationally Recognized Testing Laboratory (NRTL).",
+   "They shall not be installed.",
+   "They are permitted only for agricultural and rural applications.",
+   "They require a special AHJ field evaluation label."
+  ],
+  "q": "What does the NEC explicitly state regarding reconditioned phase converters under Section 455.3?",
+  "hint": "Check NEC Section 455.3 for the reconditioned phase converter ban.",
+  "ex": "Reconditioned phase converters are not permitted. They shall not be installed.",
+  "ref": "455.3",
+  "a": 1
+ },
+ {
+  "o": [
+   "100%",
+   "115%",
+   "125%",
+   "135%"
+  ],
+  "q": "When supplying variable loads from a phase converter, what is the minimum ampacity required for single-phase supply conductors based on nameplate input full-load amperes?",
+  "hint": "Review NEC Section 455.6(A)(1).",
+  "ex": "For variable loads, single-phase supply conductors must have an ampacity not less than 125% of the phase converter's nameplate single-phase input full-load amperes. For fixed loads the percentage is different.",
+  "ref": "455.6(A)(1)",
+  "a": 2
+ },
+ {
+  "o": [
+   "Colored solid orange throughout the premises",
+   "With a distinctive marking consistent throughout the system and premises in all accessible locations",
+   "Tagged with yellow warning tape every 50 feet",
+   "Left unmarked if inside a locked panelboard"
+  ],
+  "q": "How must manufactured phase conductors created by a phase converter be identified?",
+  "hint": "Check NEC Section 455.6(B).",
+  "ex": "The manufactured phase must be identified by a distinctive marking that is used consistently throughout the system and premises, in all accessible locations.",
+  "ref": "455.6(B)",
+  "a": 1
+ },
+ {
+  "o": [
+   "To the grounded neutral conductor",
+   "To the equipment grounding conductor",
+   "To the manufactured phase",
+   "To the primary input terminals"
+  ],
+  "q": "Where single-phase loads are connected on the load side of a phase converter, where are they strictly prohibited from being connected?",
+  "hint": "Review NEC Section 455.9.",
+  "ex": "Single-phase loads on the load side of a phase converter must not be connected to the manufactured phase, because that phase can have a different voltage and wave shape.",
+  "ref": "455.9",
+  "a": 2
+ },
+ {
+  "o": [
+   "Within sight from the phase converter",
+   "Outdoors adjacent to the utility meter",
+   "Within 50 feet of the main service panel",
+   "Inside a dedicated control room"
+  ],
+  "q": "The disconnecting means for a phase converter shall be readily accessible and located:",
+  "hint": "Check NEC Section 455.8(A).",
+  "ex": "The disconnecting means for a phase converter must be readily accessible and located within sight of the phase converter.",
+  "ref": "455.8(A)",
+  "a": 0
+ },
+ {
+  "o": [
+   "100%",
+   "115%",
+   "125%",
+   "135%"
+  ],
+  "q": "The ampere rating of a phase converter disconnecting means shall not be less than what percentage of the rated maximum single-phase input full-load amperes?",
+  "hint": "Review NEC Section 455.8(C).",
+  "ex": "The disconnecting means must be rated at not less than 115% of the converter's rated maximum single-phase input full-load amperes.",
+  "ref": "455.8(C)",
+  "a": 1
+ },
+ {
+  "o": [
+   "Power must be supplied simultaneously to the converter and utilization equipment.",
+   "Power to utilization equipment shall not be supplied until the rotary-phase converter has been started.",
+   "Utilization equipment must start 5 seconds prior to rotary converter engagement.",
+   "Manual starting switches are prohibited for rotary converters."
+  ],
+  "q": "What does Section 455.21 mandate regarding power delivery in rotary phase converter systems?",
+  "hint": "Check NEC Section 455.21.",
+  "ex": "The rotary phase converter must be started first. Power cannot be supplied to the utilization equipment until the converter is running.",
+  "ref": "455.21",
+  "a": 1
+ },
+ {
+  "o": [
+   "A phase voltage unbalance exceeding 3 percent",
+   "A power interruption",
+   "An enclosure temperature rise over 40°C",
+   "Overload tripping of the primary supply breaker"
+  ],
+  "q": "Utilization equipment supplied by a rotary-phase converter must be controlled so that power is automatically disconnected in the event of:",
+  "hint": "Review NEC Section 455.22.",
+  "ex": "The equipment must be controlled so that power is automatically disconnected in the event of a power interruption. It cannot restart on its own until the converter is running again.",
+  "ref": "455.22",
+  "a": 1
+ },
+ {
+  "o": [
+   "The load side of the motor overload protective device",
+   "The line side of that motor overload protective device",
+   "Directly across the manufactured phase terminals",
+   "The secondary neutral busbar"
+  ],
+  "q": "Capacitors installed for a motor load on a phase converter system (that are not an integral part of the converter) shall be connected to:",
+  "hint": "Check NEC Section 455.23.",
+  "ex": "Capacitors that are not part of the converter must be connected on the line side of the motor overload protective device.",
+  "ref": "455.23",
+  "a": 1
+ },
+ {
+  "o": [
+   "They must be constructed of cast aluminum.",
+   "They must comply with the provisions of Section 430.12.",
+   "They must be equipped with quick-disconnect plugs.",
+   "They must maintain a minimum 2-inch wire-bending space."
+  ],
+  "q": "What requirement from Article 430 applies to phase converter terminal housings?",
+  "hint": "Review NEC Section 455.10.",
+  "ex": "Terminal housings on phase converters must comply with 430.12, the motor terminal housing rule.",
+  "ref": "455.10, 430.12",
+  "a": 1
+ },
+ {
+  "o": [
+   "100%",
+   "115%",
+   "125%",
+   "150%"
+  ],
+  "q": "Where variable loads are supplied, overcurrent protection for the phase converter and supply conductors shall be set at not more than what percentage of nameplate single-phase input FLC?",
+  "hint": "Check NEC Section 455.7(A).",
+  "ex": "For variable loads, overcurrent protection must be set at not more than 125% of the converter's nameplate single-phase input full-load current.",
+  "ref": "455.7(A)",
+  "a": 2
+ },
+ {
+  "o": [
+   "They are permitted if oil is replaced with less-flammable fluid.",
+   "They shall not be installed.",
+   "They are permitted only in industrial supervised locations.",
+   "They require manufacturer recertification."
+  ],
+  "q": "What does Section 460.3 mandate regarding reconditioned capacitors?",
+  "hint": "Check NEC Section 460.3.",
+  "ex": "Reconditioned capacitors shall not be installed.",
+  "ref": "460.3",
+  "a": 1
+ },
+ {
+  "o": [
+   "More than 4 L (1 gal)",
+   "More than 11 L (3 gal)",
+   "More than 38 L (10 gal)",
+   "More than 150 L (40 gal)"
+  ],
+  "q": "Capacitors containing more than what volume of flammable liquid must be enclosed in vaults or outdoor fenced enclosures?",
+  "hint": "Review NEC Section 460.4(A).",
+  "ex": "Capacitors containing more than 11 L (3 gal) of flammable liquid must be enclosed in vaults or outdoor fenced enclosures, as for transformers.",
+  "ref": "460.4(A)",
+  "a": 1
+ },
+ {
+  "o": [
+   "Within 15 seconds",
+   "Within 30 seconds",
+   "Within 1 minute",
+   "Within 5 minutes"
+  ],
+  "q": "For capacitors operating at 1000 volts, nominal, or less, within what time must the residual voltage be reduced to 50 volts, nominal, or less after disconnection?",
+  "hint": "Check NEC Section 460.6(A).",
+  "ex": "For capacitors rated 1000 volts or less, the residual charge must drop to 50 volts or less within 1 minute after the capacitor is disconnected from its source.",
+  "ref": "460.6(A)",
+  "a": 2
+ },
+ {
+  "o": [
+   "Permanently connected to terminals or automatic upon removal of line voltage; manual switching is prohibited",
+   "Connected via a manually operated spring-loaded toggle switch",
+   "Interlocked with the main service disconnecting handle",
+   "Tied directly to the equipment grounding conductor"
+  ],
+  "q": "How must discharge circuits for capacitors be connected?",
+  "hint": "Review NEC Section 460.6(B).",
+  "ex": "The discharge circuit must be either permanently connected to the capacitor terminals or arranged to connect automatically when line voltage is removed. Manual switching or connecting is not permitted.",
+  "ref": "460.6(B)",
+  "a": 0
+ },
+ {
+  "o": [
+   "115%",
+   "125%",
+   "135%",
+   "150%"
+  ],
+  "q": "The ampacity of capacitor circuit conductors shall not be less than what percentage of the rated current of the capacitor?",
+  "hint": "Check NEC Section 460.8.",
+  "ex": "Capacitor circuit conductors must have an ampacity of at least 135% of the capacitor's rated current.",
+  "ref": "460.8(A)",
+  "a": 2
+ },
+ {
+  "o": [
+   "As high as permitted by the feeder ampacity",
+   "As low as practicable",
+   "Exactly 125% of capacitor rated current",
+   "Coordinated with upstream utility fuses"
+  ],
+  "q": "An OCPD shall be provided in each ungrounded conductor for each capacitor bank, and its rating or setting shall be:",
+  "hint": "Review NEC Section 460.9.",
+  "ex": "Each ungrounded conductor of a capacitor bank needs overcurrent protection, with a rating or setting as low as practicable.",
+  "ref": "460.8(B)",
+  "a": 1
+ },
+ {
+  "o": [
+   "115%",
+   "125%",
+   "135%",
+   "150%"
+  ],
+  "q": "The rating of the disconnecting means for each capacitor bank shall not be less than what percentage of the rated current of the capacitor?",
+  "hint": "Check NEC Section 460.10(3).",
+  "ex": "The disconnecting means for each capacitor bank must be rated not less than 135% of the capacitor's rated current.",
+  "ref": "460.8(C)",
+  "a": 2
+ },
+ {
+  "o": [
+   "Based on the unimproved motor nameplate full-load current",
+   "Based on the improved power factor of the motor circuit",
+   "Increased by 15 percent to account for capacitor inrush",
+   "Set to 125 percent of the capacitor reactive rating"
+  ],
+  "q": "Where a capacitor is connected on the load side of a motor overload device, how must the rating or setting of the motor overload device be established?",
+  "hint": "Review NEC Section 460.11.",
+  "ex": "When a capacitor is on the load side of the overload device, the overload rating or setting is based on the improved power factor current of the motor circuit. The effect of the capacitor must be disregarded when sizing the motor circuit conductors.",
+  "ref": "460.9",
+  "a": 1
+ },
+ {
+  "o": [
+   "The neutral conductor",
+   "A separate driven ground rod",
+   "The equipment grounding conductor",
+   "The nearest structural steel column"
+  ],
+  "q": "Capacitor cases shall be connected to:",
+  "hint": "Check NEC Section 460.12.",
+  "ex": "Capacitor cases must be connected to the equipment grounding conductor. The exception is a case that is designed to operate at other than ground potential.",
+  "ref": "460.10",
+  "a": 2
+ },
+ {
+  "o": [
+   "Within 1 minute",
+   "Within 2 minutes",
+   "Within 3 minutes",
+   "Within 5 minutes"
+  ],
+  "q": "For capacitors operating at over 1000 volts, within what time must residual voltage be reduced to 50 volts or less after disconnection?",
+  "hint": "Review NEC Section 460.28(A).",
+  "ex": "Capacitors over 1000 volts must reduce residual voltage to 50 volts or less within 5 minutes of disconnection.",
+  "ref": "460.28(A)",
+  "a": 3
+ },
+ {
+  "o": [
+   "115%",
+   "125%",
+   "135%",
+   "150%"
+  ],
+  "q": "Switches used for switching high-voltage capacitive loads must be capable of carrying continuously not less than what percentage of the rated current of the capacitor installation?",
+  "hint": "Check NEC Section 460.24(A)(1).",
+  "ex": "Switches used to switch capacitors over 1000 volts must carry continuously at least 135% of the capacitor installation's rated current.",
+  "ref": "460.24(A)(1)",
+  "a": 2
+ },
+ {
+  "o": [
+   "Separate resistors installed in industrial control rooms",
+   "Resistors and reactors that are component parts of other apparatus",
+   "Current-limiting air-core reactors on main feeders",
+   "Oil-filled reactors operating at over 1000 volts"
+  ],
+  "q": "Which of the following is excluded from the requirements of Article 470?",
+  "hint": "Check NEC Section 470.1 Exception.",
+  "ex": "Article 470 does not apply to resistors and reactors that are component parts of other apparatus. It covers separate resistors and reactors installed in the circuit.",
+  "ref": "470.1",
+  "a": 1
+ },
+ {
+  "o": [
+   "Both reconditioned reactors and resistors are prohibited.",
+   "Reconditioned reactors are permitted to be installed, but reconditioned resistors shall not be installed.",
+   "Reconditioned resistors are permitted, but reconditioned reactors are prohibited.",
+   "Both are permitted without restriction."
+  ],
+  "q": "How does Section 470.3 treat reconditioned reactors versus reconditioned resistors?",
+  "hint": "Review NEC Section 470.3.",
+  "ex": "The Code treats the two differently: reconditioned reactors may be installed, but reconditioned resistors may not.",
+  "ref": "470.3",
+  "a": 1
+ },
+ {
+  "o": [
+   "Ambient temperatures exceeding 40°C",
+   "Physical damage",
+   "Direct sunlight or outdoor precipitation",
+   "High humidity or corrosive chemical fumes"
+  ],
+  "q": "Resistors and reactors (1000 volts or less) shall not be placed where exposed to:",
+  "hint": "Check NEC Section 470.10.",
+  "ex": "The location rule says resistors and reactors may not be placed where they are exposed to physical damage.",
+  "ref": "470.10",
+  "a": 1
+ },
+ {
+  "o": [
+   "150 mm (6 in.)",
+   "305 mm (12 in.)",
+   "460 mm (18 in.)",
+   "914 mm (36 in.)"
+  ],
+  "q": "A thermal barrier is required if the space between resistors or reactors and any combustible material is less than:",
+  "hint": "Review NEC Section 470.11.",
+  "ex": "Resistors and reactors must be separated from combustible material by at least 305 mm (12 in.), or a thermal barrier must be provided.",
+  "ref": "470.11",
+  "a": 1
+ },
+ {
+  "o": [
+   "60°C (140°F)",
+   "75°C (167°F)",
+   "90°C (194°F)",
+   "125°C (257°F)"
+  ],
+  "q": "Insulated conductors used for connections between resistance elements and controllers shall be suitable for an operating temperature of not less than:",
+  "hint": "Check NEC Section 470.12.",
+  "ex": "Conductors between resistance elements and controllers must be suitable for an operating temperature of not less than 90°C (194°F).",
+  "ref": "470.12",
+  "a": 2
+ },
+ {
+  "o": [
+   "Elevation or locked room access only",
+   "Enclosure or elevation to protect personnel from accidental contact",
+   "Automatic shunt tripping devices",
+   "Submerged oil insulation"
+  ],
+  "q": "Resistors and reactors operating at over 1000 volts shall be protected against physical damage and isolated by:",
+  "hint": "Review NEC Section 470.20(B).",
+  "ex": "Over 1000 volts, resistors and reactors must be isolated by enclosure or elevation so personnel cannot accidentally contact them.",
+  "ref": "470.20(B)",
+  "a": 1
+ },
+ {
+  "o": [
+   "150 mm (6 in.)",
+   "305 mm (12 in.)",
+   "460 mm (18 in.)",
+   "610 mm (24 in.)"
+  ],
+  "q": "Resistors and reactors operating over 1000 volts shall have a clearance from combustible materials of not less than:",
+  "hint": "Check NEC Section 470.20(C).",
+  "ex": "Over 1000 volts, the required clearance from combustible material is not less than 305 mm (12 in.).",
+  "ref": "470.20(C)",
+  "a": 1
+ },
+ {
+  "o": [
+   "Completely eliminated by copper shielding",
+   "Not hazardous to personnel and does not constitute a fire hazard",
+   "Monitored by continuous thermal sensors",
+   "Maintained below 85°C at full load"
+  ],
+  "q": "Metallic enclosures of reactors and adjacent metal parts must be installed so that temperature rise from induced circulating currents is:",
+  "hint": "Review NEC Section 470.20(E).",
+  "ex": "Metal enclosures and adjacent metal parts must be installed so the temperature rise from induced circulating currents is not hazardous to personnel and does not create a fire hazard.",
+  "ref": "470.20(E)",
+  "a": 1
+ },
+ {
+  "o": [
+   "The grounded neutral service conductor",
+   "The equipment grounding conductor",
+   "A local water pipe electrode",
+   "An isolated grounding busbar"
+  ],
+  "q": "Resistor and reactor cases or enclosures shall be connected to:",
+  "hint": "Check NEC Section 470.21.",
+  "ex": "Cases and enclosures must be connected to the equipment grounding conductor.",
+  "ref": "470.21",
+  "a": 1
+ },
+ {
+  "o": [
+   "When installed outdoors in fenced yards",
+   "When supported on a structure designed to operate at other than ground potential",
+   "When operating at voltages below 50 volts",
+   "When housed within a 3-hour fire-rated vault"
+  ],
+  "q": "When are resistor or reactor cases/enclosures exempt from connecting to the equipment grounding conductor?",
+  "hint": "Review NEC Section 470.21 Exception.",
+  "ex": "The exception applies when the case or enclosure is supported on a structure that is designed to operate at other than ground potential.",
+  "ref": "470.21 Exception",
+  "a": 1
+ },
+ {
+  "o": [
+   "Part I and Part II",
+   "Part II and Part III",
+   "Part I and Part III",
+   "Part III only"
+  ],
+  "q": "Installation of oil-filled reactors must comply with applicable requirements of Article 450, Parts:",
+  "hint": "Check NEC Section 470.22.",
+  "ex": "Oil-filled reactors follow the transformer rules in Article 450: the general provisions in Part I and the vault rules in Part III.",
+  "ref": "470.22",
+  "a": 2
+ },
+ {
+  "o": [
+   "1.8 MJ (0.5 kWh)",
+   "3.6 MJ (1 kWh)",
+   "7.2 MJ (2 kWh)",
+   "18.0 MJ (5 kWh)"
+  ],
+  "q": "Article 480 applies to all installations of stationary batteries having a capacity greater than:",
+  "hint": "Check NEC Section 480.1 energy capacity scope threshold.",
+  "ex": "Article 480 applies to stationary battery installations with a capacity greater than 3.6 MJ (1 kWh).",
+  "ref": "480.1",
+  "a": 1
+ },
+ {
+  "o": [
+   "Lithium-ion stationary systems",
+   "Valve-regulated lead-acid (VRLA) batteries",
+   "Vented lead-acid or nickel-cadmium batteries",
+   "Sodium-nickel chloride batteries"
+  ],
+  "q": "Stationary batteries and battery management equipment must be listed, but this requirement does NOT apply to:",
+  "hint": "Review NEC Section 480.2 listing exemptions.",
+  "ex": "The listing requirement does not apply to vented lead-acid or nickel-cadmium batteries. Other chemistries and battery management equipment must be listed.",
+  "ref": "480.2",
+  "a": 2
+ },
+ {
+  "o": [
+   "Petroleum jelly without inhibitors",
+   "An approved corrosion inhibitor in accordance with manufacturer instructions",
+   "Silicone dielectric grease",
+   "Anti-seize nickel compound"
+  ],
+  "q": "Connections to and within a battery with acidic or caustic electrolyte must be assembled using:",
+  "hint": "Check NEC Section 480.4(A).",
+  "ex": "Connections must be assembled using an approved corrosion inhibitor, applied per the manufacturer's instructions, where the electrolyte is acidic or caustic.",
+  "ref": "480.4(A)",
+  "a": 1
+ },
+ {
+  "o": [
+   "24 volts dc",
+   "48 volts dc",
+   "60 volts dc",
+   "120 volts dc"
+  ],
+  "q": "Overcurrent protection shall not be required for conductors from a battery with a voltage of what level or less if providing power for starting, ignition, or control of prime movers?",
+  "hint": "Review NEC Section 480.6.",
+  "ex": "Overcurrent protection is not required for conductors from a battery of 60 volts dc or less that provides power for starting, ignition, or control of prime movers.",
+  "ref": "480.6",
+  "a": 2
+ },
+ {
+  "o": [
+   "Within sight of the stationary battery",
+   "Outdoors at the main service entrance",
+   "Within 50 feet in a separate room",
+   "Inside the battery management control panel"
+  ],
+  "q": "A disconnecting means shall be provided for all ungrounded conductors derived from a stationary battery with a voltage over 60 volts dc, and it must be readily accessible and located:",
+  "hint": "Check NEC Section 480.7(A).",
+  "ex": "A battery over 60 volts dc needs a disconnect for all ungrounded conductors. It must be readily accessible and located within sight of the battery.",
+  "ref": "480.7(A)",
+  "a": 0
+ },
+ {
+  "o": [
+   "Inside the garage; labeled \"BATTERY SHUTOFF\"",
+   "Outside the building at a readily accessible location; labeled \"EMERGENCY DISCONNECT\"",
+   "Adjacent to the main breaker; labeled \"ESS DC ISOLATOR\"",
+   "On the battery rack; labeled \"MAIN BATTERY DISCONNECT\""
+  ],
+  "q": "For one- and two-family dwellings, where must the stationary battery disconnect be located, and how must it be labeled?",
+  "hint": "Review NEC Section 480.7(B).",
+  "ex": "For one- and two-family dwellings, the disconnect must be at a readily accessible location outside the building and labeled as the emergency disconnect so responders can find it.",
+  "ref": "480.7(B)",
+  "a": 1
+ },
+ {
+  "o": [
+   "60 volts dc",
+   "150 volts dc",
+   "240 volts dc",
+   "600 volts dc"
+  ],
+  "q": "Battery circuits exceeding what voltage nominal between conductors or to ground and subject to field servicing shall have provisions to disconnect strings into segments not exceeding that voltage?",
+  "hint": "Check NEC Section 480.7(C).",
+  "ex": "Battery circuits over 240 volts nominal that are subject to field servicing must have provisions to disconnect the strings into segments not over 240 volts.",
+  "ref": "480.7(C)",
+  "a": 2
+ },
+ {
+  "o": [
+   "Section 110.25",
+   "Section 240.12",
+   "Section 430.75",
+   "Section 500.8"
+  ],
+  "q": "Where a disconnect is provided with remote controls not located within sight of the battery, the disconnecting means shall be lockable open in accordance with section:",
+  "hint": "Review NEC Section 480.7(D).",
+  "ex": "Where the disconnect has remote controls that are not within sight of the battery, it must be lockable in the open position per 110.25.",
+  "ref": "480.7(D), 110.25",
+  "a": 0
+ },
+ {
+  "o": [
+   "An asphalt-based paint coating",
+   "Nonconducting support members for cells or be constructed with continuous insulating material",
+   "Sacrificial zinc anode protection",
+   "Rubber matting on top surfaces only"
+  ],
+  "q": "For battery chemistries with corrosive electrolyte, supporting structures must be resistant to deterioration, and metallic structures must be provided with:",
+  "hint": "Check NEC Section 480.9.",
+  "ex": "Metallic supporting structures must have nonconducting members that support the cells, or be built with continuous insulating material.",
+  "ref": "480.9",
+  "a": 1
+ },
+ {
+  "o": [
+   "Forced mechanical exhaust running continuously at 10 air changes per hour",
+   "Appropriate provisions for sufficient diffusion and ventilation of gases to prevent explosive mixture accumulations",
+   "Natural louvers positioned exclusively at floor level",
+   "Ventilation is optional for all modern battery chemistries"
+  ],
+  "q": "What provisions must be made regarding battery room ventilation?",
+  "hint": "Review NEC Section 480.10(A).",
+  "ex": "Provisions must be made for sufficient diffusion and ventilation of gases from the battery so explosive mixtures cannot accumulate.",
+  "ref": "480.10(A)",
+  "a": 1
+ },
+ {
+  "o": [
+   "Standard key-operated latches",
+   "Listed panic or listed fire exit hardware",
+   "Hydraulic self-closing hinges",
+   "Sliding pocket door mechanisms"
+  ],
+  "q": "Personnel doors intended for entrance and egress from battery rooms shall open at least 90 degrees in the direction of egress and be equipped with:",
+  "hint": "Check NEC Section 480.10(E).",
+  "ex": "Personnel doors must swing at least 90 degrees in the direction of egress and be equipped with listed panic hardware or listed fire exit hardware.",
+  "ref": "480.10(E)",
+  "a": 1
+ },
+ {
+  "o": [
+   "50 volts",
+   "100 volts",
+   "150 volts",
+   "300 volts"
+  ],
+  "q": "Battery circuits exceeding what voltage between conductors or to ground shall be permitted to operate ungrounded or impedance grounded if a ground-fault detector and indicator is installed?",
+  "hint": "Review NEC Section 480.13.",
+  "ex": "Battery circuits over 150 volts between conductors or to ground may operate ungrounded or impedance grounded if a ground-fault detector and indicator are installed.",
+  "ref": "480.13",
+  "a": 2
+ },
+ {
+  "o": [
+   "600 volts ac / 600 volts dc",
+   "1000 volts ac / 1500 volts dc, nominal",
+   "1500 volts ac / 2000 volts dc, nominal",
+   "5000 volts ac / 5000 volts dc, nominal"
+  ],
+  "q": "Article 495 covers general requirements for equipment operating at more than:",
+  "hint": "Check NEC Section 495.1 scope threshold.",
+  "ex": "Article 495 covers equipment operating at more than 1000 volts ac or 1500 volts dc, nominal.",
+  "ref": "495.1",
+  "a": 1
+ },
+ {
+  "o": [
+   "January 1, 2026",
+   "January 1, 2028",
+   "January 1, 2029",
+   "January 1, 2032"
+  ],
+  "q": "Switchgear and industrial control assemblies operating at not over 15,000 volts ac or dc, nominal, are required to be listed effective on what date?",
+  "hint": "Review NEC Section 495.2(A).",
+  "ex": "The listing requirement for switchgear and industrial control assemblies rated up to 15,000 volts takes effect on a delayed date so manufacturers have time to complete listings. Confirm the exact date in the 2026 text.",
+  "ref": "495.2(A)",
+  "a": 2
+ },
+ {
+  "o": [
+   "All high-voltage fuses and switches",
+   "Switchgear or sections of switchgear (after evaluation if damaged)",
+   "Instrument and control transformers",
+   "High-voltage surge arresters"
+  ],
+  "q": "Under Section 495.3(A), the installation of reconditioned equipment is permitted for:",
+  "hint": "Check NEC Section 495.3(A).",
+  "ex": "Reconditioned switchgear, or sections of switchgear, may be installed, and must be evaluated if it has been damaged. Fuses, instrument transformers, and arresters are not on the permitted list.",
+  "ref": "495.3(A)",
+  "a": 1
+ },
+ {
+  "o": [
+   "Standard compression connectors",
+   "Fittings listed for wet locations",
+   "Sealing compound dams",
+   "Weather-resistant PVC adapters"
+  ],
+  "q": "Enclosures installed in damp or wet locations shall be weatherproof, and raceways/cables entering above uninsulated live parts in wet locations shall use:",
+  "hint": "Review NEC Section 495.4.",
+  "ex": "Enclosures in damp or wet locations must be weatherproof. Raceways or cables entering above uninsulated live parts in wet locations must use fittings listed for wet locations.",
+  "ref": "495.4",
+  "a": 1
+ },
+ {
+  "o": [
+   "Be equipped with an auxiliary tripping coil",
+   "Be field marked with a warning against opening or closing under load",
+   "Be padlocked in the closed position permanently",
+   "Be operated exclusively via fiber-optic remote control"
+  ],
+  "q": "Non-load-break isolating switches must be interlocked with a series circuit-interrupting device or:",
+  "hint": "Check NEC Section 495.22.",
+  "ex": "A non-load-break isolating switch must be interlocked with a series circuit-interrupting device, or carry a permanent warning against opening or closing it under load.",
+  "ref": "495.22",
+  "a": 1
+ },
+ {
+  "o": [
+   "DANGER — DUAL FEEDER SYSTEM ACTIVE",
+   "WARNING — HIGH VOLTAGE ENERGIZED FROM UTILITY",
+   "DANGER — CONTACTS ON EITHER SIDE OF THIS DEVICE MAY BE ENERGIZED BY BACKFEED",
+   "CAUTION — ISOLATE ALL BREAKERS BEFORE TOUCHING"
+  ],
+  "q": "Where backfeed hazards exist on high-voltage equipment, what specific warning text must appear on the permanent sign?",
+  "hint": "Review NEC Section 495.25(A).",
+  "ex": "Where backfeed is possible, a permanent sign must warn that contacts on either side of the device may be energized by backfeed.",
+  "ref": "495.25(A)",
+  "a": 2
+ },
+ {
+  "o": [
+   "The disconnect must be open prior to moving the grounding switch to the grounded position",
+   "The grounding switch automatically closes upon power loss",
+   "The disconnect cannot be opened while the grounding switch is open",
+   "Interlocking is optional for installations under single management"
+  ],
+  "q": "Grounding switches must be interlocked with power source disconnects so that:",
+  "hint": "Check NEC Section 495.26(A).",
+  "ex": "The interlock must prevent the grounding switch from closing until the source disconnect is open, so a live source is never grounded.",
+  "ref": "495.26(A)",
+  "a": 0
+ },
+ {
+  "o": [
+   "Rubber insulating blankets",
+   "Barriers",
+   "Warning strobe lights",
+   "Automatic door sensors"
+  ],
+  "q": "Where access other than visual inspection is required to a compartment containing energized high-voltage parts, what must be provided to prevent accidental contact?",
+  "hint": "Review NEC Section 495.32.",
+  "ex": "Barriers must be provided to prevent accidental contact with energized parts when access beyond visual inspection is needed.",
+  "ref": "495.32",
+  "a": 1
+ },
+ {
+  "o": [
+   "DANGER — HIGH VOLTAGE — KEEP OUT",
+   "CAUTION — AUTHORIZED PERSONNEL ONLY",
+   "WARNING — HIGH VOLTAGE SUBSTATION",
+   "DANGER — LIVE ELECTRICAL EQUIPMENT"
+  ],
+  "q": "Doors providing unqualified persons access to high-voltage parts must be locked and bear permanent signs reading:",
+  "hint": "Check NEC Section 495.35(A).",
+  "ex": "Doors giving access to high-voltage parts must be locked and carry a permanent sign reading \"DANGER — HIGH VOLTAGE — KEEP OUT.\"",
+  "ref": "495.35(A)",
+  "a": 0
+ },
+ {
+  "o": [
+   "A dedicated copper ground rod driven beneath the gear",
+   "A ground bus extended into the compartment where service conductors terminate",
+   "An automatic grounding solenoid switch",
+   "A bonded aluminum enclosure shell"
+  ],
+  "q": "Switchgear installed as high-voltage service equipment shall include what feature to facilitate safety grounds and cable shield connections?",
+  "hint": "Review NEC Section 495.47.",
+  "ex": "High-voltage service switchgear needs a ground bus extended into the compartment where the service conductors terminate, so safety grounds and cable shield connections can be made.",
+  "ref": "495.47",
+  "a": 1
+ },
+ {
+  "o": [
+   "A certified master electrician",
+   "A qualified licensed professional engineer",
+   "The equipment manufacturing company engineering division",
+   "The local electric utility distribution planner"
+  ],
+  "q": "Substations shall be designed by:",
+  "hint": "Check NEC Section 495.10.",
+  "ex": "Substations must be designed by a qualified licensed professional engineer.",
+  "ref": "495.10",
+  "a": 1
+ },
+ {
+  "o": [
+   "1 hour",
+   "2 hours",
+   "3 hours",
+   "4 hours"
+  ],
+  "q": "The walls and roofs of vaults for high-voltage equipment (other than transformers) shall be constructed with a minimum fire resistance rating of:",
+  "hint": "Review NEC Section 495.58(A) vault construction rules.",
+  "ex": "Walls and roofs of high-voltage equipment vaults must have a minimum fire resistance of 3 hours.",
+  "ref": "495.58(A)",
+  "a": 2
+ }
+];
+
+var N = QUESTIONS.length, LTR = ["A","B","C","D","E"];
+var KEY = "jts_nec_bb80_2026_v1";
+var app = document.getElementById("app");
+var S = {view:"start", cur:0, ans:[], submitted:false, hints:{}, warn:false};
+for (var i=0;i<N;i++) S.ans.push(null);
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({view:S.view,cur:S.cur,ans:S.ans,submitted:S.submitted})); }catch(e){} }
+function load(){
+  try{
+    var d = JSON.parse(localStorage.getItem(KEY)||"null");
+    if(d && d.ans && d.ans.length===N){ S.ans=d.ans; S.cur=d.cur||0; S.submitted=!!d.submitted; S.view=d.view||"start"; }
+  }catch(e){}
+}
+function resize(){ try{ parent.postMessage({type:"jts-quiz-height", height:document.documentElement.scrollHeight},"*"); }catch(e){} }
+function answered(){ var c=0; S.ans.forEach(function(a){ if(a!==null) c++; }); return c; }
+function score(){ var c=0; S.ans.forEach(function(a,i){ if(a===QUESTIONS[i].a) c++; }); return c; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function frame(title, right, inner){
+  return '<div class="window"><div class="titlebar"><span>&#9889; '+title+' &#9889;</span><span>'+right+'</span></div><div class="body">'+inner+'</div></div>'+
+    '<div class="footer">&#9889; ALWAYS LEARNING. &#9889;<small>JoshTheSparky.com &middot; Based on the 2026 NEC</small></div>';
+}
+function progress(){
+  var h='<div class="prog"><div class="prog-top"><span>ANSWERED: '+answered()+'/'+N+'</span><span>'+(S.submitted?'REVIEW MODE':'EXAM MODE')+'</span></div><div class="bar">';
+  for(var i=0;i<N;i++){
+    var c="seg";
+    if(S.submitted){ c += (S.ans[i]===QUESTIONS[i].a)?" good":" bad"; }
+    else if(S.ans[i]!==null){ c+=" on"; }
+    h+='<div class="'+c+'"></div>';
+  }
+  return h+'</div></div>';
+}
+function tiles(){
+  var h='<div class="tiles">';
+  for(var i=0;i<N;i++){
+    var c="tile";
+    if(S.submitted) c += (S.ans[i]===QUESTIONS[i].a)?" good":" bad";
+    else if(S.ans[i]!==null) c+=" ans";
+    if(i===S.cur && S.view==="quiz") c+=" cur";
+    h+='<button class="'+c+'" data-go="'+i+'" aria-label="Question '+(i+1)+'">'+(i+1)+'</button>';
+  }
+  return h+'</div>';
+}
+
+function renderStart(){
+  var resume = answered()>0 && !S.submitted;
+  var inner =
+   '<h1>2026 NEC<br>Brain Busters</h1>'+
+   '<p class="sub">'+N+' QUESTIONS &middot; GENERATORS TO HIGH-VOLTAGE &middot; 2026 NEC</p>'+
+   '<p>Ready to test yourself? Work through all '+N+' questions before checking the Explanation Key.</p>'+
+   '<p>Choose the answer you believe is correct. Use the hint if you need it, but try to solve the problem yourself first.</p>'+
+   '<p class="muted">Tap the numbered boxes to jump between questions. You can change answers any time before you submit.</p>'+
+   '<div class="row">'+
+   '<button class="btn" data-act="start">'+(resume?'&#9654; RESUME EXAM':(S.submitted?'&#9654; VIEW RESULTS':'&#9654; START EXAM'))+'</button>'+
+   (resume||S.submitted?'<button class="btn ghost" data-act="reset">RESTART</button>':'')+
+   '<button class="btn alt" data-act="print">&#128424; STUDY SHEET</button>'+
+   '</div>';
+  app.innerHTML = frame("NEC BRAIN BUSTERS","CH.4 &middot; 80Q",inner);
+}
+
+function renderQuiz(){
+  var q = QUESTIONS[S.cur], sel = S.ans[S.cur], i;
+  var inner = progress()+tiles();
+  inner += '<div class="qlabel">&#9889; BRAIN BUSTER #'+(S.cur+1)+' OF '+N+' &#9889;</div>';
+  inner += '<p class="qtext">'+esc(q.q)+'</p><div class="opts">';
+  for(i=0;i<q.o.length;i++){
+    var c="opt";
+    if(S.submitted){
+      c+=" locked";
+      if(i===q.a) c+=" right";
+      else if(i===sel) c+=" wrong";
+    } else if(sel===i) c+=" sel";
+    inner += '<button class="'+c+'" data-pick="'+i+'"'+(S.submitted?' disabled':'')+'><span class="ltr">'+LTR[i]+'</span><span>'+esc(q.o[i])+'</span></button>';
+  }
+  inner += '</div>';
+
+  if(!S.submitted){
+    inner += '<div class="row" style="justify-content:flex-start"><button class="btn ghost" data-act="hint">&#128161; '+(S.hints[S.cur]?'HIDE':'SHOW')+' HINT</button></div>';
+    if(S.hints[S.cur]) inner += '<div class="hint">&#128161; '+esc(q.hint)+'</div>';
+  } else {
+    var ok = sel===q.a;
+    inner += '<div class="explain"><div class="verdict '+(ok?'good':'bad')+'">'+
+      (ok?'&#10004; CORRECT':(sel===null?'&#10008; NOT ANSWERED':'&#10008; INCORRECT'))+
+      ' &mdash; ANSWER: '+LTR[q.a]+'</div>'+
+      '<p style="margin:0 0 8px">'+esc(q.ex)+'</p>'+
+      '<p class="muted mono" style="margin:0"><b class="k">NEC REF:</b> '+esc(q.ref)+'</p></div>';
+  }
+
+  if(S.warn && !S.submitted){
+    var un = N-answered();
+    inner += '<div class="warn"><b>'+un+' question'+(un===1?'':'s')+' unanswered.</b> Unanswered questions count as incorrect.'+
+      '<div class="row" style="justify-content:flex-start"><button class="btn alt" data-act="firstun">GO TO FIRST UNANSWERED</button><button class="btn" data-act="forcesubmit">SUBMIT ANYWAY</button></div></div>';
+  }
+
+  inner += '<div class="row split"><button class="btn alt" data-act="prev"'+(S.cur===0?' disabled':'')+'>&#9664; PREV</button>';
+  if(S.cur<N-1) inner += '<button class="btn" data-act="next">NEXT &#9654;</button>';
+  else if(S.submitted) inner += '<button class="btn" data-act="results">RESULTS &#9654;</button>';
+  else inner += '<button class="btn" data-act="submit">SUBMIT &#9654;</button>';
+  inner += '</div>';
+
+  if(!S.submitted && S.cur<N-1 && answered()===N){
+    inner += '<div class="row"><button class="btn" data-act="submit">&#10004; SUBMIT ALL ANSWERS</button></div>';
+  }
+  if(S.submitted){
+    inner += '<div class="row"><button class="btn ghost" data-act="results">BACK TO SCORE</button></div>';
+  }
+  app.innerHTML = frame("BRAIN BUSTER", (S.cur+1)+"/"+N, inner);
+}
+
+function renderResults(){
+  var sc = score(), pct = Math.round(sc/N*100), msg;
+  if(pct===100) msg="MASTER ELECTRICIAN STATUS!";
+  else if(pct>=80) msg="SOLID WORK, JOURNEYMAN!";
+  else if(pct>=70) msg="PASSING. KEEP STUDYING!";
+  else msg="HIT THE CODE BOOK AND TRY AGAIN!";
+  var inner = '<h2 class="center">EXAM COMPLETE</h2><div class="score">'+sc+' / '+N+'</div>'+
+    '<div class="rating">'+pct+'% &mdash; '+msg+'</div>'+
+    progress()+
+    '<p class="muted center">Tap a number to review that question and its explanation.</p>'+tiles()+
+    '<div class="row"><button class="btn" data-act="review">&#128270; EXPLANATION KEY</button>'+
+    '<button class="btn alt" data-act="retake">&#8635; RETAKE</button>'+
+    '<button class="btn alt" data-act="print">&#128424; PRINT</button></div>';
+  app.innerHTML = frame("YOUR RESULTS","FINAL",inner);
+}
+
+function render(){
+  if(S.view==="start") renderStart();
+  else if(S.view==="results") renderResults();
+  else renderQuiz();
+  save();
+  resize();
+}
+
+function buildPrint(){
+  var h='<h1>2026 NEC Brain Busters (80) &mdash; JoshTheSparky.com</h1><p>Name: ________________________ &nbsp; Date: ____________ &nbsp; Score: ______ / '+N+'</p>';
+  QUESTIONS.forEach(function(q,i){
+    h+='<div class="pq"><b>#'+(i+1)+'.</b> '+esc(q.q).replace(/\n/g,'<br>');
+    q.o.forEach(function(o,j){ h+='<div class="po">'+LTR[j]+'. '+esc(o)+'</div>'; });
+    h+='<div class="po">My answer: <span class="line"></span></div></div>';
+  });
+  h+='<p style="page-break-before:always"><b>ANSWER KEY</b></p>';
+  QUESTIONS.forEach(function(q,i){
+    h+='<div class="pq"><b>#'+(i+1)+': '+LTR[q.a]+'</b> &mdash; '+esc(q.ex)+' <i>('+esc(q.ref)+')</i></div>';
+  });
+  document.getElementById("printSheet").innerHTML=h;
+}
+
+app.addEventListener("click", function(e){
+  var t = e.target.closest("button"); if(!t) return;
+  if(t.hasAttribute("data-go")){ S.cur=+t.getAttribute("data-go"); S.view="quiz"; S.warn=false; render(); return; }
+  if(t.hasAttribute("data-pick")){
+    if(S.submitted) return;
+    S.ans[S.cur]=+t.getAttribute("data-pick"); S.warn=false; render(); return;
+  }
+  var a = t.getAttribute("data-act"); if(!a) return;
+  switch(a){
+    case "start": S.view = S.submitted ? "results" : "quiz"; break;
+    case "reset": case "retake":
+      S.ans=[]; for(var i=0;i<N;i++) S.ans.push(null);
+      S.cur=0; S.submitted=false; S.hints={}; S.warn=false; S.view="quiz"; break;
+    case "print": buildPrint(); window.print(); return;
+    case "hint": S.hints[S.cur]=!S.hints[S.cur]; break;
+    case "prev": if(S.cur>0) S.cur--; S.warn=false; break;
+    case "next": if(S.cur<N-1) S.cur++; S.warn=false; break;
+    case "submit":
+      if(answered()<N){ S.warn=true; } else { S.submitted=true; S.view="results"; S.warn=false; }
+      break;
+    case "forcesubmit": S.submitted=true; S.view="results"; S.warn=false; break;
+    case "firstun":
+      for(var k=0;k<N;k++){ if(S.ans[k]===null){ S.cur=k; break; } }
+      S.warn=false; break;
+    case "review": S.cur=0; S.view="quiz"; break;
+    case "results": S.view="results"; break;
+  }
+  render();
+  try{ window.scrollTo(0,0); }catch(e2){}
+});
+
+window.addEventListener("resize", resize);
+load();
+if(S.view==="quiz" && S.submitted) S.view="results";
+render();
+})();
+</script>
+</body>
+</html>

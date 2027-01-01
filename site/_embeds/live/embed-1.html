@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JTS TV — Live Programming · JoshTheSparky.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<style>
+  :root{
+    --bg:#000036; --surface:#050A47; --surface-2:#0A1258; --line:#1B2568;
+    --copper:#C17A44; --copper-bright:#E8A15C; --hazard:#F0B429;
+    --live-red:#FF5A4E; --jingle-green:#3FCB8A; --twitch:#9146FF; --kick:#53FC18;
+    --text:#EDEEF5; --text-dim:#A6ACC7; --text-faint:#7F88B5;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    background-color:var(--bg); color:var(--text);
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; line-height:1.6;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px; background-position:-1px -1px;
+    -webkit-tap-highlight-color:transparent; overflow-x:hidden;
+  }
+  @media (min-width:900px) and (hover:hover){ body{background-attachment:fixed;} } /* fixed bg is janky on phones */
+  a{color:inherit;}
+  button{font:inherit;}
+  .stripe{height:10px;width:100%;
+    background:repeating-linear-gradient(-45deg,var(--hazard),var(--hazard) 14px,#00002A 14px,#00002A 28px);}
+  .stripe.jingle{
+    background:repeating-linear-gradient(-45deg,var(--live-red),var(--live-red) 14px,#00002A 14px,#00002A 28px,var(--jingle-green) 28px,var(--jingle-green) 42px,#00002A 42px,#00002A 56px);
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right));}
+
+  header.wrap{padding-top:26px;padding-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0;}
+  .brand-mark{width:42px;height:42px;border-radius:50%;background:var(--surface-2);border:2px solid var(--copper);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .brand-mark svg{width:22px;height:22px;}
+  .brand-name{font-family:'Oswald',sans-serif;font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase;line-height:1.1;}
+  .brand-name span{color:var(--hazard);}
+  .brand-sub{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-faint);letter-spacing:.05em;margin-top:2px;}
+  .header-btns{display:flex;gap:8px;flex-wrap:wrap;}
+  .hbtn{font-weight:600;font-size:13px;padding:11px 18px;border-radius:2px;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;justify-content:center;}
+  .hbtn.yt{background:var(--hazard);color:#000036;} .hbtn.tw{background:var(--twitch);color:#fff;} .hbtn.kk{background:var(--kick);color:#0B0E0F;}
+
+  main.wrap{padding-top:4px;padding-bottom:70px;}
+
+  /* ---------- Eastern Time bar ---------- */
+  .et-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;
+    background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--hazard);border-radius:4px;padding:10px 16px;margin-bottom:14px;}
+  .et-left{display:flex;flex-direction:column;min-width:0;}
+  .et-label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);}
+  .et-date{font-family:'Oswald',sans-serif;font-weight:500;font-size:18px;letter-spacing:.03em;line-height:1.2;}
+  .et-right{display:flex;flex-direction:column;align-items:flex-end;text-align:right;}
+  .et-clock{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:18px;color:var(--copper-bright);font-variant-numeric:tabular-nums;}
+  .et-local{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-faint);}
+
+  .event-chip{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--jingle-green);border:1px solid rgba(63,203,138,.4);background:rgba(63,203,138,.08);padding:5px 12px;border-radius:20px;margin-bottom:12px;}
+
+  .status-banner{display:flex;align-items:center;gap:10px;border-radius:4px;padding:10px 16px;margin-bottom:14px;}
+  .status-banner.is-live{background:rgba(255,90,78,.12);border:1px solid rgba(255,90,78,.45);}
+  .status-banner.is-ready{background:rgba(63,203,138,.08);border:1px solid rgba(63,203,138,.35);}
+  .status-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+  .is-live .status-dot{background:var(--live-red);animation:pulse 1.8s infinite;}
+  .is-ready .status-dot{background:var(--jingle-green);}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,78,.55);}70%{box-shadow:0 0 0 9px rgba(255,90,78,0);}100%{box-shadow:0 0 0 0 rgba(255,90,78,0);}}
+  .status-text{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;}
+  .is-live .status-text{color:var(--live-red);} .is-ready .status-text{color:var(--jingle-green);}
+
+  /* ---------- Up next bar ---------- */
+  .nextbar{display:none;align-items:center;gap:6px 16px;flex-wrap:wrap;background:rgba(240,180,41,.08);border:1px solid rgba(240,180,41,.35);border-radius:4px;padding:10px 16px;margin-bottom:14px;}
+  .nextbar.show{display:flex;}
+  .nextbar .nb-k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--hazard);}
+  .nextbar .nb-t{font-weight:600;font-size:14px;flex:1 1 200px;min-width:0;overflow-wrap:anywhere;}
+  .nextbar .nb-when{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-dim);}
+  .nextbar .nb-cd{font-family:'Oswald',sans-serif;font-size:20px;color:var(--copper-bright);font-variant-numeric:tabular-nums;}
+
+  /* ---------- live grid: player + chat ---------- */
+  .live-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:stretch;}
+  .player-col{min-width:0;}
+  .platform-tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;margin:0;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:thin;}
+  .ptab{flex:0 0 auto;scroll-snap-align:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;cursor:pointer;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;
+    color:var(--text-dim);background:var(--surface);border:1px solid var(--line);border-radius:3px;touch-action:manipulation;}
+  .ptab .pdot{width:9px;height:9px;border-radius:50%;background:var(--c,#666);flex-shrink:0;}
+  .ptab .plive{display:none;font-size:9px;letter-spacing:.08em;background:var(--live-red);color:#fff;padding:1px 5px;border-radius:2px;}
+  .ptab.is-live .plive{display:inline-block;}
+  .ptab.active{color:var(--text);background:var(--surface-2);border-color:var(--copper);}
+  .ptab:focus-visible,.btn:focus-visible,.hbtn:focus-visible,.card-link:focus-visible,.chat-btn:focus-visible{outline:2px solid var(--hazard);outline-offset:2px;}
+  @media (hover:hover){.ptab:hover{border-color:var(--copper);}}
+
+  .player-wrap{position:relative;background:#000;border:1px solid var(--line);}
+  .player-frame{position:relative;width:100%;aspect-ratio:16/9;}
+  .player-frame iframe,.stage{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .stage{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:10px;
+    background:radial-gradient(ellipse at center,#0A1258 0%,#00002A 75%);}
+  .stage.show{display:flex;}
+  .stage-kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--jingle-green);}
+  .stage-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(22px,5vw,44px);line-height:1.1;text-transform:uppercase;letter-spacing:.02em;margin:0;}
+  .stage-title span{color:var(--hazard);}
+  .stage-text{font-size:13.5px;color:var(--text-dim);max-width:520px;margin:0;}
+  .player-note{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-faint);margin:8px 2px 0;}
+  .player-note a{color:var(--copper-bright);text-decoration:none;}
+
+  /* chat */
+  .chat-col{display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--line);}
+  .chat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);}
+  .chat-head h2{margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;}
+  .chat-head small{display:block;font-size:10px;color:var(--text-faint);letter-spacing:.04em;text-transform:none;}
+  .chat-actions{display:flex;gap:6px;}
+  .chat-btn{min-height:40px;padding:6px 12px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;
+    color:var(--text);background:transparent;border:1px solid var(--line);border-radius:3px;cursor:pointer;display:inline-flex;align-items:center;touch-action:manipulation;}
+  .chat-body{display:flex;flex:1;min-height:0;}
+  .chat-body iframe{flex:1;width:100%;border:0;min-height:480px;background:#0d0d1f;}
+  .chat-col.collapsed .chat-body{display:none;}
+  #chatToggle{display:none;}
+
+  @media (max-width:960px){
+    .live-grid{grid-template-columns:minmax(0,1fr);}
+    .chat-body iframe{flex:none;height:min(72vh,560px);min-height:420px;}
+    #chatToggle{display:inline-flex;}
+  }
+
+  /* ---------- titles ---------- */
+  .title-row{margin:22px 0 14px;}
+  h1{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(22px,3.4vw,32px);line-height:1.25;margin:0 0 6px;overflow-wrap:anywhere;}
+  .subtitle{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;color:var(--text-faint);margin:0;}
+
+  /* ---------- watch grid ---------- */
+  .watch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px;}
+  .btn{font-weight:600;font-size:14px;padding:12px 16px;min-height:48px;border-radius:2px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    background:var(--surface);border:1px solid var(--line);color:var(--text);touch-action:manipulation;text-align:center;}
+  .btn .bdot{width:9px;height:9px;border-radius:50%;background:var(--c,#666);flex-shrink:0;}
+  .btn.is-live{border-color:rgba(255,90,78,.7);}
+  .btn.primary{background:var(--hazard);color:#000036;border-color:var(--hazard);}
+  @media (hover:hover){.btn:hover{border-color:var(--copper);background:var(--surface-2);} .btn.primary:hover{background:var(--copper-bright);}}
+  .fine-note{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-faint);margin:0 0 28px;}
+  .fine-note a{color:var(--copper-bright);text-decoration:none;}
+  .divider{border:none;border-top:1px solid var(--line);margin:0 0 28px;}
+
+  section.block{margin-bottom:32px;}
+  .block h2.sec{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-faint);font-weight:500;margin:0 0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .count-chip{font-size:10px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:2px 9px;text-transform:none;}
+  .more-link{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--copper-bright);text-decoration:none;}
+
+  /* ---------- featured ---------- */
+  .feat-intro{font-size:14px;color:var(--text-dim);margin:-6px 0 16px;max-width:720px;}
+  .ep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:16px;}
+  .ep-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s,background .15s;}
+  @media (hover:hover){.ep-card:hover,.hub-card:hover{border-color:var(--copper);background:var(--surface-2);}}
+  .ep-card.ep-hero{grid-column:span 2;}
+  .ep-thumb{position:relative;aspect-ratio:16/9;background:#00002A;overflow:hidden;}
+  .ep-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .ep-play{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,54,.82);border:1px solid var(--hazard);color:var(--hazard);display:flex;align-items:center;justify-content:center;font-size:13px;}
+  .ep-info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;}
+  .ep-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--hazard);}
+  .ep-title{margin:0;font-size:14px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;}
+  .ep-hero .ep-title{font-size:16px;}
+  .hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}
+  .hub-card{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--copper);border-radius:4px;padding:12px 14px;text-decoration:none;color:inherit;min-height:64px;touch-action:manipulation;}
+  .hub-card.main{border-left-color:var(--hazard);}
+  .hub-ico{font-size:20px;line-height:1.2;flex-shrink:0;}
+  .hub-t{font-weight:600;font-size:14px;margin:0 0 2px;}
+  .hub-d{font-size:12.5px;color:var(--text-dim);margin:0;line-height:1.4;}
+  .feat-empty{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-faint);margin:0 0 14px;}
+  .yt-probe{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;left:-9999px;top:0;}
+
+  /* ---------- schedule ---------- */
+  .day-group{margin-bottom:22px;}
+  .day-head{font-family:'Oswald',sans-serif;font-weight:500;font-size:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--copper-bright);border-left:3px solid var(--copper);padding-left:12px;margin:0 0 10px;}
+  .broadcast-list{display:flex;flex-direction:column;gap:10px;}
+  .broadcast-card{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px;text-decoration:none;color:inherit;transition:border-color .15s,background .15s;}
+  @media (hover:hover){.broadcast-card:hover{border-color:var(--copper);background:var(--surface-2);}}
+  .broadcast-card.is-live-card{border-color:rgba(255,90,78,.6);}
+  .time-col{width:84px;flex-shrink:0;text-align:center;border-right:1px solid var(--line);padding-right:12px;}
+  .time-col .t{font-family:'Oswald',sans-serif;font-size:17px;font-weight:500;color:var(--text);line-height:1.2;}
+  .time-col .z{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-faint);}
+  .time-col .l{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--text-faint);margin-top:2px;}
+  .broadcast-thumb{position:relative;width:128px;aspect-ratio:16/9;flex-shrink:0;border-radius:3px;overflow:hidden;background:#00002A;}
+  .broadcast-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .thumb-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--text-faint);}
+  .thumb-fallback svg{width:22px;height:22px;}
+  .broadcast-info{flex:1;min-width:0;}
+  .broadcast-title{font-size:14px;font-weight:600;margin:0 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;}
+  .broadcast-desc{font-size:12.5px;color:var(--text-dim);margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .broadcast-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+  .broadcast-date{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-faint);}
+  .broadcast-tag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:20px;font-weight:500;}
+  .broadcast-tag.soon{background:rgba(240,180,41,.14);color:var(--hazard);}
+  .broadcast-tag.live{background:rgba(255,90,78,.16);color:var(--live-red);}
+  .broadcast-tag.replay{background:rgba(166,172,199,.1);color:var(--text-dim);}
+  .broadcast-tag.platform{background:rgba(63,203,138,.1);color:var(--jingle-green);}
+  .empty-note{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-faint);padding:14px 2px;}
+
+  footer.wrap{padding-top:34px;padding-bottom:max(40px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);}
+  .footer-links{display:flex;gap:6px 22px;flex-wrap:wrap;}
+  .footer-links a{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-faint);text-decoration:none;padding:6px 0;}
+  @media (hover:hover){.footer-links a:hover{color:var(--copper-bright);}}
+  .footer-note{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-faint);}
+
+  /* ---------- phones ---------- */
+  @media (max-width:700px){
+    .wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));}
+    header.wrap{padding-top:18px;}
+    .header-btns{width:100%;display:grid;grid-template-columns:repeat(3,1fr);}
+    .hbtn{padding:10px 6px;font-size:12px;}
+    .et-bar{padding:10px 12px;} .et-date{font-size:16px;} .et-clock{font-size:16px;}
+    .et-right{align-items:flex-start;text-align:left;}
+    .ep-card.ep-hero{grid-column:1 / -1;}
+    .ep-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    .hub-grid{grid-template-columns:1fr;}
+    .watch-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .time-col{width:74px;padding-right:10px;}
+    .broadcast-thumb{width:96px;}
+  }
+  @media (max-width:480px){
+    .broadcast-thumb{display:none;}
+    .brand-name{font-size:19px;}
+  }
+  @media (prefers-reduced-motion:reduce){.status-dot{animation:none !important;}}
+</style>
+</head>
+<body>
+
+<div class="stripe jingle"></div>
+
+<header class="wrap">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--hazard)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">JTS <span>TV</span></div>
+      <div class="brand-sub">Live Programming · JoshTheSparky.com</div>
+    </div>
+  </div>
+  <div class="header-btns">
+    <a class="hbtn kk" href="https://kick.com/joshthesparky" target="_blank" rel="noopener">Kick</a>
+    <a class="hbtn tw" href="https://www.twitch.tv/joshthesparky4" target="_blank" rel="noopener">Twitch</a>
+    <a class="hbtn yt" href="https://www.youtube.com/@JoshTheSparky4?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Eastern Time date + clock -->
+  <div class="et-bar" role="timer" aria-label="Current Eastern Time">
+    <div class="et-left">
+      <span class="et-label">Today · Eastern Time</span>
+      <span class="et-date" id="etDate">&nbsp;</span>
+    </div>
+    <div class="et-right">
+      <span class="et-clock" id="etClock">&nbsp;</span>
+      <span class="et-local" id="etLocal"></span>
+    </div>
+  </div>
+
+  <div class="event-chip">🎄 Jingle Jam 2026 · Live programming all December</div>
+
+  <div class="status-banner is-ready" id="statusBanner">
+    <span class="status-dot"></span>
+    <span class="status-text" id="statusText">JTS TV · Pick your platform</span>
+  </div>
+
+  <div class="nextbar" id="nextbar">
+    <span class="nb-k">Up next</span>
+    <span class="nb-t" id="nbTitle"></span>
+    <span class="nb-when" id="nbWhen"></span>
+    <span class="nb-cd" id="nbCd"></span>
+  </div>
+
+  <!-- PLAYER + CHAT -->
+  <div class="live-grid">
+    <div class="player-col">
+      <div class="platform-tabs" id="platformTabs" role="tablist" aria-label="Choose a platform"></div>
+
+      <div class="player-wrap">
+        <div class="player-frame">
+          <div class="stage" id="stage">
+            <div class="stage-kicker" id="stageKicker"></div>
+            <h2 class="stage-title" id="stageTitle"></h2>
+            <p class="stage-text" id="stageText"></p>
+            <a class="btn primary" id="stageBtn" href="#" target="_blank" rel="noopener"></a>
+          </div>
+          <iframe id="playerFrame" title="JTS TV Live" style="display:none;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+      <p class="player-note" id="playerNote"></p>
+    </div>
+
+    <aside class="chat-col" id="chatCol" aria-label="Live chat">
+      <div class="chat-head">
+        <h2>💬 Live Chat<small>Twitch · Kick · YouTube · Rumble &amp; more, in one feed</small></h2>
+        <div class="chat-actions">
+          <button class="chat-btn" id="chatToggle" type="button" aria-expanded="true" aria-controls="chatBody">Hide</button>
+          <a class="chat-btn" id="chatPop" href="#" target="_blank" rel="noopener">Pop out</a>
+        </div>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <iframe id="chatFrame" title="Restream live chat" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </aside>
+  </div>
+
+  <div class="title-row">
+    <h1 id="broadcastTitle">JTS TV — Jingle Jam Live Programming</h1>
+    <p class="subtitle" id="broadcastSubtitle">Daily livestreams all December. Full schedule below. All times Eastern.</p>
+  </div>
+
+  <!-- Watch anywhere -->
+  <div class="watch-grid" id="watchGrid"></div>
+  <p class="fine-note">Streams start muted on phones &mdash; tap the speaker icon in the player. Schedule is subject to change. Bookmark <a href="https://www.joshthesparky.com/sparkytube/live" target="_blank" rel="noopener">JoshTheSparky.com/sparkytube/live</a>.</p>
+
+  <hr class="divider">
+
+  <!-- FEATURED -->
+  <section class="block" id="featured">
+    <h2 class="sec">⭐ Featured · Deep NEC Web Browsing <a class="more-link" id="featAll" href="#" target="_blank" rel="noopener">All episodes →</a></h2>
+    <p class="feat-intro">Between streams, catch up on the Deep NEC Web Browsing series and everything else on SparkyTube.</p>
+    <div class="ep-grid" id="featVideos"></div>
+    <p class="feat-empty" id="featEmpty" hidden>Episode previews load once you open the series page &mdash; tap Deep NEC Web Browsing Series below.</p>
+    <div class="hub-grid" id="featHubs"></div>
+    <div class="yt-probe" aria-hidden="true"><div id="ytProbe"></div></div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="block">
+    <h2 class="sec">📺 Programming Schedule (ET) <span class="count-chip" id="soonCount" style="display:none;"></span></h2>
+    <div id="scheduleList">
+      <p class="empty-note">The Jingle Jam lineup will appear here as streams are scheduled. Check back soon.</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="block">
+    <h2 class="sec">🗂 Past Streams <span class="count-chip" id="pastCount" style="display:none;"></span></h2>
+    <div class="broadcast-list" id="pastList">
+      <p class="empty-note">Replays will show up here once streams have aired.</p>
+    </div>
+    <div style="margin-top:12px;display:none;" id="pastMoreRow">
+      <a class="more-link" href="https://www.joshthesparky.com/sparkytube/timeline" target="_blank" rel="noopener">View full timeline →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="footer-links">
+    <a href="https://www.joshthesparky.com" target="_blank" rel="noopener">JoshTheSparky.com</a>
+    <a href="https://www.joshthesparky.com/sparkytube" target="_blank" rel="noopener">SparkyTube</a>
+    <a href="https://www.joshthesparky.com/sparkytube/deep-nec-web-browsing-series" target="_blank" rel="noopener">Deep NEC Series</a>
+    <a href="https://necchat.com" target="_blank" rel="noopener">NECChat.com</a>
+  </div>
+  <div class="footer-note">Educational content only · Verify against your locally adopted NEC</div>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIG  — everything you may want to edit is here
+   ============================================================
+   chatUrl        : Restream chat embed (all platforms in one feed)
+   platforms      : links + embed settings for each restream destination
+                    ** Check the Rumble / Substack URLs below **
+   rumbleEmbedId  : Rumble only embeds a specific live video. Paste its
+                    embed ID (the "v6abc12" part of rumble.com/embed/v6abc12/)
+                    and the Rumble tab becomes a real player. Blank = link-out.
+   featured       : Deep NEC / SparkyTube section (see notes there)
+   sheetCsvUrl    : optional published Google Sheet (CSV) for the schedule
+   forceLive      : mark platforms live by hand, e.g. ["kick","youtube"]
+   Testing tips   : add ?preview=all  or  ?platform=kick  to the page URL
+   ============================================================ */
+const CONFIG = {
+  tz: "America/New_York",              // all dates/times on the page use Eastern (EST/EDT automatically)
+  chatUrl: "https://chat.restream.io/embed?token=e2630ec5-be28-4772-9226-fba16aad0613",
+
+  sheetCsvUrl: "",                     // leave "" to run without a schedule sheet
+  defaultMins: 120,
+  maxPastShown: 8,
+
+  twitchChannel: "joshthesparky4",
+  kickChannel: "joshthesparky",
+  youtubeChannelId: "UCFRVgEqV2Gw9nyje_vSuUFQ",
+  rumbleEmbedId: "",
+
+  // Twitch rejects the embed if a parent is wrong. Bare hostnames only;
+  // the page's own host / ancestors are added automatically.
+  twitchParents: ["joshthesparky.com", "www.joshthesparky.com"],
+
+  platforms: {
+    youtube:  { label:"YouTube",   color:"#FF0033", url:"https://www.youtube.com/@JoshTheSparky4/live" },
+    twitch:   { label:"Twitch",    color:"#9146FF", url:"https://www.twitch.tv/joshthesparky4" },
+    kick:     { label:"Kick",      color:"#53FC18", url:"https://kick.com/joshthesparky" },
+    rumble:   { label:"Rumble",    color:"#85C742", url:"https://rumble.com/c/JoshTheSparky" },       // CHECK this URL
+    tiktok:   { label:"TikTok",    color:"#25F4EE", url:"https://www.tiktok.com/@joshthesparky4/live" },
+    instagram:{ label:"Instagram", color:"#E1306C", url:"https://www.instagram.com/joshthesparky4/" },
+    substack: { label:"Substack",  color:"#FF6719", url:"https://joshthesparky.substack.com/live" }   // CHECK this URL
+  },
+  order: ["youtube","twitch","kick","rumble","tiktok","instagram","substack"],
+
+  autoDetectTwitch: true,              // auto "LIVE" badge for Twitch (no key needed)
+  forceLive: [],
+
+  featured: {
+    playlistId: "PLOie-_divhWg",       // Deep NEC Web Browsing playlist
+    // Pin specific episodes (guaranteed to show, even on phones):
+    //   videos: ["VIDEO_ID", {id:"VIDEO_ID", title:"My title", href:"https://..."}]
+    // Leave [] to auto-load the newest episodes from the playlist.
+    videos: [],
+    count: 5,
+    newestLast: true,                  // true if your playlist lists Episode 1 first (newest at the end)
+    linkTo: "site"                     // "site" = open the SparkyTube series page, "youtube" = open the video on YouTube
+  }
+};
+
+const SITE = "https://www.joshthesparky.com";
+const SERIES_URL = SITE + "/sparkytube/deep-nec-web-browsing-series";
+const HUBS = [
+  { ico:"⚡", t:"Deep NEC Web Browsing Series", d:"Every episode of the series, in order.", href:SERIES_URL, main:true },
+  { ico:"📺", t:"SparkyTube",                   d:"The home of all JTS video.",              href:SITE + "/sparkytube", main:true },
+  { ico:"🆕", t:"New",                          d:"The newest uploads and releases.",        href:SITE + "/sparkytube/new" },
+  { ico:"🕒", t:"Timeline",                     d:"Past streams and videos by date.",        href:SITE + "/sparkytube/timeline" },
+  { ico:"📰", t:"Feed",                         d:"Live updates from the channel.",          href:SITE + "/sparkytube/feed" },
+  { ico:"⚡", t:"Quick Hits",                   d:"Short, fast code answers.",               href:SITE + "/quick-hits" }
+];
+
+/* ---------------- helpers ---------------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const TZ = CONFIG.tz;
+const PLAT = CONFIG.platforms;
+
+/* ---------- Eastern date / clock ---------- */
+const fDateLong = new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long',month:'long',day:'numeric',year:'numeric'});
+const fClock    = new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'});
+const fLocalClk = new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+const fEtTime   = new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'});
+const fEtShort  = new Intl.DateTimeFormat('en-US',{timeZone:TZ,month:'short',day:'numeric'});
+const fEtDay    = new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long',month:'long',day:'numeric'});
+const fEtDayKey = new Intl.DateTimeFormat('en-CA',{timeZone:TZ});
+const fZone     = new Intl.DateTimeFormat('en-US',{timeZone:TZ,timeZoneName:'short'});
+const zoneOf = d => { try{ return fZone.formatToParts(d).find(p=>p.type==='timeZoneName').value; }catch(e){ return 'ET'; } };
+const localTz = (()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(e){ return TZ; } })();
+const sameZone = localTz === TZ;
+
+function tickClock(){
+  const now = new Date();
+  $('etDate').textContent = fDateLong.format(now);
+  $('etClock').textContent = fClock.format(now);
+  $('etLocal').textContent = sameZone ? '' : 'Your time: ' + fLocalClk.format(now);
+  updateNextCountdown();
+}
+
+/* ---------- time-zone-safe schedule parsing (handles EST<->EDT) ---------- */
+function tzOffsetMs(ms){
+  const p = new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(new Date(ms));
+  const g = t => +p.find(x=>x.type===t).value;
+  return Date.UTC(g('year'),g('month')-1,g('day'),g('hour'),g('minute'),g('second')) - Math.floor(ms/1000)*1000;
+}
+function zonedToDate(y,mo,d,hh,mm){
+  const wall = Date.UTC(y,mo-1,d,hh,mm);
+  let utc = wall;
+  for(let i=0;i<3;i++) utc = wall - tzOffsetMs(utc);
+  return new Date(utc);
+}
+function buildStart(dateStr, timeStr){
+  if(!dateStr) return null;
+  let y,mo,d;
+  const m = dateStr.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+  if(m){ y = +(m[3].length===2 ? '20'+m[3] : m[3]); mo = +m[1]; d = +m[2]; }
+  else { const dt = new Date(dateStr); if(isNaN(dt)) return null; y = dt.getFullYear(); mo = dt.getMonth()+1; d = dt.getDate(); }
+  let hh = 12, mm = 0, hasTime = false;
+  if(timeStr){
+    const t = timeStr.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+    if(t){
+      hh = +t[1]; mm = t[2] ? +t[2] : 0; hasTime = true;
+      const ap = (t[3]||'').toLowerCase();
+      if(ap==='pm' && hh<12) hh += 12;
+      if(ap==='am' && hh===12) hh = 0;
+    }
+  }
+  const start = zonedToDate(y,mo,d,hh,mm);
+  return isNaN(start) ? null : { start, hasTime };
+}
+
+function extractYouTubeId(url){
+  if(!url) return null;
+  const m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function pickField(row, names){
+  for(const n of names) for(const key of Object.keys(row)){
+    if(key.trim().toLowerCase() === n.toLowerCase()){ const v = row[key]; if(v && String(v).trim()) return String(v).trim(); }
+  }
+  return null;
+}
+const YES = /^(yes|true|1|live|live now|on)$/i;
+
+/* ---------- sheet rows -> items ---------- */
+function classifyRow(row){
+  const type = pickField(row, ['TYPE','KIND','FORMAT']);
+  if(type && !/live/i.test(type)) return null;
+  const liveFlag = pickField(row, ['LIVE']);
+  const isLiveFlag = !!(liveFlag && YES.test(liveFlag));
+  const dateStr = pickField(row, ['DATE','SCHEDULED DATE','CURRENT LIVE UPDATING DATE']);
+  const time = pickField(row, ['TIME']);
+  const videoUrl = pickField(row, ['URL','EMBED','VIDEO_URL','WATCH ON YOUTUBE']);
+  const archiveUrl = pickField(row, ['ARCHIVE_URL','ARCHIVE']);
+  const title = pickField(row, ['TITLE']);
+  const desc = pickField(row, ['DESC','DESCRIPTION']);
+  const platform = pickField(row, ['PLATFORM','WHERE']);
+  const keys = Object.keys(PLAT).filter(k => {
+    const flag = pickField(row, [k.toUpperCase()]);
+    return (platform && new RegExp(PLAT[k].label,'i').test(platform)) || (flag && YES.test(flag)) ||
+           (videoUrl && new RegExp(k === 'youtube' ? 'youtu' : k,'i').test(videoUrl));
+  });
+  const videoId = extractYouTubeId(videoUrl) || extractYouTubeId(archiveUrl);
+  if(!title && !videoUrl && !dateStr) return null;
+  const built = buildStart(dateStr, time);
+  const start = built ? built.start : null;
+  const endMs = start ? start.getTime() + CONFIG.defaultMins*60000 : null;
+  let status;
+  if(isLiveFlag) status = 'live';
+  else if(archiveUrl) status = 'past';
+  else if(start) status = (endMs < Date.now()) ? 'past' : 'upcoming';
+  else status = 'upcoming';
+  return { status, start, hasTime: built ? built.hasTime : false, title, desc, platform, keys, videoId, videoUrl, archiveUrl };
+}
+
+/* ---------- embeds ---------- */
+function cleanHost(v){
+  if(!v) return null;
+  let s = String(v).trim();
+  const md = s.match(/\]\((.*?)\)/); if(md) s = md[1];
+  s = s.replace(/^\[|\]$/g,'').replace(/^[a-z]+:\/\//i,'').split(/[\/?#:]/)[0].toLowerCase();
+  return (/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/.test(s) && s.includes('.')) || s === 'localhost' ? s : null;
+}
+function twitchParents(){
+  const set = new Set();
+  (CONFIG.twitchParents||[]).forEach(h => { const c = cleanHost(h); if(c) set.add(c); });
+  const own = cleanHost(location.hostname); if(own) set.add(own);
+  try{ if(location.ancestorOrigins) for(const o of location.ancestorOrigins){ const c = cleanHost(new URL(o).hostname); if(c) set.add(c); } }catch(e){}
+  try{ if(document.referrer){ const c = cleanHost(new URL(document.referrer).hostname); if(c) set.add(c); } }catch(e){}
+  return [...set];
+}
+const EMBEDS = {
+  youtube: item => (item && item.videoId)
+      ? `https://www.youtube.com/embed/${encodeURIComponent(item.videoId)}?playsinline=1&rel=0`
+      : `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(CONFIG.youtubeChannelId)}&playsinline=1&rel=0`,
+  twitch:  () => `https://player.twitch.tv/?channel=${encodeURIComponent(CONFIG.twitchChannel)}&${twitchParents().map(p=>'parent='+encodeURIComponent(p)).join('&')}&autoplay=true&muted=true`,
+  kick:    () => `https://player.kick.com/${encodeURIComponent(CONFIG.kickChannel)}?autoplay=true&muted=true`,
+  rumble:  () => CONFIG.rumbleEmbedId ? `https://rumble.com/embed/${encodeURIComponent(CONFIG.rumbleEmbedId)}/` : null
+  // TikTok, Instagram and Substack do not allow their live video to be embedded on other sites.
+};
+const NO_EMBED_TEXT = {
+  tiktok:"TikTok doesn't allow live video to be embedded on other sites.",
+  instagram:"Instagram doesn't allow live video to be embedded on other sites.",
+  substack:"Substack doesn't allow live video to be embedded on other sites.",
+  rumble:"Rumble only embeds a specific live video. Open Rumble to watch."
+};
+
+/* ---------- state ---------- */
+let items = [];
+let liveSet = new Set();         // platforms known to be live
+let liveItem = null;             // sheet row that is live (for YouTube video id, title)
+let active = null;               // currently selected platform
+let userPick = null;
+let nextItem = null;
+const qs = new URLSearchParams(location.search);
+try{ userPick = sessionStorage.getItem('jtsPlatform'); }catch(e){}
+if(qs.get('platform') && PLAT[qs.get('platform')]) userPick = qs.get('platform');
+
+/* ---------- tabs + watch buttons ---------- */
+function buildTabs(){
+  const tabs = $('platformTabs'); tabs.innerHTML = '';
+  const grid = $('watchGrid'); grid.innerHTML = '';
+  CONFIG.order.forEach(k => {
+    const p = PLAT[k]; if(!p) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ptab'; b.dataset.p = k; b.setAttribute('role','tab');
+    b.style.setProperty('--c', p.color);
+    b.innerHTML = `<span class="pdot"></span>${esc(p.label)}<span class="plive">LIVE</span>`;
+    b.addEventListener('click', () => {
+      userPick = k;
+      try{ sessionStorage.setItem('jtsPlatform', k); }catch(e){}
+      showPlatform(k);
+    });
+    tabs.appendChild(b);
+
+    const a = document.createElement('a');
+    a.className = 'btn'; a.dataset.p = k; a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+    a.style.setProperty('--c', p.color);
+    a.innerHTML = `<span class="bdot"></span><span>Watch on ${esc(p.label)}</span>`;
+    grid.appendChild(a);
+  });
+}
+function refreshLiveMarks(){
+  document.querySelectorAll('.ptab,.watch-grid .btn').forEach(el => el.classList.toggle('is-live', liveSet.has(el.dataset.p)));
+  const names = CONFIG.order.filter(k => liveSet.has(k)).map(k => PLAT[k].label);
+  const banner = $('statusBanner');
+  if(names.length){ banner.className = 'status-banner is-live'; $('statusText').textContent = 'Live now · ' + names.join(' / '); }
+  else { banner.className = 'status-banner is-ready'; $('statusText').textContent = 'JTS TV · Pick your platform'; }
+}
+
+/* ---------- player ---------- */
+function showPlatform(key){
+  const p = PLAT[key]; if(!p) return;
+  active = key;
+  document.querySelectorAll('.ptab').forEach(b => {
+    const on = b.dataset.p === key;
+    b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const getSrc = EMBEDS[key];
+  const src = getSrc ? getSrc(liveItem) : null;
+  const frame = $('playerFrame'), stage = $('stage'), note = $('playerNote');
+
+  if(src){
+    stage.classList.remove('show');
+    frame.style.display = 'block';
+    frame.title = 'JTS TV Live on ' + p.label;
+    if(frame.getAttribute('src') !== src) frame.src = src;
+    note.innerHTML = `Player blank? <a href="${esc(p.url)}" target="_blank" rel="noopener">Open ${esc(p.label)} directly</a>.`;
+  } else {
+    frame.style.display = 'none'; frame.removeAttribute('src');
+    $('stageKicker').textContent = liveSet.has(key) ? 'Live now' : 'Watch on ' + p.label;
+    $('stageTitle').innerHTML = `${esc(p.label)} <span>Live</span>`;
+    $('stageText').textContent = (NO_EMBED_TEXT[key] || 'Open this platform to watch.') + ' The chat on this page still works.';
+    const btn = $('stageBtn'); btn.href = p.url; btn.textContent = 'Open ' + p.label;
+    stage.classList.add('show');
+    note.textContent = '';
+  }
+}
+function chooseDefault(){
+  if(userPick && PLAT[userPick]) return userPick;
+  const firstLive = CONFIG.order.find(k => liveSet.has(k) && PLAT[k]);
+  return firstLive || 'youtube';
+}
+
+/* ---------- chat ---------- */
+function setupChat(){
+  $('chatFrame').src = CONFIG.chatUrl;
+  $('chatPop').href = CONFIG.chatUrl;
+  const t = $('chatToggle'), col = $('chatCol');
+  t.addEventListener('click', () => {
+    const c = col.classList.toggle('collapsed');
+    t.textContent = c ? 'Show' : 'Hide';
+    t.setAttribute('aria-expanded', c ? 'false' : 'true');
+  });
+}
+
+/* ---------- Up next bar ---------- */
+function updateNextCountdown(){
+  if(!nextItem || !nextItem.start) return;
+  let diff = Math.max(0, nextItem.start.getTime() - Date.now());
+  const d = Math.floor(diff/864e5); diff -= d*864e5;
+  const h = Math.floor(diff/36e5);  diff -= h*36e5;
+  const m = Math.floor(diff/6e4);   diff -= m*6e4;
+  const s = Math.floor(diff/1000);
+  $('nbCd').textContent = (d ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s);
+}
+function renderNext(){
+  const bar = $('nextbar');
+  if(!nextItem || !nextItem.start){ bar.classList.remove('show'); return; }
+  $('nbTitle').textContent = nextItem.title || 'Next stream';
+  const when = fEtDay.format(nextItem.start) + (nextItem.hasTime ? ' · ' + fEtTime.format(nextItem.start) + ' ' + zoneOf(nextItem.start) : '');
+  $('nbWhen').textContent = when;
+  bar.classList.add('show');
+  updateNextCountdown();
+}
+
+/* ---------- schedule / past ---------- */
+function thumbHtml(id){
+  if(id) return `<img src="https://img.youtube.com/vi/${esc(id)}/mqdefault.jpg" alt="" loading="lazy">`;
+  return `<div class="thumb-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>`;
+}
+function hrefFor(i, past){
+  if(past && i.archiveUrl) return i.archiveUrl;
+  if(i.videoUrl) return i.videoUrl;
+  if(i.videoId) return `https://www.youtube.com/watch?v=${i.videoId}`;
+  const k = (i.keys||[])[0];
+  return (k && PLAT[k]) ? PLAT[k].url : PLAT.youtube.url;
+}
+function renderSchedule(list){
+  const box = $('scheduleList');
+  if(!list.length) return;
+  const groups = new Map();
+  list.forEach(i => {
+    const key = i.start ? fEtDay.format(i.start) : 'Date TBA';
+    if(!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(i);
+  });
+  box.innerHTML = '';
+  groups.forEach((arr, day) => {
+    const g = document.createElement('div'); g.className = 'day-group';
+    g.innerHTML = `<h3 class="day-head">${esc(day)}</h3><div class="broadcast-list"></div>`;
+    const inner = g.querySelector('.broadcast-list');
+    arr.forEach(i => {
+      const isLive = i.status === 'live';
+      const a = document.createElement('a');
+      a.className = 'broadcast-card' + (isLive ? ' is-live-card' : '');
+      a.href = hrefFor(i,false); a.target = '_blank'; a.rel = 'noopener';
+      const localLine = (!sameZone && i.start && i.hasTime) ? `<div class="l">${esc(fLocalClk.format(i.start))}</div>` : '';
+      const timeCol = (i.start && i.hasTime)
+        ? `<div class="time-col"><div class="t">${esc(fEtTime.format(i.start))}</div><div class="z">${esc(zoneOf(i.start))}</div>${localLine}</div>` : '';
+      const plats = (i.keys||[]).map(k => PLAT[k].label).join(' · ') || i.platform || '';
+      a.innerHTML = `${timeCol}
+        <div class="broadcast-thumb">${thumbHtml(i.videoId)}</div>
+        <div class="broadcast-info">
+          <p class="broadcast-title">${esc(i.title || 'Untitled stream')}</p>
+          ${i.desc ? `<p class="broadcast-desc">${esc(i.desc)}</p>` : ''}
+          <div class="broadcast-meta">
+            ${isLive ? '<span class="broadcast-tag live">Live now</span>' : '<span class="broadcast-tag soon">Upcoming</span>'}
+            ${plats ? `<span class="broadcast-tag platform">${esc(plats)}</span>` : ''}
+          </div>
+        </div>`;
+      inner.appendChild(a);
+    });
+    box.appendChild(g);
+  });
+  const chip = $('soonCount'); chip.textContent = list.length; chip.style.display = '';
+}
+function renderPast(list){
+  const box = $('pastList');
+  if(!list.length) return;
+  box.innerHTML = '';
+  list.forEach(i => {
+    const a = document.createElement('a');
+    a.className = 'broadcast-card';
+    a.href = hrefFor(i,true); a.target = '_blank'; a.rel = 'noopener';
+    const label = i.start ? fEtShort.format(i.start) : '';
+    a.innerHTML = `
+      <div class="broadcast-thumb">${thumbHtml(i.videoId)}</div>
+      <div class="broadcast-info">
+        <p class="broadcast-title">${esc(i.title || 'Untitled stream')}</p>
+        <div class="broadcast-meta">
+          ${label ? `<span class="broadcast-date">${esc(label)}</span>` : ''}
+          <span class="broadcast-tag replay">Replay</span>
+        </div>
+      </div>`;
+    box.appendChild(a);
+  });
+  const chip = $('pastCount'); chip.textContent = list.length; chip.style.display = '';
+}
+
+/* ---------- main render ---------- */
+function applyState(){
+  const live = items.filter(i => i.status === 'live');
+  const upcoming = items.filter(i => i.status === 'upcoming')
+    .sort((a,b) => (a.start ? a.start.getTime() : Infinity) - (b.start ? b.start.getTime() : Infinity));
+  const past = items.filter(i => i.status === 'past')
+    .sort((a,b) => (b.start ? b.start.getTime() : -Infinity) - (a.start ? a.start.getTime() : -Infinity));
+
+  liveItem = live[0] || null;
+  live.forEach(i => (i.keys||[]).forEach(k => liveSet.add(k)));
+  if(liveItem && !(liveItem.keys||[]).length && liveItem.videoId) liveSet.add('youtube');
+  (CONFIG.forceLive||[]).forEach(k => { if(PLAT[k]) liveSet.add(k); });
+
+  if(liveItem){
+    $('broadcastTitle').textContent = liveItem.title || 'JTS TV Live';
+    $('broadcastSubtitle').textContent = liveItem.desc || 'JTS TV · Jingle Jam Live Programming';
+  }
+  nextItem = upcoming.find(i => i.start) || null;
+  renderNext();
+  renderSchedule(upcoming);
+  const shown = past.slice(0, CONFIG.maxPastShown);
+  renderPast(shown);
+  $('pastMoreRow').style.display = past.length > shown.length ? 'block' : 'none';
+
+  refreshLiveMarks();
+  const target = chooseDefault();
+  if(active !== target) showPlatform(target);
+  else if(active === 'youtube') showPlatform('youtube');   // pick up a live video ID from the sheet; src guard avoids reloads
+}
+
+/* ---------- live detection ---------- */
+async function detectTwitchLive(){
+  if(!CONFIG.autoDetectTwitch) return false;
+  try{
+    const r = await fetch('https://decapi.me/twitch/uptime/' + encodeURIComponent(CONFIG.twitchChannel) + '?t=' + Date.now());
+    const t = (await r.text()).trim();
+    return r.ok && !!t && !/offline|not found|error|unable|invalid|no user/i.test(t);
+  }catch(e){ return false; }
+}
+
+async function load(){
+  const pv = qs.get('preview');
+  if(pv){
+    liveSet = new Set(pv === 'all' ? CONFIG.order : (PLAT[pv] ? [pv] : []));
+    items = []; applyState(); return;
+  }
+  const finish = async list => {
+    items = list;
+    liveSet = new Set();
+    if(await detectTwitchLive()) liveSet.add('twitch');
+    applyState();
+  };
+  if(!CONFIG.sheetCsvUrl){ finish([]); return; }
+  Papa.parse(CONFIG.sheetCsvUrl + (CONFIG.sheetCsvUrl.includes('?') ? '&' : '?') + 't=' + Date.now(), {
+    download:true, header:true, skipEmptyLines:true,
+    complete: r => {
+      const rows = (r.data||[]).filter(x => Object.values(x).some(v => v && String(v).trim()));
+      finish(rows.map(classifyRow).filter(Boolean));
+    },
+    error: e => { console.warn('Sheet fetch failed.', e); finish([]); }
+  });
+}
+
+/* ============================================================
+   FEATURED (Deep NEC + SparkyTube)
+   ============================================================ */
+const FEAT = CONFIG.featured;
+function normVideo(v){ return typeof v === 'string' ? { id:v } : v; }
+function epHref(v){
+  if(v.href) return v.href;
+  return FEAT.linkTo === 'youtube' ? `https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}&list=${encodeURIComponent(FEAT.playlistId)}` : SERIES_URL;
+}
+function oembedTitle(id){
+  return fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
+    .then(r => r.ok ? r.json() : Promise.reject()).then(d => d.title).catch(() => null);
+}
+function renderHubs(){
+  const box = $('featHubs'); box.innerHTML = '';
+  HUBS.forEach(h => {
+    const a = document.createElement('a');
+    a.className = 'hub-card' + (h.main ? ' main' : '');
+    a.href = h.href; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = `<span class="hub-ico" aria-hidden="true">${h.ico}</span><span><p class="hub-t">${esc(h.t)}</p><p class="hub-d">${esc(h.d)}</p></span>`;
+    box.appendChild(a);
+  });
+  $('featAll').href = SERIES_URL;
+}
+function renderFeatured(list){
+  const box = $('featVideos'); box.innerHTML = '';
+  list.forEach((v, i) => {
+    const a = document.createElement('a');
+    a.className = 'ep-card' + (i === 0 ? ' ep-hero' : '');
+    a.href = epHref(v); a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = `
+      <div class="ep-thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/${i === 0 ? 'hqdefault' : 'mqdefault'}.jpg"><span class="ep-play" aria-hidden="true">▶</span></div>
+      <div class="ep-info"><span class="ep-tag">${i === 0 ? 'Featured episode' : 'Deep NEC Web Browsing'}</span>
+      <p class="ep-title">${esc(v.title || 'Deep NEC Web Browsing')}</p></div>`;
+    box.appendChild(a);
+    if(!v.title) oembedTitle(v.id).then(t => { if(t) a.querySelector('.ep-title').textContent = t; });
+  });
+}
+function loadYT(cb){
+  if(window.YT && YT.Player){ cb(); return; }
+  const prev = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function(){ if(prev) prev(); cb(); };
+  if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  }
+}
+function initFeatured(){
+  renderHubs();
+  if(FEAT.videos && FEAT.videos.length){ renderFeatured(FEAT.videos.map(normVideo)); return; }
+  // Auto-load newest episodes from the playlist (needs no API key). On some phones YouTube
+  // withholds the list; if so we quietly fall back to the link cards.
+  loadYT(() => {
+    let p;
+    try{
+      p = new YT.Player('ytProbe', {
+        width:'200', height:'113',
+        playerVars:{ listType:'playlist', list:FEAT.playlistId, playsinline:1 },
+        events:{ onReady: () => {
+          let tries = 0;
+          (function wait(){
+            const l = p.getPlaylist && p.getPlaylist();
+            if(l && l.length){
+              let ids = l.slice(); if(FEAT.newestLast) ids.reverse();
+              ids = ids.slice(0, FEAT.count);
+              try{ p.destroy(); }catch(e){}
+              renderFeatured(ids.map(id => ({ id })));
+            } else if(tries++ < 12){ setTimeout(wait, 600); }
+            else { try{ p.destroy(); }catch(e){} $('featEmpty').hidden = false; }
+          })();
+        }}
+      });
+    }catch(e){ $('featEmpty').hidden = false; }
+  });
+}
+
+/* ---------- boot ---------- */
+buildTabs();
+setupChat();
+tickClock();
+setInterval(tickClock, 1000);
+showPlatform(chooseDefault());
+renderHubs();
+load();
+setInterval(load, 60000);
+window.addEventListener('load', () => setTimeout(initFeatured, 800));   // keep the live player's load fast
+</script>
+
+</body>
+</html>

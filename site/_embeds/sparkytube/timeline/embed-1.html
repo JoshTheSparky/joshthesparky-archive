@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Josh the Sparky — POST SCHEDULE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<style>
+  :root{
+    --bg:#000036;
+    --panel:#05053f;
+    --panel2:#08084a;
+    --panel3:#0b0b55;
+    --line:#4e4e9b;
+    --line-bright:#7777ff;
+    --line-dim:#29296a;
+    --text:#eeeeff;
+    --muted:#aaaadd;
+    --faint:#6f70a8;
+    --purple:#8585ff;
+    --purple-hot:#aaaaff;
+    --amber:#ffb52e;
+    --hot:#ff6868;
+    --green:#63e6be;
+    --yellow:#ffe66d;
+    --radius:0px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Courier New",Courier,monospace;
+    min-height:100vh;
+    padding:14px 12px 36px;
+    letter-spacing:.01em;
+    position:relative;
+  }
+
+  /* Old-school CRT / scanline texture */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:9999;
+    opacity:.12;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent 0,
+        transparent 2px,
+        rgba(255,255,255,.08) 3px
+      );
+  }
+
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:9998;
+    background:
+      radial-gradient(ellipse at center, transparent 55%, rgba(0,0,35,.32) 100%);
+  }
+
+  .wrap{
+    max-width:980px;
+    margin:0 auto;
+  }
+
+  /* ---------- Retro nameplate ---------- */
+  .nameplate{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:0;
+    padding:11px 12px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .nameplate::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    bottom:0;
+    width:3px;
+    background:var(--purple);
+  }
+
+  .nameplate::after{
+    content:"";
+    position:absolute;
+    left:9px;
+    right:9px;
+    bottom:4px;
+    border-bottom:1px dotted var(--line-dim);
+  }
+
+  .nameplate-title{
+    padding-left:10px;
+    min-width:210px;
+  }
+
+  .nameplate-title .eyebrow{
+    font-family:"Courier New",monospace;
+    font-size:10px;
+    letter-spacing:.08em;
+    color:var(--purple-hot);
+    text-transform:uppercase;
+  }
+
+  .nameplate-title h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:bold;
+    letter-spacing:.01em;
+    font-size:24px;
+    margin:3px 0 0;
+    line-height:1.05;
+    color:#f4f4ff;
+  }
+
+  .nameplate-meta{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding-left:10px;
+    flex-wrap:wrap;
+  }
+
+  /* Everything becomes a square old-web control */
+  button,
+  .month-nav,
+  .today-btn,
+  .refresh-btn,
+  .playing-btn{
+    border-radius:0 !important;
+  }
+
+  .month-nav{
+    display:flex;
+    align-items:center;
+    gap:0;
+    border:1px solid var(--line);
+    background:var(--panel2);
+    padding:0;
+  }
+
+  .month-nav button{
+    width:27px;
+    height:27px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:transparent;
+    border:0;
+    color:var(--muted);
+    cursor:pointer;
+  }
+
+  .month-nav button:hover{
+    background:var(--purple);
+    color:#000036;
+  }
+
+  .month-nav button svg{width:13px;height:13px}
+
+  .month-chip{
+    font-family:"Courier New",monospace;
+    font-size:11px;
+    color:var(--text);
+    padding:0 8px;
+    min-width:112px;
+    text-align:center;
+    border-left:1px solid var(--line-dim);
+    border-right:1px solid var(--line-dim);
+  }
+
+  .month-chip b{font-weight:bold;color:var(--purple-hot)}
+
+  .today-btn,
+  .refresh-btn,
+  .playing-btn{
+    font-family:"Courier New",monospace;
+    font-size:10px;
+    color:var(--text);
+    border:1px solid var(--line);
+    background:var(--panel2);
+    padding:7px 9px;
+    cursor:pointer;
+    text-decoration:none;
+    transition:none;
+  }
+
+  .today-btn:hover,
+  .refresh-btn:hover,
+  .playing-btn:hover{
+    background:var(--purple);
+    color:#000036;
+    border-color:var(--purple-hot);
+  }
+
+  .playing-btn{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+
+  .playing-btn svg{
+    width:11px;
+    height:11px;
+    color:var(--amber);
+  }
+
+  .playing-btn:hover svg{color:#000036}
+
+  .refresh-btn{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+
+  .refresh-btn svg{width:12px;height:12px}
+
+  /* ---------- Main frame ---------- */
+  .panel,
+  .today-panel{
+    margin-top:10px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:0;
+    padding:10px;
+    position:relative;
+  }
+
+  .panel::before,
+  .today-panel::before{
+    content:"[";
+    position:absolute;
+    left:5px;
+    top:-7px;
+    color:var(--purple);
+    background:var(--bg);
+    padding:0 3px;
+    font-size:12px;
+  }
+
+  .panel::after,
+  .today-panel::after{
+    content:"]";
+    position:absolute;
+    right:5px;
+    top:-7px;
+    color:var(--purple);
+    background:var(--bg);
+    padding:0 3px;
+    font-size:12px;
+  }
+
+  /* ---------- Calendar headers ---------- */
+  .weekday-row{
+    display:none;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:4px;
+    min-width:700px;
+  }
+
+  .weekday{
+    background:var(--panel2);
+    border:1px solid var(--line);
+    border-radius:0;
+    padding:6px 5px;
+    text-align:center;
+  }
+
+  .weekday .led{
+    width:5px;
+    height:5px;
+    border-radius:0;
+    background:var(--faint);
+    margin:0 auto 4px;
+  }
+
+  .weekday .day-name{
+    font-family:"Courier New",monospace;
+    font-weight:bold;
+    font-size:10px;
+    letter-spacing:.06em;
+    color:var(--muted);
+  }
+
+  /* ---------- Month grid ---------- */
+  .grid{
+    display:none;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    grid-auto-rows:minmax(82px,auto);
+    gap:4px;
+    margin-top:4px;
+    min-width:700px;
+  }
+
+  .day-cell{
+    background:var(--panel2);
+    border:1px solid var(--line-dim);
+    border-radius:0;
+    padding:5px;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+
+  .day-cell:hover{
+    border-color:var(--line-bright);
+  }
+
+  .day-cell.outside{
+    background:#030332;
+    border-color:#181854;
+  }
+
+  .day-cell.outside .day-num{color:#454579}
+
+  .day-cell.is-today{
+    border-color:var(--amber);
+    background:#111044;
+    box-shadow:inset 0 0 0 1px rgba(255,181,46,.22);
+  }
+
+  .day-cell.is-newsletter{
+    border-color:var(--yellow);
+  }
+
+  .day-num-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px dotted var(--line-dim);
+    padding-bottom:3px;
+  }
+
+  .day-num{
+    font-family:"Courier New",monospace;
+    font-size:10px;
+    color:var(--muted);
+  }
+
+  .day-cell.is-today .day-num{
+    color:var(--amber);
+    font-weight:bold;
+  }
+
+  .day-cell .led{
+    width:5px;
+    height:5px;
+    border-radius:0;
+  }
+
+  .day-cell.is-today .led{
+    background:var(--amber);
+    box-shadow:0 0 5px rgba(255,181,46,.8);
+    animation:pulse 1.8s steps(2,end) infinite;
+  }
+
+  @keyframes pulse{
+    0%,100%{opacity:1}
+    50%{opacity:.45}
+  }
+
+  .pills{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+
+  .pill{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    text-decoration:none;
+    color:var(--text);
+    background:#060643;
+    border:1px solid transparent;
+    border-radius:0;
+    padding:3px 4px;
+  }
+
+  .pill:hover{
+    background:#11115d;
+    border-color:var(--line);
+  }
+
+  .pill .dot{
+    width:5px;
+    height:5px;
+    border-radius:0;
+    background:var(--dot,var(--faint));
+    flex-shrink:0;
+  }
+
+  .pill .label{
+    font-family:"Courier New",monospace;
+    font-size:8.5px;
+    color:var(--text);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  .pill.newsletter .label{
+    color:var(--yellow);
+    font-weight:bold;
+  }
+
+  .pill.newsletter .dot{
+    box-shadow:0 0 4px rgba(255,230,109,.7);
+  }
+
+  /* ---------- Legend ---------- */
+  .legend{
+    display:none;
+    flex-wrap:wrap;
+    gap:8px 14px;
+    margin-top:9px;
+    padding-top:8px;
+    border-top:1px dotted var(--line-dim);
+  }
+
+  .legend-item{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-family:"Courier New",monospace;
+    font-size:9px;
+    color:var(--muted);
+  }
+
+  .legend-dot{
+    width:5px;
+    height:5px;
+    border-radius:0;
+    background:var(--dot);
+  }
+
+  /* ---------- TODAY terminal ---------- */
+  .today-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:9px;
+    padding-bottom:7px;
+    border-bottom:1px dotted var(--line-dim);
+  }
+
+  .today-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .live-badge{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-family:"Courier New",monospace;
+    font-size:9px;
+    letter-spacing:.08em;
+    color:var(--hot);
+    border:1px solid var(--hot);
+    border-radius:0;
+    padding:3px 6px;
+  }
+
+  .live-badge .dot{
+    width:5px;
+    height:5px;
+    border-radius:0;
+    background:var(--hot);
+    box-shadow:0 0 5px rgba(255,104,104,.8);
+    animation:pulse 1.4s steps(2,end) infinite;
+  }
+
+  .today-title h2{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:bold;
+    font-size:17px;
+    margin:0;
+    color:var(--text);
+  }
+
+  .today-clock{
+    font-family:"Courier New",monospace;
+    font-size:10px;
+    color:var(--muted);
+    border:1px solid var(--line);
+    background:var(--panel2);
+    padding:5px 8px;
+    border-radius:0;
+  }
+
+  .newsletter-banner{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    background:#111044;
+    border:1px solid var(--yellow);
+    border-radius:0;
+    padding:7px 9px;
+    margin-bottom:9px;
+    font-family:"Courier New",monospace;
+    font-size:10px;
+    color:var(--yellow);
+    text-decoration:none;
+  }
+
+  .newsletter-banner:hover{
+    background:var(--yellow);
+    color:#000036;
+  }
+
+  .today-cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+
+  .today-col{
+    border:1px solid var(--line-dim);
+    background:#030339;
+    padding:7px;
+  }
+
+  .today-col-label{
+    font-family:"Courier New",monospace;
+    font-size:9px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--purple-hot);
+    margin-bottom:6px;
+  }
+
+  .today-list{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+
+  .today-item{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    background:var(--panel2);
+    border:1px solid var(--line-dim);
+    border-radius:0;
+    padding:6px 7px;
+    text-decoration:none;
+    color:var(--text);
+  }
+
+  .today-item:hover{
+    border-color:var(--line-bright);
+    background:#11115d;
+  }
+
+  .today-item .dot{
+    width:5px;
+    height:5px;
+    border-radius:0;
+    background:var(--dot,var(--faint));
+    flex-shrink:0;
+  }
+
+  .today-item .t{
+    font-family:"Courier New",monospace;
+    font-size:9px;
+    color:var(--muted);
+    width:58px;
+    flex-shrink:0;
+  }
+
+  .today-item .l{
+    font-size:10px;
+  }
+
+  .today-item.passed{opacity:.48}
+  .today-item.passed .t{text-decoration:line-through}
+
+  .today-empty{
+    font-family:"Courier New",monospace;
+    font-size:10px;
+    color:var(--faint);
+    padding:6px 1px;
+  }
+
+  .feed-link{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    margin-top:8px;
+    font-family:"Courier New",monospace;
+    font-size:9px;
+    color:var(--muted);
+    text-decoration:none;
+    border-top:1px dotted var(--line-dim);
+    padding-top:8px;
+    width:100%;
+  }
+
+  .feed-link:hover{color:var(--purple-hot)}
+
+  /* ---------- Loading / error ---------- */
+  .state-box{
+    margin-top:0;
+    background:var(--panel2);
+    border:1px dashed var(--line);
+    border-radius:0;
+    padding:28px 15px;
+    text-align:center;
+    color:var(--muted);
+    font-family:"Courier New",monospace;
+    font-size:11px;
+  }
+
+  .state-box::before{
+    content:"> ";
+    color:var(--purple);
+  }
+
+  .state-box.error{
+    border-color:var(--hot);
+    color:#ffaaaa;
+  }
+
+  .state-box .retry{
+    margin-top:10px;
+    display:inline-block;
+    background:var(--panel3);
+    border:1px solid var(--line);
+    color:var(--text);
+    padding:6px 12px;
+    border-radius:0;
+    cursor:pointer;
+    font-family:"Courier New",monospace;
+    font-size:10px;
+  }
+
+  .state-box .retry:hover{
+    background:var(--purple);
+    color:#000036;
+  }
+
+  /* ---------- Status ---------- */
+  .status-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:7px;
+    padding:0 3px;
+    font-family:"Courier New",monospace;
+    font-size:9px;
+    color:var(--faint);
+  }
+
+  .status-row span:first-child{
+    color:var(--muted);
+  }
+
+  @media (max-width:760px){
+    body{padding:8px 7px 25px}
+    .nameplate{padding:9px}
+    .nameplate-meta{width:100%;padding-left:0}
+    .today-cols{grid-template-columns:1fr}
+    .panel,.today-panel{padding:8px}
+    .grid{grid-auto-rows:minmax(70px,auto)}
+    .weekday .day-name{font-size:9px}
+    .day-num{font-size:9px}
+    .pill .label{font-size:7.5px}
+    .month-chip{min-width:95px;font-size:10px}
+    .today-item .t{width:52px}
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="nameplate">
+    <div class="nameplate-title">
+      <div class="eyebrow">JOSHTHESPARKY.COM · CONTENT OPS</div>
+      <h1>POST SCHEDULE</h1>
+    </div>
+    <div class="nameplate-meta">
+      <div class="month-nav">
+        <button id="prevMonth" title="Previous month" aria-label="Previous month">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="month-chip" id="monthChip">Loading…</div>
+        <button id="nextMonth" title="Next month" aria-label="Next month">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+      <button class="today-btn" id="todayBtn">TODAY</button>
+      <a class="playing-btn" href="https://www.joshthesparky.com/videos" target="_blank" rel="noopener" title="See what's playing now">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        WHAT'S PLAYING NOW
+      </a>
+      <a class="playing-btn" href="https://www.joshthesparky.com/schedule" target="_blank" rel="noopener" title="Month and week outlook on the site">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        FULL OUTLOOK
+      </a>
+      <button class="refresh-btn" id="refreshBtn" title="REFRESH from sheet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v6h-6"/></svg>
+        REFRESH
+      </button>
+    </div>
+  </div>
+
+  <div class="today-panel" id="todayPanel" style="display:none">
+    <div class="today-head">
+      <div class="today-title">
+        <span class="live-badge"><span class="dot"></span>LIVE</span>
+        <h2 id="todayHeading">TODAY</h2>
+      </div>
+      <div class="today-clock" id="todayClock">—</div>
+    </div>
+    <a class="newsletter-banner" id="newsletterBanner" style="display:none" href="https://www.joshthesparky.com/newsletter" target="_blank" rel="noopener">📣 Sparky Newsletter goes out today</a>
+    <div class="today-cols">
+      <div class="today-col">
+        <div class="today-col-label">WHAT'S TO COME</div>
+        <div class="today-list" id="upcomingList"></div>
+      </div>
+      <div class="today-col">
+        <div class="today-col-label">ALREADY PASSED</div>
+        <div class="today-list" id="passedList"></div>
+      </div>
+    </div>
+    <a class="feed-link" href="https://www.joshthesparky.com/sparkys-feed" target="_blank" rel="noopener">SPARKY'S FEED — LIVE UPDATES →</a>
+  </div>
+
+  <div class="panel" id="panel">
+    <div class="state-box" id="stateBox">Wiring up the schedule…</div>
+
+    <div class="weekday-row" id="weekdayRow"></div>
+    <div class="grid" id="monthGrid"></div>
+
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="status-row">
+    <span id="lastUpdated">—</span>
+    <span>Recurring items come from the weekly pattern in the sheet. The newsletter runs the 4th of every month.</span>
+  </div>
+
+</div>
+
+<script>
+const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQtwMev7djVxSBtGFbx7WTxakwE7YM-vFFZkP6HAPyr31tkdGRhc-fvFfzG99JyLQMOic4LZV-0wbs-/pub?output=csv";
+const SITE = "https://www.joshthesparky.com";
+const WEEKDAY_LABELS = ["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY","SUNDAY"];
+const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+// The newsletter isn't in the sheet — it's a fixed rule: this day-of-month, every month.
+const NEWSLETTER_DAY_OF_MONTH = 4;
+
+const CATEGORIES = [
+  { test: /quick hit/i,           label: "Quick Hit",         url: SITE + "/quick-hits",         dot: "var(--c-quickhit)"   },
+  { test: /sparky weekly/i,       label: "Sparky Weekly",      url: SITE + "/sparky-weekly",       dot: "var(--c-weekly)"     },
+  { test: /brain buster/i,        label: "Brain Buster",       url: SITE + "/brain-busters",       dot: "var(--c-brainbuster)"},
+  { test: /question of the week/i,label: "Question of the Week", url: SITE + "/question-of-the-week", dot: "var(--c-qotw)"  },
+  { test: /journal/i,             label: "Sparky's Journal",   url: SITE + "/sparkys-journal",     dot: "var(--c-journal)"    },
+  { test: /sparky live/i,         label: "Sparky Live",        url: SITE + "/broadcast",           dot: "var(--c-live)"       },
+  { test: /theory/i,              label: "Theory",             url: SITE + "/learn",               dot: "var(--c-theory)"     },
+];
+const DEFAULT_CAT = { label: "Post", url: SITE + "/learn", dot: "var(--c-default)" };
+const NEWSLETTER_CAT = { label: "Sparky Newsletter", url: SITE + "/newsletter", dot: "var(--c-newsletter)" };
+const VIDEOS_URL = SITE + "/videos";
+
+function categorize(text){
+  for(const c of CATEGORIES){ if(c.test.test(text)) return c; }
+  return DEFAULT_CAT;
+}
+
+function debounce(fn, wait){
+  let t;
+  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); };
+}
+
+let autoTimer = null;
+// weekdayMap[0..6] (Mon..Sun) = array of {cat} recurring that weekday, parsed from the sheet.
+let weekdayMap = null;
+let viewYear = null;
+let viewMonth = null; // 0-based
+
+async function loadSchedule(isManual){
+  const btn = document.getElementById('refreshBtn');
+  if(isManual) btn.classList.add('spinning');
+  try{
+    const res = await fetch(CSV_URL + "&_=" + Date.now(), { cache: "no-store" });
+    if(!res.ok) throw new Error("Sheet returned " + res.status);
+    const text = await res.text();
+    const parsed = Papa.parse(text, { skipEmptyLines: false });
+    const rows = parsed.data;
+    processSheet(rows);
+    document.getElementById('lastUpdated').textContent =
+      "Last synced " + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  }catch(err){
+    showError(err);
+  }finally{
+    if(isManual) setTimeout(()=>btn.classList.remove('spinning'), 500);
+  }
+}
+
+function showError(err){
+  const stateBox = document.getElementById('stateBox');
+  document.getElementById('weekdayRow').style.display = 'none';
+  document.getElementById('monthGrid').style.display = 'none';
+  document.getElementById('legend').style.display = 'none';
+  weekdayMap = null;
+  stateBox.style.display = 'block';
+  stateBox.className = 'state-box error';
+  stateBox.innerHTML = "Couldn't pull the schedule from the sheet.<br><span style='color:var(--text-faint)'>" +
+    (err && err.message ? err.message : 'Unknown error') +
+    "</span><br><button class='retry' onclick='loadSchedule(true)'>Try again</button>";
+}
+
+function findHeader(rows){
+  for(let r=0; r<rows.length; r++){
+    for(let c=0; c<rows[r].length; c++){
+      if(String(rows[r][c]).trim().toUpperCase() === 'MONDAY'){
+        return { rowIdx: r, colIdx: c };
+      }
+    }
+  }
+  return null;
+}
+
+function parseAnchorDate(str, refDate){
+  const m = String(str).trim().match(/^(\d{1,2})\/(\d{1,2})/);
+  if(!m) return null;
+  const month = parseInt(m[1],10)-1, day = parseInt(m[2],10);
+  let year = refDate.getFullYear();
+  let d = new Date(year, month, day);
+  if(Math.abs(d - refDate) > 1000*60*60*24*200){
+    d = new Date(month < 6 ? year+1 : year-1, month, day);
+  }
+  return d;
+}
+
+// Parse the sheet's one representative week into a Mon..Sun recurring pattern,
+// keyed by the sheet's own day-name columns (so column order doesn't matter).
+function processSheet(rows){
+  const header = findHeader(rows);
+  if(!header){ showError({message:"Couldn't find the MONDAY–SUNDAY header row in the sheet."}); return; }
+
+  const dayStartCol = header.colIdx;
+  const sheetDayNames = rows[header.rowIdx].slice(dayStartCol, dayStartCol+7).map(s=>String(s).trim().toUpperCase());
+  const dateRow = rows[header.rowIdx-1] || [];
+  const dateStrs = dateRow.slice(dayStartCol, dayStartCol+7).map(s=>String(s).trim());
+
+  const anchor = parseAnchorDate(dateStrs.find(s=>s) || "", new Date());
+
+  const labelCol = Math.max(0, dayStartCol - 1);
+  const map = [[],[],[],[],[],[],[]]; // Mon..Sun
+
+  for(let r = header.rowIdx+1; r < rows.length; r++){
+    const row = rows[r] || [];
+    const label = String(row[labelCol] || '').trim();
+    for(let c=0; c<7; c++){
+      const v = String(row[dayStartCol+c] || '').trim();
+      if(!v) continue;
+      const stdIdx = WEEKDAY_LABELS.indexOf(sheetDayNames[c]);
+      if(stdIdx === -1) continue;
+      map[stdIdx].push({ time: label, cat: categorize(v) });
+    }
+  }
+
+  weekdayMap = map;
+  buildLegend();
+  renderTODAY();
+
+  if(viewYear === null){
+    const a = anchor || new Date();
+    viewYear = a.getFullYear();
+    viewMonth = a.getMonth();
+  }
+
+  document.getElementById('stateBox').style.display = 'none';
+  renderWeekdayRow();
+  renderCalendar();
+}
+
+function buildLegend(){
+  const seen = new Map();
+  weekdayMap.forEach(list => list.forEach(item => {
+    if(!seen.has(item.cat.label)) seen.set(item.cat.label, item.cat.dot);
+  }));
+  seen.set(NEWSLETTER_CAT.label, NEWSLETTER_CAT.dot);
+  const legend = document.getElementById('legend');
+  legend.innerHTML = '';
+  seen.forEach((dot, label) => {
+    const el = document.createElement('div');
+    el.className = 'legend-item';
+    el.innerHTML = `<span class="legend-dot" style="--dot:${dot}"></span>${label}`;
+    legend.appendChild(el);
+  });
+  legend.style.display = 'flex';
+}
+
+function renderWeekdayRow(){
+  const wrap = document.getElementById('weekdayRow');
+  wrap.innerHTML = '';
+  const short = ["MON","TUE","WED","THU","FRI","SAT","SUN"];
+  short.forEach(name => {
+    const el = document.createElement('div');
+    el.className = 'weekday';
+    el.innerHTML = `<div class="led"></div><div class="day-name">${name}</div>`;
+    wrap.appendChild(el);
+  });
+  wrap.style.display = 'grid';
+}
+
+function renderCalendar(){
+  if(!weekdayMap) return;
+  const grid = document.getElementById('monthGrid');
+  grid.innerHTML = '';
+
+  document.getElementById('monthChip').innerHTML =
+    `${MONTH_NAMES[viewMonth]} <b>${viewYear}</b>`;
+
+  const firstOfMonth = new Date(viewYear, viewMonth, 1);
+  const daysInMonth = new Date(viewYear, viewMonth+1, 0).getDate();
+  // JS getDay(): 0=Sun..6=Sat. Convert to Mon=0..Sun=6.
+  const firstWeekday = (firstOfMonth.getDay() + 6) % 7;
+
+  const daysInPrevMonth = new Date(viewYear, viewMonth, 0).getDate();
+  const today = new Date();
+
+  const totalCells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+
+  for(let i=0; i<totalCells; i++){
+    const dayNum = i - firstWeekday + 1;
+    let cellDate, outside = false;
+    if(dayNum < 1){
+      cellDate = new Date(viewYear, viewMonth-1, daysInPrevMonth + dayNum);
+      outside = true;
+    } else if(dayNum > daysInMonth){
+      cellDate = new Date(viewYear, viewMonth+1, dayNum - daysInMonth);
+      outside = true;
+    } else {
+      cellDate = new Date(viewYear, viewMonth, dayNum);
+    }
+
+    const cell = document.createElement('div');
+    const isTODAY = !outside && cellDate.toDateString() === today.toDateString();
+    const isNewsletter = !outside && cellDate.getDate() === NEWSLETTER_DAY_OF_MONTH;
+    cell.className = 'day-cell' + (outside ? ' outside' : '') + (isTODAY ? ' is-today' : '') + (isNewsletter ? ' is-newsletter' : '');
+
+    const numRow = document.createElement('div');
+    numRow.className = 'day-num-row';
+    numRow.innerHTML = `<span class="day-num">${cellDate.getDate()}</span>${isTODAY ? '<span class="led"></span>' : ''}`;
+    cell.appendChild(numRow);
+
+    if(!outside){
+      const pillsWrap = document.createElement('div');
+      pillsWrap.className = 'pills';
+
+      const weekdayIdx = (cellDate.getDay() + 6) % 7;
+      weekdayMap[weekdayIdx].forEach(item => {
+        pillsWrap.appendChild(makePill(item.cat, false));
+      });
+      if(isNewsletter){
+        pillsWrap.appendChild(makePill(NEWSLETTER_CAT, true));
+      }
+      cell.appendChild(pillsWrap);
+    }
+
+    grid.appendChild(cell);
+  }
+
+  grid.style.display = 'grid';
+}
+
+function makePill(cat, isNewsletter){
+  const a = document.createElement('a');
+  a.className = 'pill' + (isNewsletter ? ' newsletter' : '');
+  a.href = cat.url;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.style.setProperty('--dot', cat.dot);
+  a.innerHTML = `<span class="dot"></span><span class="label">${cat.label}</span>`;
+  return a;
+}
+
+function parseTimeToMinutes(str){
+  const m = String(str).trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+  if(!m) return null;
+  let h = parseInt(m[1],10) % 12;
+  if(/pm/i.test(m[3])) h += 12;
+  return h*60 + parseInt(m[2],10);
+}
+
+function renderTODAY(){
+  if(!weekdayMap) return;
+  const panel = document.getElementById('todayPanel');
+  panel.style.display = 'block';
+
+  const now = new Date();
+  const weekdayIdx = (now.getDay() + 6) % 7;
+  const nowMinutes = now.getHours()*60 + now.getMinutes();
+
+  document.getElementById('todayHeading').textContent =
+    "TODAY — " + WEEKDAY_LABELS[weekdayIdx].charAt(0) + WEEKDAY_LABELS[weekdayIdx].slice(1).toLowerCase() +
+    ", " + MONTH_NAMES[now.getMonth()] + " " + now.getDate();
+  document.getElementById('todayClock').textContent =
+    now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+
+  const isNewsletterDay = now.getDate() === NEWSLETTER_DAY_OF_MONTH;
+  document.getElementById('newsletterBanner').style.display = isNewsletterDay ? 'flex' : 'none';
+
+  const items = weekdayMap[weekdayIdx]
+    .map(it => ({ ...it, minutes: parseTimeToMinutes(it.time) }))
+    .filter(it => it.minutes !== null)
+    .sort((a,b) => a.minutes - b.minutes);
+
+  const upcoming = items.filter(it => it.minutes > nowMinutes);
+  const passed = items.filter(it => it.minutes <= nowMinutes);
+
+  const upcomingList = document.getElementById('upcomingList');
+  const passedList = document.getElementById('passedList');
+  upcomingList.innerHTML = '';
+  passedList.innerHTML = '';
+
+  if(upcoming.length === 0){
+    upcomingList.innerHTML = '<div class="today-empty">Nothing left today</div>';
+  } else {
+    upcoming.forEach(it => upcomingList.appendChild(makeTODAYItem(it, false)));
+  }
+  if(passed.length === 0){
+    passedList.innerHTML = '<div class="today-empty">Nothing yet</div>';
+  } else {
+    passed.forEach(it => passedList.appendChild(makeTODAYItem(it, true)));
+  }
+}
+
+function makeTODAYItem(item, isPassed){
+  const a = document.createElement('a');
+  a.className = 'today-item' + (isPassed ? ' passed' : '');
+  a.href = item.cat.url;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.style.setProperty('--dot', item.cat.dot);
+  a.innerHTML = `<span class="dot"></span><span class="t">${item.time}</span><span class="l">${item.cat.label}</span>`;
+  return a;
+}
+
+
+document.getElementById('prevMonth').addEventListener('click', () => {
+  viewMonth--;
+  if(viewMonth < 0){ viewMonth = 11; viewYear--; }
+  renderCalendar();
+});
+document.getElementById('nextMonth').addEventListener('click', () => {
+  viewMonth++;
+  if(viewMonth > 11){ viewMonth = 0; viewYear++; }
+  renderCalendar();
+});
+document.getElementById('todayBtn').addEventListener('click', () => {
+  const t = new Date();
+  viewYear = t.getFullYear();
+  viewMonth = t.getMonth();
+  renderCalendar();
+});
+
+loadSchedule(false);
+autoTimer = setInterval(() => loadSchedule(false), 3 * 60 * 1000);
+setInterval(renderTODAY, 15 * 1000); // keeps the clock + upcoming/passed split live between sheet refreshes
+</script>
+</body>
+</html>

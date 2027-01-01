@@ -1,0 +1,337 @@
+<style>
+/* =========================================================
+   JOSHTHESPARKY.COM — TRANSMISSION TERMINAL
+   NATIVE FORM UI / GOOGLE FORMS BACKEND
+   ========================================================= */
+
+.jts-transmission{
+  width:100%;
+  max-width:1500px;
+  margin:0 auto;
+  box-sizing:border-box;
+  font-family:"Courier New",Courier,monospace;
+  color:#eeeeff;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,.018) 0,
+      rgba(255,255,255,.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(circle at 50% 0%,rgba(30,50,255,.16),transparent 42%),
+    #000036;
+  border:3px double #5757c8;
+  box-shadow:
+    0 0 0 2px #000018,
+    inset 0 0 45px rgba(0,0,0,.5),
+    0 0 28px rgba(40,70,255,.22);
+}
+
+/* WINDOW TITLE */
+
+.jts-transmission-titlebar{
+  min-height:52px;
+  display:flex;
+  align-items:center;
+  padding:0 12px;
+  background:linear-gradient(#181870,#08083d);
+  border-bottom:2px solid #6666d5;
+  box-shadow:inset 0 1px rgba(255,255,255,.25);
+}
+
+.jts-transmission-icon{
+  width:29px;
+  height:29px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-right:10px;
+  color:#75ff00;
+  background:#00001b;
+  border:1px solid #7777d5;
+}
+
+.jts-transmission-name{
+  flex:1;
+  color:#ffff66;
+  font-weight:bold;
+  font-size:17px;
+}
+
+.jts-transmission-online{
+  color:#75ff00;
+  font-size:11px;
+}
+
+/* MENU */
+
+.jts-transmission-menu{
+  display:flex;
+  overflow-x:auto;
+  background:#05052d;
+  border-bottom:1px solid #303080;
+}
+
+.jts-transmission-menu span{
+  padding:9px 15px;
+  color:#bcbce5;
+  font-size:12px;
+  border-right:1px solid #1a1a58;
+}
+
+/* CONTENT */
+
+.jts-transmission-content{
+  padding:18px;
+}
+
+.jts-transmission-heading{
+  padding:11px 13px;
+  color:#ffff66;
+  background:linear-gradient(#0d0d52,#05052e);
+  border:2px double #4545aa;
+  font-size:15px;
+  font-weight:bold;
+}
+
+.jts-transmission-heading span{
+  color:#75ff00;
+}
+
+.jts-transmission-message{
+  padding:14px;
+  color:#bcbce5;
+  background:#02021d;
+  border-left:2px solid #33338b;
+  border-right:2px solid #33338b;
+  border-bottom:1px dashed #38388e;
+  font-size:13px;
+  line-height:1.7;
+}
+
+/* FORM */
+
+.jts-transmission-form{
+  padding:18px;
+  background:#02021d;
+  border:2px solid #33338b;
+  border-top:0;
+}
+
+.jts-field{
+  margin-bottom:18px;
+}
+
+.jts-field label{
+  display:block;
+  margin-bottom:7px;
+  color:#75ff00;
+  font-size:12px;
+  letter-spacing:.5px;
+}
+
+.jts-field input,
+.jts-field textarea,
+.jts-field select{
+  width:100%;
+  padding:12px;
+  box-sizing:border-box;
+  font-family:"Courier New",Courier,monospace;
+  color:#eeeeff;
+  background:#000014;
+  border:1px solid #4545aa;
+  outline:none;
+  box-shadow:inset 0 0 12px rgba(0,0,80,.3);
+}
+
+.jts-field input:focus,
+.jts-field textarea:focus,
+.jts-field select:focus{
+  border-color:#75ff00;
+  box-shadow:
+    inset 0 0 12px rgba(0,0,80,.3),
+    0 0 8px rgba(117,255,0,.18);
+}
+
+.jts-field textarea{
+  min-height:180px;
+  resize:vertical;
+}
+
+.jts-submit{
+  width:100%;
+  padding:14px;
+  font-family:"Courier New",Courier,monospace;
+  font-weight:bold;
+  color:#d9ffb8;
+  background:linear-gradient(#164d0d,#092c06);
+  border:2px outset #75ff00;
+  cursor:pointer;
+  letter-spacing:.5px;
+}
+
+.jts-submit:hover{
+  color:#fff;
+  background:linear-gradient(#1d670f,#0c3a07);
+}
+
+.jts-submit:active{
+  border-style:inset;
+}
+
+/* STATUS BAR */
+
+.jts-transmission-footer{
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+  padding:10px 14px;
+  background:#05052d;
+  border-top:2px solid #393994;
+  color:#9999c5;
+  font-size:10px;
+}
+
+.jts-green{color:#75ff00;}
+.jts-yellow{color:#ffff66;}
+
+@media(max-width:600px){
+
+  .jts-transmission-content{
+    padding:7px;
+  }
+
+  .jts-transmission-name{
+    font-size:13px;
+  }
+
+  .jts-transmission-online{
+    display:none;
+  }
+
+}
+</style>
+
+
+<div class="jts-transmission">
+
+  <div class="jts-transmission-titlebar">
+
+    <div class="jts-transmission-icon">⚡</div>
+
+    <div class="jts-transmission-name">
+      JOSHTHESPARKY.COM — TRANSMISSION TERMINAL
+    </div>
+
+    <div class="jts-transmission-online">
+      ● ONLINE
+    </div>
+
+  </div>
+
+
+  <div class="jts-transmission-menu">
+    <span>File</span>
+    <span>Transmit</span>
+    <span>Directory</span>
+    <span>Network</span>
+    <span>Help</span>
+  </div>
+
+
+  <div class="jts-transmission-content">
+
+    <div class="jts-transmission-heading">
+      <span>►</span> SEND TRANSMISSION
+    </div>
+
+
+    <div class="jts-transmission-message">
+
+      Complete the transmission fields below to send a
+      message directly through the JoshTheSparky
+      communication system.
+
+    </div>
+
+
+    <form
+      class="jts-transmission-form"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSej0kW2KAb8s05UUlLyCkUFgUgzI44ecqGmYCfC6T6nsZEd9w/formResponse"
+      method="POST"
+      target="jts-submit-frame">
+
+      <div class="jts-field">
+        <label>► NAME</label>
+        <input
+          type="text"
+          name="REPLACE_WITH_GOOGLE_ENTRY_ID"
+          required>
+      </div>
+
+
+      <div class="jts-field">
+        <label>► EMAIL ADDRESS</label>
+        <input
+          type="email"
+          name="REPLACE_WITH_GOOGLE_ENTRY_ID"
+          required>
+      </div>
+
+
+      <div class="jts-field">
+        <label>► TRANSMISSION TYPE</label>
+        <select name="REPLACE_WITH_GOOGLE_ENTRY_ID">
+          <option>General Message</option>
+          <option>Code Question</option>
+          <option>Business Inquiry</option>
+          <option>Quick Hit Request</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+
+      <div class="jts-field">
+        <label>► MESSAGE</label>
+        <textarea
+          name="REPLACE_WITH_GOOGLE_ENTRY_ID"
+          required></textarea>
+      </div>
+
+
+      <button
+        type="submit"
+        class="jts-submit">
+
+        ⚡ TRANSMIT MESSAGE
+
+      </button>
+
+    </form>
+
+    <iframe
+      name="jts-submit-frame"
+      style="display:none;">
+    </iframe>
+
+  </div>
+
+
+  <div class="jts-transmission-footer">
+
+    <span class="jts-green">
+      ● TRANSMISSION SYSTEM ONLINE
+    </span>
+
+    <span>
+      JOSHTHESPARKY COMMUNICATION NETWORK
+    </span>
+
+    <span class="jts-yellow">
+      ▲ READY
+    </span>
+
+  </div>
+
+</div>

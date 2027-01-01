@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+  }
+  .support-card {
+    background: #000036;
+    border: 1px solid #1e2470;
+    border-radius: 14px;
+    padding: 26px 22px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 10px 28px rgba(0, 0, 20, 0.45);
+  }
+  .support-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #ffd43b;
+    letter-spacing: 0.2px;
+  }
+  .support-sub {
+    font-size: 0.9rem;
+    color: #c8d0f0;
+    line-height: 1.45;
+    margin-bottom: 20px;
+  }
+  .btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 420px) {
+    .btn-grid { grid-template-columns: 1fr; }
+  }
+  .pay-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .pay-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+  }
+  .paypal { background: #0070ba; color: #ffffff; }
+  .venmo { background: #008cff; color: #ffffff; }
+  .cashapp { background: #00d632; color: #001a08; }
+  .stripe { background: #635bff; color: #ffffff; }
+  .handle-note {
+    margin-top: 15px;
+    font-size: 0.78rem;
+    color: #8c98cc;
+  }
+</style>
+</head>
+<body>
+  <div class="support-card">
+    <div class="support-title">⚡ Support JoshTheSparky</div>
+    <div class="support-sub">
+      Help fuel free NEC study tools, Brain Busters, and electrical trade content.
+    </div>
+    <div class="btn-grid">
+      <a class="pay-btn paypal" href="https://paypal.me" target="_blank" rel="noopener noreferrer">
+        PayPal
+      </a>
+      <a class="pay-btn venmo" href="https://venmo.com" target="_blank" rel="noopener noreferrer">
+        Venmo
+      </a>
+      <a class="pay-btn cashapp" href="https://cash.app" target="_blank" rel="noopener noreferrer">
+        Cash App
+      </a>
+      <a class="pay-btn stripe" href="https://stripe.com" target="_blank" rel="noopener noreferrer">
+        Stripe
+      </a>
+    </div>
+    <div class="handle-note">
+      All platforms: @JoshTheSparky • Voluntary content support (non-tax-deductible)
+    </div>
+  </div>
+</body>
+</html>

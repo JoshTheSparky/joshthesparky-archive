@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEC Article 90 Practice Packet | JoshTheSparky</title>
+<!--
+  EMBED: host this file on your site and drop it in with:
+  <iframe src="/path/JoshTheSparky-NEC-Article-90-Packet.html" style="width:100%;border:0;min-height:700px" id="jts-quiz90" title="NEC Article 90 Practice Packet"></iframe>
+  Optional auto-resize (paste on the parent page):
+  <script>addEventListener('message',function(e){if(e.data&&e.data.type==='jts-quiz-height'){document.getElementById('jts-quiz90').style.height=e.data.height+'px'}})</script>
+-->
+<style>
+:root{
+  --bg:#000036; --panel:#06065e; --line:#3a3aff;
+  --gold:#ffd400; --cyan:#00e5ff; --text:#f2f4ff; --muted:#9fa6e8;
+  --good:#39ff14; --bad:#ff5a5a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:Verdana,Tahoma,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+body{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 3px)}
+.mono{font-family:"Courier New",Courier,monospace}
+#app{max-width:760px;margin:0 auto;padding:12px}
+.window{border:3px solid var(--gold);background:var(--panel);box-shadow:6px 6px 0 #00001a}
+.titlebar{background:linear-gradient(90deg,#1a1aff,#000036);color:var(--gold);padding:8px 12px;
+  font-family:"Courier New",Courier,monospace;font-weight:700;letter-spacing:1px;font-size:15px;
+  border-bottom:3px solid var(--gold);display:flex;justify-content:space-between;gap:8px}
+.titlebar span:last-child{color:var(--cyan);white-space:nowrap}
+.body{padding:14px}
+h1,h2{font-family:"Courier New",Courier,monospace;color:var(--gold);margin:0 0 8px;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:24px;text-align:center;text-shadow:3px 3px 0 #000}
+h2{font-size:18px}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.sub{color:var(--cyan);font-family:"Courier New",monospace;text-align:center;margin:0 0 14px}
+
+.btn{font-family:"Courier New",Courier,monospace;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:1px;
+  background:var(--gold);color:#000036;border:3px outset #fff27a;padding:10px 16px;min-height:46px;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:#ffe84d}
+.btn:active{border-style:inset;transform:translate(1px,1px)}
+.btn.alt{background:#1a1aff;color:#fff;border-color:#6d6dff}
+.btn.alt:hover{background:#3030ff}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.row.split{justify-content:space-between}
+.row.split .btn{flex:1 1 0;min-width:110px}
+
+.prog{margin-bottom:12px}
+.prog-top{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:14px;color:var(--cyan);margin-bottom:4px}
+.bar{height:20px;background:#000020;border:2px solid var(--gold);padding:2px;display:flex;gap:1px}
+.seg{flex:1;background:#14145a}
+.seg.on{background:var(--gold)}
+.seg.good{background:var(--good)}
+.seg.bad{background:var(--bad)}
+
+.tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:14px}
+.tile{font-family:"Courier New",monospace;font-weight:700;font-size:14px;padding:0;min-height:38px;
+  background:#14145a;color:var(--text);border:2px solid var(--line);cursor:pointer;touch-action:manipulation}
+.tile.ans{background:#2a2ad0;border-color:var(--cyan)}
+.tile.cur{outline:3px solid var(--gold);outline-offset:1px;color:var(--gold)}
+.tile.good{background:#0d5a0d;border-color:var(--good)}
+.tile.bad{background:#6a0f0f;border-color:var(--bad)}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(8,1fr)}.tile{min-height:42px;font-size:13px}}
+
+.qlabel{font-family:"Courier New",monospace;color:var(--gold);font-weight:700;font-size:15px;letter-spacing:1px;margin-bottom:6px}
+.qtext{font-size:17px;margin:0 0 14px;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:#0f0f8f;color:var(--text);border:3px outset #5a5aff;padding:11px 12px;font:inherit;font-size:16px;
+  cursor:pointer;min-height:52px;touch-action:manipulation}
+.opt:hover{background:#1c1cb8}
+.opt .ltr{flex:0 0 32px;height:32px;display:flex;align-items:center;justify-content:center;
+  background:var(--gold);color:#000036;font-family:"Courier New",monospace;font-weight:700;font-size:17px}
+.opt.sel{background:#2a2ad0;border:3px solid var(--gold)}
+.opt.sel .ltr{background:var(--cyan)}
+.opt.locked{cursor:default}
+.opt.right{background:#0d5a0d;border:3px solid var(--good)}
+.opt.wrong{background:#6a0f0f;border:3px solid var(--bad)}
+.explain{margin-top:14px;border:3px solid var(--gold);background:#00002a;padding:12px}
+.explain b.k{color:var(--gold);font-family:"Courier New",monospace;letter-spacing:1px}
+.verdict{font-family:"Courier New",monospace;font-weight:700;font-size:18px;margin-bottom:6px}
+.verdict.good{color:var(--good)}.verdict.bad{color:var(--bad)}
+.warn{margin-top:12px;border:3px solid var(--bad);background:#2a0000;padding:10px 12px}
+
+.score{font-family:"Courier New",monospace;font-size:56px;font-weight:700;color:var(--gold);text-align:center;text-shadow:4px 4px 0 #000;line-height:1.1}
+.rating{text-align:center;color:var(--cyan);font-family:"Courier New",monospace;font-size:18px;margin:6px 0 14px}
+.footer{text-align:center;color:var(--gold);font-family:"Courier New",monospace;margin:14px 0 6px;letter-spacing:1px;font-size:14px}
+.footer small{color:var(--muted);display:block}
+
+#printSheet{display:none}
+@media print{
+  body{background:#fff;color:#000;background-image:none}
+  #app{display:none}
+  #printSheet{display:block;font-family:Arial,sans-serif;padding:0 8px}
+  #printSheet h1{color:#000;text-shadow:none;font-size:20px;text-align:left}
+  #printSheet .pq{margin:0 0 12px;page-break-inside:avoid}
+  #printSheet .po{margin-left:18px}
+  #printSheet .line{display:inline-block;width:80px;border-bottom:1px solid #000}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="printSheet"></div>
+
+<script>
+(function(){
+"use strict";
+
+var TITLE = "NEC Article 90";
+var QUESTIONS = [
+ {q:"What is the primary purpose and coverage of Article 90 within the National Electrical Code framework?",
+  o:["To serve as an instruction manual for untrained persons performing residential installations","To cover the installation and removal of electrical conductors, equipment, raceways, signaling/communications conductors, and optical fiber cables","To establish manufacturing design specifications for electrical product factories","To regulate international maritime and aircraft electrical wiring systems exclusively"],
+  a:1, ex:"Article 90 is the introduction to the NEC. The Code covers the installation and removal of electrical conductors, equipment, and raceways, plus signaling and communications conductors and optical fiber cables. It is not a design manual or an instruction manual for untrained persons.", ref:"90.2(A)"},
+ {q:"According to Section 90.2(A)(1), installations of conductors and equipment that connect to what source are explicitly covered by the NEC?",
+  o:["The supply of electricity","Exclusive utility-owned generating turbines","Shipboard auxiliary power plants only","Underground proprietary mining machinery trailing cables"],
+  a:0, ex:"The NEC covers installations that connect to the supply of electricity. Utility generation and mining machinery trailing cables are excluded or covered elsewhere.", ref:"90.2(A)(1)"},
+ {q:"How does the NEC classify conductors originating from a stand-alone system such as a photovoltaic system, generator, wind turbine, or battery system compared to those supplied by a utility?",
+  o:["Stand-alone conductors are classified as service conductors.","Stand-alone conductors are classified as feeders.","Stand-alone conductors are classified as utility distribution drops.","Stand-alone conductors are exempt from all code requirements."],
+  a:1, ex:"Conductors from a stand-alone system are classified as feeders. Service conductors originate from a utility service point.", ref:"90.2(A)(1)"},
+ {q:"Under 90.2(A)(1), which specific Article applies if the source of supply of electricity is exclusively from a utility serving the premises through service conductors?",
+  o:["Article 225","Article 230","Article 705","Article 625"],
+  a:1, ex:"Article 230 (Services) applies when the supply is a utility serving the premises through service conductors.", ref:"90.2(A)(1), Art. 230"},
+ {q:"Where the source of supply includes a utility source in combination with alternate energy sources (hybrid systems), which article governs the requirements?",
+  o:["Article 210","Article 230","Article 705","Article 725"],
+  a:2, ex:"Article 705 (Interconnected Electric Power Production Sources) governs hybrid systems that combine a utility source with alternate energy sources.", ref:"90.2(A)(1), Art. 705"},
+ {q:"Are utility-owned office buildings, warehouses, machine shops, and recreational buildings that are not an integral part of a generating plant, substation, or control center subject to the NEC?",
+  o:["No, they are strictly governed by the National Electrical Safety Code (NESC/ANSI C2).","Yes, because they are functionally like facilities owned by other commercial entities and are not an integral part of generation or control centers.","Only if they are located on federally owned land or military bases.","No, utility-owned real estate is completely exempt from local building codes."],
+  a:1, ex:"Utility buildings such as offices, warehouses, machine shops, and recreational buildings that are not an integral part of a generating plant, substation, or control center are functionally the same as other commercial facilities, so the NEC applies.", ref:"90.2(A)(1)"},
+ {q:"Industrial and campus-style distribution systems often feature owner-maintained substations. Under the NEC, how are the conductors extending from that substation to the campus facilities classified?",
+  o:["Service conductors","Service drops","Feeders","Branch circuits"],
+  a:2, ex:"Conductors from an owner-maintained substation to campus facilities are feeders. They are not service conductors, because the service point is at the utility.", ref:"90.2(A)(1)"},
+ {q:"Which of the following installations is explicitly excluded and NOT covered by the NEC per Section 90.2(A)(2)?",
+  o:["Mobile homes and recreational vehicles","Installations underground in mines and self-propelled mobile surface mining machinery with trailing cables","Floating buildings and marinas","Industrial substations on the load side of the service point"],
+  a:1, ex:"Underground mine installations and self-propelled mobile surface mining machinery with its attendant trailing cables are excluded. Mobile homes, RVs, floating buildings, and marinas are covered by the NEC.", ref:"90.2(A)(2)"},
+ {q:"What does Informational Note No. 1 to Section 90.2(A)(2) clarify regarding shipboard installations?",
+  o:["Ships are entirely governed by the NEC under federal maritime law.","Portions of the NEC are incorporated by reference into Title 46, Code of Federal Regulations, Parts 110-113.","Ships and watercraft are completely unregulated.","Floating buildings are subject to Coast Guard rules rather than the NEC."],
+  a:1, ex:"Ships and watercraft are outside the NEC's scope, but portions of the NEC are incorporated by reference into 46 CFR Parts 110-113.", ref:"90.2(A)(2) Info Note No. 1"},
+ {q:"Utility installations of energy storage are outside the scope of the NEC and are instead covered by which code?",
+  o:["NFPA 70E","National Electrical Safety Code (NESC / ANSI C2)","NFPA 110","UL 1973"],
+  a:1, ex:"Utility installations for the generation, transmission, distribution, and storage of energy fall under the NESC (ANSI C2), not the NEC.", ref:"90.2(A)(5)"},
+ {q:"What is stated as the core purpose of the National Electrical Code in Section 90.2(B)?",
+  o:["To provide a comprehensive design specification and instruction manual for untrained DIYers","To ensure the practical safeguarding of persons and property from hazards arising from the use of electricity","To guarantee the maximum efficiency, convenience, and economic adequacy of electrical systems","To mandate standardized architectural layouts for commercial structures"],
+  a:1, ex:"The purpose of the Code is the practical safeguarding of persons and property from hazards arising from the use of electricity.", ref:"Article 90 (Purpose)"},
+ {q:"Which committee has primary responsibility for the development of the National Electrical Code and minimizing electrical shock and fire ignition risks?",
+  o:["The National Fire Protection Association Board of Directors","The National Electrical Code Committee, consisting of a correlating committee and 18 code-making panels (CMPs)","The Federal Communications Commission (FCC)","The International Electrotechnical Commission (IEC) Technical Board 64"],
+  a:1, ex:"The National Electrical Code Committee, made up of a correlating committee and 18 code-making panels, is responsible for developing the NEC.", ref:"90.2(B)"},
+ {q:"In addition to the NEC, the Correlating Committee on National Electrical Code is responsible for the correlation of several other standards. Which of the following is among them?",
+  o:["NFPA 70E, Standard for Electrical Safety in the Workplace","NEC Style Manual","IEEE/ASTM SI 10","UL 6 Rigid Metal Conduit Standard"],
+  a:0, ex:"The Correlating Committee on National Electrical Code is responsible for correlating NFPA 70 together with other related NFPA electrical standards, including NFPA 70E. The NEC Style Manual, IEEE/ASTM SI 10, and UL 6 are not standards that committee correlates.", ref:"90.2(B)"},
+ {q:"According to Section 90.2(C) (Adequacy), compliance with the NEC provisions and proper maintenance results in an installation that is:",
+  o:["Guaranteed to be completely efficient, convenient, and adequate for any future electrical expansion","Essentially free from hazard, but not necessarily efficient, convenient, or adequate for good service or future expansion","Fully exempt from future inspection requirements for a minimum of 20 years","Certified to handle unlimited continuous overloads"],
+  a:1, ex:"Compliance and proper maintenance result in an installation essentially free from hazard, but not necessarily efficient, convenient, or adequate for good service or future expansion.", ref:"90.2(C)"},
+ {q:"What does Section 90.2(D) establish regarding the relation of the NEC to international standards?",
+  o:["The NEC addresses the fundamental principles of protection for safety contained in Section 131 of IEC Standard 60364-1.","The NEC supersedes all international IEC standards without compatibility.","The NEC is completely isolated from international electro-technical safety principles.","The NEC requires conversion to metric units for all domestic field installations."],
+  a:0, ex:"The NEC addresses the fundamental principles of protection for safety contained in Section 131 of IEC 60364-1, Electrical Installations of Buildings.", ref:"90.2(D)"},
+ {q:"How is the body of the National Electrical Code structured according to Section 90.3?",
+  o:["An introduction and twelve chapters","An introduction and nine chapters, along with informative annexes","Five main articles and an appendix","Ten standalone handbooks without chapter divisions"],
+  a:1, ex:"The Code is divided into the introduction (Article 90) and nine chapters, followed by informative annexes.", ref:"90.3"},
+ {q:"Which chapters of the NEC apply generally across all electrical installations unless specifically modified or supplemented by later chapters?",
+  o:["Chapters 5 through 8","Chapters 1 through 4","Chapter 9 only","Informative Annexes A through H"],
+  a:1, ex:"Chapters 1 through 4 apply generally to all electrical installations.", ref:"90.3"},
+ {q:"How do Chapters 5, 6, 7, and 8 interact with the general requirements found in Chapters 1 through 4?",
+  o:["They completely replace and nullify Chapters 1 through 4 for all occupancies.","They may supplement or modify the requirements in Chapters 1 through 4.","They serve purely as historical commentary without enforcing rules.","They apply only to utility-owned transmission lines."],
+  a:1, ex:"Chapters 5, 6, and 7 apply to special occupancies, equipment, or conditions and may supplement or modify Chapters 1 through 4. Chapter 8 (communications systems) is independent of Chapters 1 through 7 except where the requirements are specifically referenced.", ref:"90.3"},
+ {q:"What is the official status of Chapter 9 within the structure of the NEC?",
+  o:["Chapter 9 consists of mandatory narrative rules that override Chapter 3.","Chapter 9 consists of tables that are applicable as referenced.","Chapter 9 contains nonmandatory informational notes only.","Chapter 9 applies exclusively to communications systems."],
+  a:1, ex:"Chapter 9 consists of tables that are applicable as referenced in other chapters.", ref:"90.3"},
+ {q:"Are Informative Annexes considered enforceable requirements of the National Electrical Code?",
+  o:["Yes, all annexes carry the same legal weight as Chapter 2 rules.","No, informative annexes are not part of the requirements of this code and are included for informational purposes only.","Only Annex A and Annex C are mandatory.","They are mandatory if adopted locally by the utility provider."],
+  a:1, ex:"Informative annexes are not part of the requirements of the Code and are included for informational purposes only.", ref:"90.3"},
+ {q:"Who is intended to utilize the National Electrical Code for mandatory application according to Section 90.4(A)?",
+  o:["Governmental bodies that exercise legal jurisdiction over electrical installations, and insurance inspectors","Residential homeowners during DIY remodeling projects","Product manufacturers designing internal appliance components","Electrical distribution utility engineers operating transmission grids"],
+  a:0, ex:"The Code is intended for mandatory application by governmental bodies exercising legal jurisdiction over electrical installations, and for use by insurance inspectors.", ref:"90.4"},
+ {q:"What authority does Section 90.4(B) grant to the Authority Having Jurisdiction (AHJ)?",
+  o:["The responsibility for writing and publishing future editions of the NEC","The responsibility for making interpretations of the rules, deciding on the approval of equipment/materials, and granting special permission","The authority to alter federal tax rates for electrical contractors","The power to manufacture and list uncertified electrical fittings"],
+  a:1, ex:"The AHJ is responsible for interpreting the rules, deciding on approval of equipment and materials, and granting the special permission contemplated in a number of rules.", ref:"90.4"},
+ {q:"Under Section 90.4(C), how may the AHJ waive specific requirements or permit alternative methods in special circumstances?",
+  o:["Through verbal authorization given over a jobsite phone call","By special permission, where it is assured that equivalent objectives can be achieved by establishing and maintaining effective safety","By issuing an executive order bypassing local municipal laws","By adopting international metric standards exclusively"],
+  a:1, ex:"The AHJ may waive specific requirements or permit alternative methods where it is assured that equivalent objectives can be achieved by establishing and maintaining effective safety. Special permission is normally granted in writing.", ref:"90.4"},
+ {q:"If the NEC requires a new product, construction, or material that is not yet available at the time of code adoption, what flexibility does Section 90.4(D) provide?",
+  o:["Contractors are permitted to leave the installation incomplete indefinitely.","The AHJ may permit the use of products, constructions, or materials that comply with the most recent previous edition of the code adopted by the jurisdiction.","Installers may fabricate their own unlisted fittings on-site.","The requirement is automatically stricken from the code permanently."],
+  a:1, ex:"Where a new product, construction, or material is required but not yet available, the AHJ may permit products that comply with the most recent previous edition of the Code adopted by the jurisdiction.", ref:"90.4"},
+ {q:"Which informative annex serves as a model of guidelines that can be used to create an electrical inspection and enforcement program and adopt NFPA 70?",
+  o:["Informative Annex A","Informative Annex C","Informative Annex H","Informative Annex D"],
+  a:2, ex:"Informative Annex H, Administration and Enforcement, provides model language for adopting NFPA 70 and creating an inspection and enforcement program.", ref:"Informative Annex H"},
+ {q:"How are mandatory rules characterized in the National Electrical Code under Section 90.5(A)?",
+  o:["By the use of the terms shall be permitted or shall not be required","By the use of the terms shall or shall not","By inclusion in an informational note or fine print footnote","By appearance in Informative Annexes"],
+  a:1, ex:"Mandatory rules are characterized by the terms \"shall\" or \"shall not.\" \"Shall be permitted\" and \"shall not be required\" are permissive.", ref:"90.5(A)"},
+ {q:"What do permissive rules describe in the NEC framework per Section 90.5(B)?",
+  o:["Actions that are strictly prohibited under all circumstances","Actions that are allowed but not required, normally describing options or alternative methods, characterized by shall be permitted","Mandatory equipment sizing formulas that must be calculated on every plan","Utility-exclusive easements and rights-of-way"],
+  a:1, ex:"Permissive rules identify actions that are allowed but not required, normally descriptive of options or alternative methods, and are characterized by the phrase \"shall be permitted.\"", ref:"90.5(B)"},
+ {q:"What is the proper enforcement status of Informational Notes in the NEC?",
+  o:["They are fully mandatory and enforceable by the AHJ.","They are informational only and are not enforceable as requirements of the code.","They become mandatory if they reference an NFPA standard.","They apply only to commercial and industrial installations."],
+  a:1, ex:"Informational notes are for information only. They are not enforceable as requirements of the Code.", ref:"90.5(C)"},
+ {q:"How should table footnotes be interpreted regarding their enforceability within the NEC?",
+  o:["Table footnotes are nonmandatory informational notes.","Table footnotes are part of the tables, are necessary for proper use of the tables, and therefore are mandatory and enforceable.","Table footnotes are advisory guidelines published by testing laboratories.","Table footnotes apply only when converted to metric units."],
+  a:1, ex:"Table footnotes are part of the table and are necessary for its proper use. They are mandatory and enforceable, unlike informational notes.", ref:"90.5(D)"},
+ {q:"What manual governs the format and language used in drafting the National Electrical Code?",
+  o:["The Chicago Manual of Style","The NEC Style Manual published by NFPA","ANSI/IEEE Standard 100","The Federal Register Style Guidelines"],
+  a:1, ex:"The NEC Style Manual, published by NFPA, governs the format and language used in drafting the Code.", ref:"90.6"},
+ {q:"Where are the formal interpretation procedures for promoting uniformity in application and interpretation of the NEC found?",
+  o:["In the Regulations Governing the Development of NFPA Standards","In Chapter 9, Table 1 of the NEC handbook","In local municipal zoning bylaws","In the National Electrical Safety Code (NESC) general rules"],
+  a:0, ex:"Formal interpretation procedures are found in the Regulations Governing the Development of NFPA Standards.", ref:"90.6"},
+ {q:"According to Section 90.7, what provides the basis for approval of specific items of equipment and materials referred to in the code?",
+  o:["Verbal manufacturer guarantees provided at the point of sale","Examinations for safety made under standard conditions by organizations properly equipped and qualified for experimental testing and factory inspections","On-site hydrostatic pressure testing conducted by the electrical apprentice","Contractor self-certification logs maintained in the job binder"],
+  a:1, ex:"Examinations for safety made under standard conditions by organizations properly equipped and qualified for testing and factory inspections provide a basis for approval of equipment and materials.", ref:"90.7"},
+ {q:"What does Section 90.7 state regarding factory-installed internal wiring or equipment construction at the time of installation?",
+  o:["It must be completely torn down, inspected, and re-wired on-site by the local inspector.","It need not be inspected at the time of installation (except to detect alterations or damage) if the equipment has been listed by a qualified electrical testing laboratory.","It is subject to mandatory destructive physical testing by the AHJ.","It is regulated exclusively by OSHA safety bulletins."],
+  a:1, ex:"Factory-installed internal wiring or equipment construction need not be inspected at installation, except to detect alterations or damage, if the equipment is listed by a qualified electrical testing laboratory that is inspecting the product.", ref:"90.7"},
+ {q:"Which standard provides requirements for the qualification and competence of third-party field evaluation bodies performing evaluations on electrical products?",
+  o:["NFPA 790","NFPA 791","NFPA 110","UL 514B"],
+  a:0, ex:"NFPA 790, Standard for Competency of Third-Party Field Evaluation Bodies, covers qualification and competence of field evaluation bodies. NFPA 791 covers the evaluation procedures.", ref:"90.7 Info Note"},
+ {q:"What standard covers recommended procedures for evaluating unlabeled electrical equipment for compliance with nationally recognized standards and AHJ requirements?",
+  o:["NFPA 790","NFPA 791","UL 6","IEEE 1016"],
+  a:1, ex:"NFPA 791, Recommended Practice and Procedures for Unlabeled Electrical Equipment Evaluation, covers evaluating unlabeled equipment.", ref:"90.7 Info Note"},
+ {q:"What is the primary planning intent behind Section 90.8(A) (Future Expansion and Convenience)?",
+  o:["Ensuring that initial installations provide ample space in raceways, spare raceways, and additional spaces to accommodate future increases in power and communication circuits.","Restricting building owners from ever adding new branch circuits to existing panelboards.","Mandating that all raceways be constructed exclusively of rigid metal conduit.","Limiting commercial panelboard capacity to exactly 100 amps."],
+  a:0, ex:"Planning for future expansion means providing ample space in raceways, spare raceways, and additional spaces so future increases in the use of electricity and communications can be accommodated.", ref:"90.8(A)"},
+ {q:"According to Section 90.8(B), why does the code restrict the number of circuits confined in a single enclosure?",
+  o:["To reduce manufacturing costs for enclosure cabinet builders","To minimize the effects from a short circuit or ground fault within the enclosure","To simplify color-coding requirements for branch circuit conductors","To prevent wire bending radius violations in junction boxes"],
+  a:1, ex:"Limiting the number of circuits in a single enclosure minimizes the effects of a short circuit or ground fault in that enclosure.", ref:"90.8(B)"},
+ {q:"In accordance with Section 90.9(B), how must dual systems of units appear throughout the NEC?",
+  o:["Inch-pound units shall appear first, followed by SI units in parentheses.","SI units (metric) shall appear first, and inch-pound units shall immediately follow in parentheses.","Only metric units are permitted in all sections without exception.","Units may appear in any random order chosen by the publisher."],
+  a:1, ex:"Where dual units appear, SI (metric) units come first, with inch-pound units immediately following in parentheses.", ref:"90.9(B)"},
+ {q:"What is the technical definition of a \"hard conversion\" under Section 90.9 Informational Note No. 1?",
+  o:["A direct mathematical conversion involving a change in description without changing actual physical dimensions.","A change in dimensions or properties of an item into new sizes that might or might not be interchangeable with original sizes.","The conversion of metric trade sizes into decimal inches without rounding.","An approximation used exclusively for informational annexes."],
+  a:1, ex:"A hard conversion changes the dimensions or properties of an item into new sizes that may or may not be interchangeable with the original sizes. A soft conversion only changes the description.", ref:"90.9 Info Note No. 1"},
+ {q:"Under Section 90.9(C), in which of the following cases is a \"soft conversion\" (retaining original inch-pound dimensions or industry trade size descriptions) explicitly permitted?",
+  o:["Trade sizes where actual measured product size differs from nominal size","Extracted material from other standards where original context must not be compromised","Where industry practice is to express units in inch-pound units, or where a negative impact on safety would result","All of the above are correct permitted uses of soft conversion"],
+  a:3, ex:"Soft conversion is permitted for trade sizes whose nominal size differs from the actual size, for extracted material from other standards, and where industry practice uses inch-pound units or a negative impact on safety would result. All three apply.", ref:"90.9(C)"}
+];
+
+var N = QUESTIONS.length, LTR = ["A","B","C","D","E"];
+var KEY = "jts_nec_art90_2026_v1";
+var app = document.getElementById("app");
+var S = {view:"start", cur:0, ans:[], submitted:false, warn:false};
+for (var i=0;i<N;i++) S.ans.push(null);
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({view:S.view,cur:S.cur,ans:S.ans,submitted:S.submitted})); }catch(e){} }
+function load(){
+  try{
+    var d = JSON.parse(localStorage.getItem(KEY)||"null");
+    if(d && d.ans && d.ans.length===N){ S.ans=d.ans; S.cur=d.cur||0; S.submitted=!!d.submitted; S.view=d.view||"start"; }
+  }catch(e){}
+}
+function resize(){ try{ parent.postMessage({type:"jts-quiz-height", height:document.documentElement.scrollHeight},"*"); }catch(e){} }
+function answered(){ var c=0; S.ans.forEach(function(a){ if(a!==null) c++; }); return c; }
+function score(){ var c=0; S.ans.forEach(function(a,i){ if(a===QUESTIONS[i].a) c++; }); return c; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function frame(title, right, inner){
+  return '<div class="window"><div class="titlebar"><span>&#9889; '+title+' &#9889;</span><span>'+right+'</span></div><div class="body">'+inner+'</div></div>'+
+    '<div class="footer">&#9889; ALWAYS LEARNING. &#9889;<small>JoshTheSparky.com &middot; Based on the 2026 NEC</small></div>';
+}
+function progress(){
+  var h='<div class="prog"><div class="prog-top"><span>ANSWERED: '+answered()+'/'+N+'</span><span>'+(S.submitted?'REVIEW MODE':'EXAM MODE')+'</span></div><div class="bar">';
+  for(var i=0;i<N;i++){
+    var c="seg";
+    if(S.submitted){ c += (S.ans[i]===QUESTIONS[i].a)?" good":" bad"; }
+    else if(S.ans[i]!==null){ c+=" on"; }
+    h+='<div class="'+c+'"></div>';
+  }
+  return h+'</div></div>';
+}
+function tiles(){
+  var h='<div class="tiles">';
+  for(var i=0;i<N;i++){
+    var c="tile";
+    if(S.submitted) c += (S.ans[i]===QUESTIONS[i].a)?" good":" bad";
+    else if(S.ans[i]!==null) c+=" ans";
+    if(i===S.cur && S.view==="quiz") c+=" cur";
+    h+='<button class="'+c+'" data-go="'+i+'" aria-label="Question '+(i+1)+'">'+(i+1)+'</button>';
+  }
+  return h+'</div>';
+}
+
+function renderStart(){
+  var resume = answered()>0 && !S.submitted;
+  var inner =
+   '<h1>NEC Article 90<br>Practice Packet</h1>'+
+   '<p class="sub">'+N+' QUESTIONS &middot; INTRODUCTION TO THE CODE</p>'+
+   '<p>Work through all '+N+' questions before checking the Explanation Key. Pick the answer you believe is correct and try to solve each one yourself first.</p>'+
+   '<p class="muted">Tap the numbered boxes to jump between questions. You can change answers any time before you submit.</p>'+
+   '<div class="row">'+
+   '<button class="btn" data-act="start">'+(resume?'&#9654; RESUME EXAM':(S.submitted?'&#9654; VIEW RESULTS':'&#9654; START EXAM'))+'</button>'+
+   (resume||S.submitted?'<button class="btn ghost" data-act="reset">RESTART</button>':'')+
+   '<button class="btn alt" data-act="print">&#128424; STUDY SHEET</button>'+
+   '</div>';
+  app.innerHTML = frame(TITLE.toUpperCase(),"PACKET 2",inner);
+}
+
+function renderQuiz(){
+  var q = QUESTIONS[S.cur], sel = S.ans[S.cur], i;
+  var inner = progress()+tiles();
+  inner += '<div class="qlabel">&#9889; QUESTION '+(S.cur+1)+' OF '+N+' &#9889;</div>';
+  inner += '<p class="qtext">'+esc(q.q)+'</p><div class="opts">';
+  for(i=0;i<q.o.length;i++){
+    var c="opt";
+    if(S.submitted){
+      c+=" locked";
+      if(i===q.a) c+=" right";
+      else if(i===sel) c+=" wrong";
+    } else if(sel===i) c+=" sel";
+    inner += '<button class="'+c+'" data-pick="'+i+'"'+(S.submitted?' disabled':'')+'><span class="ltr">'+LTR[i]+'</span><span>'+esc(q.o[i])+'</span></button>';
+  }
+  inner += '</div>';
+
+  if(S.submitted){
+    var ok = sel===q.a;
+    inner += '<div class="explain"><div class="verdict '+(ok?'good':'bad')+'">'+
+      (ok?'&#10004; CORRECT':(sel===null?'&#10008; NOT ANSWERED':'&#10008; INCORRECT'))+
+      ' &mdash; ANSWER: '+LTR[q.a]+'</div>'+
+      '<p style="margin:0 0 8px">'+esc(q.ex)+'</p>'+
+      '<p class="muted mono" style="margin:0"><b class="k">NEC REF:</b> '+esc(q.ref)+'</p></div>';
+  }
+
+  if(S.warn && !S.submitted){
+    var un = N-answered();
+    inner += '<div class="warn"><b>'+un+' question'+(un===1?'':'s')+' unanswered.</b> Unanswered questions count as incorrect.'+
+      '<div class="row" style="justify-content:flex-start"><button class="btn alt" data-act="firstun">GO TO FIRST UNANSWERED</button><button class="btn" data-act="forcesubmit">SUBMIT ANYWAY</button></div></div>';
+  }
+
+  inner += '<div class="row split"><button class="btn alt" data-act="prev"'+(S.cur===0?' disabled':'')+'>&#9664; PREV</button>';
+  if(S.cur<N-1) inner += '<button class="btn" data-act="next">NEXT &#9654;</button>';
+  else if(S.submitted) inner += '<button class="btn" data-act="results">RESULTS &#9654;</button>';
+  else inner += '<button class="btn" data-act="submit">SUBMIT &#9654;</button>';
+  inner += '</div>';
+
+  if(!S.submitted && S.cur<N-1 && answered()===N){
+    inner += '<div class="row"><button class="btn" data-act="submit">&#10004; SUBMIT ALL ANSWERS</button></div>';
+  }
+  if(S.submitted){
+    inner += '<div class="row"><button class="btn ghost" data-act="results">BACK TO SCORE</button></div>';
+  }
+  app.innerHTML = frame("QUESTION", (S.cur+1)+"/"+N, inner);
+}
+
+function renderResults(){
+  var sc = score(), pct = Math.round(sc/N*100), msg;
+  if(pct===100) msg="MASTER ELECTRICIAN STATUS!";
+  else if(pct>=80) msg="SOLID WORK, JOURNEYMAN!";
+  else if(pct>=70) msg="PASSING. KEEP STUDYING!";
+  else msg="HIT THE CODE BOOK AND TRY AGAIN!";
+  var inner = '<h2 class="center">EXAM COMPLETE</h2><div class="score">'+sc+' / '+N+'</div>'+
+    '<div class="rating">'+pct+'% &mdash; '+msg+'</div>'+
+    progress()+
+    '<p class="muted center">Tap a number to review that question and its explanation.</p>'+tiles()+
+    '<div class="row"><button class="btn" data-act="review">&#128270; EXPLANATION KEY</button>'+
+    '<button class="btn alt" data-act="retake">&#8635; RETAKE</button>'+
+    '<button class="btn alt" data-act="print">&#128424; PRINT</button></div>';
+  app.innerHTML = frame("YOUR RESULTS","FINAL",inner);
+}
+
+function render(){
+  if(S.view==="start") renderStart();
+  else if(S.view==="results") renderResults();
+  else renderQuiz();
+  save();
+  resize();
+}
+
+function buildPrint(){
+  var h='<h1>NEC Article 90 Practice Packet &mdash; JoshTheSparky.com</h1><p>Name: ________________________ &nbsp; Date: ____________ &nbsp; Score: ______ / '+N+'</p>';
+  QUESTIONS.forEach(function(q,i){
+    h+='<div class="pq"><b>#'+(i+1)+'.</b> '+esc(q.q).replace(/\n/g,'<br>');
+    q.o.forEach(function(o,j){ h+='<div class="po">'+LTR[j]+'. '+esc(o)+'</div>'; });
+    h+='<div class="po">My answer: <span class="line"></span></div></div>';
+  });
+  h+='<p style="page-break-before:always"><b>ANSWER KEY</b></p>';
+  QUESTIONS.forEach(function(q,i){
+    h+='<div class="pq"><b>#'+(i+1)+': '+LTR[q.a]+'</b> &mdash; '+esc(q.ex)+' <i>('+esc(q.ref)+')</i></div>';
+  });
+  document.getElementById("printSheet").innerHTML=h;
+}
+
+app.addEventListener("click", function(e){
+  var t = e.target.closest("button"); if(!t) return;
+  if(t.hasAttribute("data-go")){ S.cur=+t.getAttribute("data-go"); S.view="quiz"; S.warn=false; render(); return; }
+  if(t.hasAttribute("data-pick")){
+    if(S.submitted) return;
+    S.ans[S.cur]=+t.getAttribute("data-pick"); S.warn=false; render(); return;
+  }
+  var a = t.getAttribute("data-act"); if(!a) return;
+  switch(a){
+    case "start": S.view = S.submitted ? "results" : "quiz"; break;
+    case "reset": case "retake":
+      S.ans=[]; for(var i=0;i<N;i++) S.ans.push(null);
+      S.cur=0; S.submitted=false; S.warn=false; S.view="quiz"; break;
+    case "print": buildPrint(); window.print(); return;
+    case "prev": if(S.cur>0) S.cur--; S.warn=false; break;
+    case "next": if(S.cur<N-1) S.cur++; S.warn=false; break;
+    case "submit":
+      if(answered()<N){ S.warn=true; } else { S.submitted=true; S.view="results"; S.warn=false; }
+      break;
+    case "forcesubmit": S.submitted=true; S.view="results"; S.warn=false; break;
+    case "firstun":
+      for(var k=0;k<N;k++){ if(S.ans[k]===null){ S.cur=k; break; } }
+      S.warn=false; break;
+    case "review": S.cur=0; S.view="quiz"; break;
+    case "results": S.view="results"; break;
+  }
+  render();
+  try{ window.scrollTo(0,0); }catch(e2){}
+});
+
+window.addEventListener("resize", resize);
+load();
+if(S.view==="quiz" && S.submitted) S.view="results";
+render();
+})();
+</script>
+</body>
+</html>

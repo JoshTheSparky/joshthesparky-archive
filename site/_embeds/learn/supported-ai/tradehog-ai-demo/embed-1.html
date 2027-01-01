@@ -1,0 +1,2139 @@
+<div id="jts-ai">
+
+  <!-- =========================================================
+       JOSHTHESPARKY × TRADEHOG
+       ========================================================= -->
+
+  <header class="jts-header">
+
+    <div class="jts-brand-wrap">
+      <div class="jts-electric-box">⚡</div>
+
+      <div>
+        <div class="jts-brand">JOSHTHESPARKY.COM</div>
+        <div class="jts-tagline">
+          Electrical. Knowledge. Trade. Community.
+        </div>
+      </div>
+    </div>
+
+    <div class="jts-header-link">
+      [ TRADEHOG AI ]
+    </div>
+
+  </header>
+
+
+  <!-- =========================================================
+       INTRO
+       ========================================================= -->
+
+  <section class="jts-intro">
+
+    <div class="jts-kicker">
+      &gt; PUT TRADE AI TO WORK
+    </div>
+
+    <h1>Trade AI Center</h1>
+
+    <p>
+      Ask the Chief Hog. Save your best prompts. Track what you're asking.
+      Then verify the answer against the Code and the real-world requirements.
+    </p>
+
+  </section>
+
+
+  <!-- =========================================================
+       QUICK STATS
+       ========================================================= -->
+
+  <section class="jts-stats">
+
+    <div class="jts-stat">
+      <span class="stat-number" id="jts-total-questions">0</span>
+      <span class="stat-label">QUESTIONS ASKED</span>
+    </div>
+
+    <div class="jts-stat">
+      <span class="stat-number" id="jts-saved-count">0</span>
+      <span class="stat-label">SAVED INPUTS</span>
+    </div>
+
+    <div class="jts-stat">
+      <span class="stat-number" id="jts-used-count">0</span>
+      <span class="stat-label">PROMPTS USED</span>
+    </div>
+
+    <div class="jts-stat">
+      <span class="stat-number" id="jts-session-count">0</span>
+      <span class="stat-label">THIS SESSION</span>
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       CHIEF HOG
+       ========================================================= -->
+
+  <section class="jts-panel chief-hog-panel">
+
+    <div class="jts-panel-head">
+
+      <div>
+        <div class="jts-panel-kicker">
+          &gt; LIVE TRADE AI
+        </div>
+
+        <h2>🐗 ASK THE CHIEF HOG</h2>
+
+        <p>
+          TradeHog's live public Chief Hog demonstration.
+        </p>
+      </div>
+
+      <div class="jts-status">
+        <span class="status-dot"></span>
+        LIVE
+      </div>
+
+    </div>
+
+
+    <div class="jts-hog-terminal">
+
+      <div class="terminal-top">
+
+        <span>TRADEHOG™</span>
+        <span>CHIEF HOG</span>
+        <span>PUBLIC DEMO</span>
+
+      </div>
+
+
+      <!-- TRADEHOG EMBED -->
+
+      <div class="tradehog-frame">
+
+        <iframe
+          src="https://tradehog.net/"
+          title="TradeHog Chief Hog"
+          loading="lazy"
+          allow="clipboard-write">
+        </iframe>
+
+      </div>
+
+    </div>
+
+
+    <div class="jts-hog-actions">
+
+      <a
+        href="https://tradehog.net/"
+        target="_blank"
+        rel="noopener"
+        class="jts-button primary">
+
+        [ OPEN TRADEHOG ↗ ]
+
+      </a>
+
+      <a
+        href="https://tradehog.net/"
+        target="_blank"
+        rel="noopener"
+        class="jts-button">
+
+        [ GET TRADEHOG ]
+
+      </a>
+
+      <a
+        href="https://tradehog.net/"
+        target="_blank"
+        rel="noopener"
+        class="jts-button premium">
+
+        [ UPGRADE TO PREMIUM ]
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       RECOMMENDED INPUTS
+       ========================================================= -->
+
+  <section class="jts-panel">
+
+    <div class="jts-panel-kicker">
+      &gt; JOSH'S RECOMMENDED INPUTS
+    </div>
+
+    <h2>⭐ Recommended Prompts</h2>
+
+    <p class="panel-description">
+      Start with one of Josh's hand-picked prompts.
+    </p>
+
+
+    <div class="category-bar">
+
+      <button onclick="jtsFilter('all')" class="category active">
+        [ ALL ]
+      </button>
+
+      <button onclick="jtsFilter('nec')" class="category">
+        [ NEC ]
+      </button>
+
+      <button onclick="jtsFilter('exam')" class="category">
+        [ EXAM ]
+      </button>
+
+      <button onclick="jtsFilter('jobsite')" class="category">
+        [ JOBSITE ]
+      </button>
+
+      <button onclick="jtsFilter('theory')" class="category">
+        [ THEORY ]
+      </button>
+
+      <button onclick="jtsFilter('troubleshooting')" class="category">
+        [ TROUBLESHOOTING ]
+      </button>
+
+    </div>
+
+
+    <div id="recommended-prompts" class="prompt-grid"></div>
+
+  </section>
+
+
+  <!-- =========================================================
+       SAVED INPUTS
+       ========================================================= -->
+
+  <section class="jts-panel">
+
+    <div class="jts-panel-kicker">
+      &gt; YOUR PROMPT LIBRARY
+    </div>
+
+    <div class="section-title-row">
+
+      <div>
+        <h2>🔖 Saved Inputs</h2>
+
+        <p class="panel-description">
+          Save prompts you want to reuse later.
+        </p>
+      </div>
+
+      <button
+        class="jts-button"
+        onclick="jtsCreatePrompt()">
+
+        [ + SAVE INPUT ]
+
+      </button>
+
+    </div>
+
+
+    <div id="saved-prompts" class="saved-list"></div>
+
+  </section>
+
+
+  <!-- =========================================================
+       QUESTION HISTORY
+       ========================================================= -->
+
+  <section class="jts-panel">
+
+    <div class="jts-panel-kicker">
+      &gt; LOCAL ACTIVITY LOG
+    </div>
+
+    <div class="section-title-row">
+
+      <div>
+
+        <h2>📊 Question History</h2>
+
+        <p class="panel-description">
+          Questions asked from this browser are tracked locally.
+          No account is required.
+        </p>
+
+      </div>
+
+      <button
+        class="jts-button danger"
+        onclick="jtsClearHistory()">
+
+        [ CLEAR HISTORY ]
+
+      </button>
+
+    </div>
+
+
+    <div id="question-history"></div>
+
+  </section>
+
+
+  <!-- =========================================================
+       PREMIUM
+       ========================================================= -->
+
+  <section class="jts-premium">
+
+    <div class="premium-icon">
+      🐗
+    </div>
+
+    <div class="premium-content">
+
+      <div class="jts-panel-kicker">
+        &gt; WANT MORE HOG?
+      </div>
+
+      <h2>TRADEHOG PREMIUM</h2>
+
+      <p>
+        Take your trade AI experience beyond the public demo.
+        Explore TradeHog's Premium option for additional access
+        and features.
+      </p>
+
+      <a
+        href="https://tradehog.net/"
+        target="_blank"
+        rel="noopener"
+        class="jts-button premium">
+
+        [ UPGRADE TO TRADEHOG PREMIUM ↗ ]
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       ASK PAUL
+       ========================================================= -->
+
+  <section class="jts-panel ask-paul">
+
+    <div class="ask-paul-icon">
+      👨‍🏫
+    </div>
+
+    <div>
+
+      <div class="jts-panel-kicker">
+        &gt; SOMETIMES YOU WANT A HUMAN
+      </div>
+
+      <h2>ASK PAUL</h2>
+
+      <p>
+        AI can help you organize a problem and point you toward
+        the Code. But sometimes you want an experienced NEC
+        educator to weigh in.
+      </p>
+
+      <a
+        href="https://fasttraxsystem.com/"
+        target="_blank"
+        rel="noopener"
+        class="jts-button">
+
+        [ ASK PAUL ↗ ]
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       AI DISCLAIMER
+       ========================================================= -->
+
+  <section class="jts-warning">
+
+    <div class="warning-title">
+      ⚠ AI ≠ AHJ
+    </div>
+
+    <p>
+      Trade AI is a tool for learning, analysis, and research.
+      Always verify important information against the applicable
+      NEC edition, manufacturer instructions, engineered plans,
+      local amendments, and the Authority Having Jurisdiction.
+    </p>
+
+    <p>
+      <strong>
+        Ask better questions. Verify the answer. Learn why.
+      </strong>
+    </p>
+
+  </section>
+
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+
+  <footer class="jts-footer">
+
+    <span>JOSHTHESPARKY.COM</span>
+
+    <span>×</span>
+
+    <span>TRADEHOG™</span>
+
+    <span>×</span>
+
+    <span>ASK PAUL</span>
+
+  </footer>
+
+</div>
+
+
+
+<style>
+
+/* ============================================================
+   JOSHTHESPARKY AI
+   ============================================================ */
+
+#jts-ai {
+
+  --bg: #000036;
+  --panel: #02023f;
+  --panel-dark: #00002b;
+  --line: #7777c9;
+  --line-dim: #4c4c91;
+  --text: #f2f0ff;
+  --muted: #aaa9d8;
+  --accent: #9999ff;
+  --danger: #ff7777;
+  --premium: #d6c875;
+
+  box-sizing: border-box;
+
+  width: 100%;
+
+  max-width: 1100px;
+
+  margin: 0 auto;
+
+  padding: 18px;
+
+  background: var(--bg);
+
+  color: var(--text);
+
+  font-family:
+    "Courier New",
+    Courier,
+    monospace;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+
+}
+
+#jts-ai *,
+#jts-ai *::before,
+#jts-ai *::after {
+
+  box-sizing: border-box;
+
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.jts-header {
+
+  border: 1px solid var(--line);
+
+  padding: 10px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+
+}
+
+.jts-brand-wrap {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+}
+
+.jts-electric-box {
+
+  width: 27px;
+
+  height: 27px;
+
+  border: 1px solid var(--line);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+}
+
+.jts-brand {
+
+  font-weight: bold;
+
+  font-size: 13px;
+
+}
+
+.jts-tagline {
+
+  font-size: 9px;
+
+  color: var(--muted);
+
+}
+
+.jts-header-link {
+
+  font-size: 10px;
+
+}
+
+
+/* ============================================================
+   INTRO
+   ============================================================ */
+
+.jts-intro {
+
+  padding: 0 10px 18px;
+
+}
+
+.jts-kicker,
+.jts-panel-kicker {
+
+  color: var(--accent);
+
+  font-size: 10px;
+
+  letter-spacing: .5px;
+
+}
+
+.jts-intro h1 {
+
+  font-size: 27px;
+
+  margin: 3px 0;
+
+  letter-spacing: -1px;
+
+}
+
+.jts-intro p {
+
+  color: var(--muted);
+
+  max-width: 800px;
+
+  margin: 0;
+
+  font-size: 12px;
+
+}
+
+
+/* ============================================================
+   STATS
+   ============================================================ */
+
+.jts-stats {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 8px;
+
+  margin-bottom: 18px;
+
+}
+
+.jts-stat {
+
+  border: 1px solid var(--line);
+
+  padding: 10px;
+
+  background: var(--panel-dark);
+
+}
+
+.stat-number {
+
+  display: block;
+
+  font-size: 22px;
+
+  font-weight: bold;
+
+}
+
+.stat-label {
+
+  display: block;
+
+  color: var(--muted);
+
+  font-size: 8px;
+
+  margin-top: 3px;
+
+}
+
+
+/* ============================================================
+   PANELS
+   ============================================================ */
+
+.jts-panel {
+
+  border: 1px solid var(--line);
+
+  padding: 11px;
+
+  margin-bottom: 16px;
+
+  background: var(--panel);
+
+}
+
+.jts-panel h2 {
+
+  margin: 2px 0 4px;
+
+  font-size: 18px;
+
+}
+
+.panel-description {
+
+  color: var(--muted);
+
+  font-size: 10px;
+
+  margin: 0 0 12px;
+
+}
+
+.jts-panel-head {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  margin-bottom: 10px;
+
+}
+
+.jts-status {
+
+  border: 1px solid var(--line);
+
+  padding: 5px 8px;
+
+  font-size: 9px;
+
+}
+
+.status-dot {
+
+  display: inline-block;
+
+  width: 6px;
+
+  height: 6px;
+
+  background: #8cff8c;
+
+  margin-right: 4px;
+
+}
+
+
+/* ============================================================
+   TRADEHOG TERMINAL
+   ============================================================ */
+
+.jts-hog-terminal {
+
+  border: 1px solid var(--line);
+
+  padding: 9px;
+
+  background: #000;
+
+}
+
+.terminal-top {
+
+  border: 1px solid var(--line);
+
+  padding: 6px 8px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  font-size: 9px;
+
+  margin-bottom: 9px;
+
+}
+
+.tradehog-frame {
+
+  border: 1px solid var(--line);
+
+  overflow: hidden;
+
+  background: #000;
+
+}
+
+.tradehog-frame iframe {
+
+  display: block;
+
+  width: 100%;
+
+  height: 720px;
+
+  border: 0;
+
+}
+
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.jts-hog-actions {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-top: 10px;
+
+}
+
+.jts-button {
+
+  display: inline-block;
+
+  border: 1px solid var(--line);
+
+  background: var(--bg);
+
+  color: var(--text);
+
+  padding: 7px 10px;
+
+  font-family:
+    "Courier New",
+    Courier,
+    monospace;
+
+  font-size: 10px;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+}
+
+.jts-button:hover {
+
+  background: var(--accent);
+
+  color: var(--bg);
+
+}
+
+.jts-button.primary {
+
+  background: var(--accent);
+
+  color: var(--bg);
+
+}
+
+.jts-button.premium {
+
+  border-color: var(--premium);
+
+}
+
+.jts-button.danger {
+
+  border-color: var(--danger);
+
+  color: var(--danger);
+
+}
+
+
+/* ============================================================
+   CATEGORIES
+   ============================================================ */
+
+.category-bar {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 5px;
+
+  margin-bottom: 12px;
+
+}
+
+.category {
+
+  background: var(--bg);
+
+  border: 1px solid var(--line-dim);
+
+  color: var(--muted);
+
+  padding: 6px 8px;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 9px;
+
+  cursor: pointer;
+
+}
+
+.category:hover,
+.category.active {
+
+  color: var(--text);
+
+  border-color: var(--accent);
+
+}
+
+
+/* ============================================================
+   PROMPT GRID
+   ============================================================ */
+
+.prompt-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 8px;
+
+}
+
+.prompt-card {
+
+  border: 1px solid var(--line);
+
+  padding: 10px;
+
+  background: var(--panel-dark);
+
+}
+
+.prompt-category {
+
+  color: var(--accent);
+
+  font-size: 8px;
+
+  margin-bottom: 4px;
+
+}
+
+.prompt-title {
+
+  font-weight: bold;
+
+  font-size: 12px;
+
+  margin-bottom: 5px;
+
+}
+
+.prompt-text {
+
+  color: var(--muted);
+
+  font-size: 10px;
+
+  margin-bottom: 9px;
+
+}
+
+.prompt-actions {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 5px;
+
+}
+
+.small-button {
+
+  border: 1px solid var(--line-dim);
+
+  background: var(--bg);
+
+  color: var(--text);
+
+  padding: 5px 7px;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 8px;
+
+  cursor: pointer;
+
+}
+
+.small-button:hover {
+
+  background: var(--accent);
+
+  color: var(--bg);
+
+}
+
+
+/* ============================================================
+   SAVED PROMPTS
+   ============================================================ */
+
+.saved-list {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+
+}
+
+.saved-item {
+
+  border: 1px solid var(--line-dim);
+
+  padding: 9px;
+
+  background: var(--panel-dark);
+
+}
+
+.saved-item-title {
+
+  font-weight: bold;
+
+  font-size: 11px;
+
+}
+
+.saved-item-text {
+
+  color: var(--muted);
+
+  font-size: 10px;
+
+  margin: 4px 0 7px;
+
+}
+
+.saved-item-actions {
+
+  display: flex;
+
+  gap: 5px;
+
+}
+
+
+/* ============================================================
+   HISTORY
+   ============================================================ */
+
+.history-item {
+
+  border-bottom: 1px dashed var(--line-dim);
+
+  padding: 8px 3px;
+
+}
+
+.history-date {
+
+  color: var(--accent);
+
+  font-size: 8px;
+
+}
+
+.history-question {
+
+  font-size: 10px;
+
+  margin-top: 3px;
+
+}
+
+
+/* ============================================================
+   PREMIUM
+   ============================================================ */
+
+.jts-premium {
+
+  border: 1px solid var(--premium);
+
+  padding: 15px;
+
+  margin-bottom: 16px;
+
+  display: flex;
+
+  gap: 15px;
+
+  align-items: flex-start;
+
+  background: var(--panel-dark);
+
+}
+
+.premium-icon {
+
+  font-size: 28px;
+
+}
+
+.premium-content h2 {
+
+  margin: 2px 0 4px;
+
+  font-size: 19px;
+
+}
+
+.premium-content p {
+
+  color: var(--muted);
+
+  font-size: 10px;
+
+  max-width: 700px;
+
+}
+
+
+/* ============================================================
+   ASK PAUL
+   ============================================================ */
+
+.ask-paul {
+
+  display: flex;
+
+  gap: 15px;
+
+  align-items: flex-start;
+
+}
+
+.ask-paul-icon {
+
+  font-size: 28px;
+
+}
+
+.ask-paul p {
+
+  color: var(--muted);
+
+  font-size: 10px;
+
+  max-width: 700px;
+
+}
+
+
+/* ============================================================
+   WARNING
+   ============================================================ */
+
+.jts-warning {
+
+  border: 1px solid var(--danger);
+
+  padding: 12px;
+
+  margin-bottom: 16px;
+
+}
+
+.warning-title {
+
+  color: var(--danger);
+
+  font-weight: bold;
+
+  font-size: 12px;
+
+}
+
+.jts-warning p {
+
+  color: var(--muted);
+
+  font-size: 9px;
+
+  margin: 5px 0;
+
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.jts-footer {
+
+  border-top: 1px solid var(--line);
+
+  padding-top: 10px;
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  color: var(--muted);
+
+  font-size: 8px;
+
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 700px) {
+
+  #jts-ai {
+
+    padding: 10px;
+
+  }
+
+  .jts-header {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 8px;
+
+  }
+
+  .jts-stats {
+
+    grid-template-columns:
+      repeat(2, 1fr);
+
+  }
+
+  .prompt-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .jts-panel-head {
+
+    flex-direction: column;
+
+    gap: 8px;
+
+  }
+
+  .tradehog-frame iframe {
+
+    height: 850px;
+
+  }
+
+  .jts-premium,
+  .ask-paul {
+
+    flex-direction: column;
+
+  }
+
+  .jts-footer {
+
+    flex-wrap: wrap;
+
+  }
+
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 430px) {
+
+  .jts-stats {
+
+    grid-template-columns: 1fr 1fr;
+
+  }
+
+  .jts-hog-actions {
+
+    flex-direction: column;
+
+  }
+
+  .jts-hog-actions .jts-button {
+
+    text-align: center;
+
+  }
+
+}
+
+</style>
+
+
+
+<script>
+
+/* ============================================================
+   JOSHTHESPARKY AI DATA
+   ============================================================ */
+
+const JTS_STORAGE_KEY = "jts_trade_ai_data";
+
+
+const recommendedPrompts = [
+
+  {
+    id: "nec-001",
+    category: "nec",
+    title: "NEC CODE RESEARCH",
+    text:
+      "Analyze this electrical scenario and identify the NEC Articles, Sections, Tables, Exceptions, or Notes I should research. Do not assume the answer is correct without verification."
+  },
+
+  {
+    id: "nec-002",
+    category: "nec",
+    title: "FIND THE GOVERNING RULE",
+    text:
+      "Help me identify the governing NEC rule for this situation. Explain which keywords I should use in the NEC Index and what sections I should verify."
+  },
+
+  {
+    id: "exam-001",
+    category: "exam",
+    title: "EXAM MODE",
+    text:
+      "Give me an electrical exam-style problem. Let me attempt it first. Do not immediately give me the answer. After I respond, evaluate my reasoning and explain where I went right or wrong."
+  },
+
+  {
+    id: "exam-002",
+    category: "exam",
+    title: "FIND MY TRAP",
+    text:
+      "Analyze this electrical exam question and identify the likely trap, misleading wording, definitions, exceptions, tables, or notes that could cause someone to choose the wrong answer."
+  },
+
+  {
+    id: "jobsite-001",
+    category: "jobsite",
+    title: "JOBsite ANALYSIS",
+    text:
+      "Analyze the following jobsite situation. Identify the information I should verify before proceeding, potential NEC considerations, manufacturer requirements, and questions I should ask my supervisor or AHJ."
+  },
+
+  {
+    id: "jobsite-002",
+    category: "jobsite",
+    title: "INSTALLATION CHECK",
+    text:
+      "Review this proposed electrical installation and create a checklist of the NEC requirements, manufacturer instructions, clearances, conductor requirements, and other conditions I should verify."
+  },
+
+  {
+    id: "theory-001",
+    category: "theory",
+    title: "EXPLAIN THE WHY",
+    text:
+      "Explain the electrical theory behind this situation in simple terms, then connect that theory to how the equipment or circuit behaves in the field."
+  },
+
+  {
+    id: "theory-002",
+    category: "theory",
+    title: "TEACH IT LIKE AN APPRENTICE",
+    text:
+      "Teach me this electrical concept like I am an apprentice. Start with the fundamentals, use a practical jobsite analogy, then show how the concept applies to the NEC."
+  },
+
+  {
+    id: "troubleshooting-001",
+    category: "troubleshooting",
+    title: "TROUBLESHOOT THIS",
+    text:
+      "Help me organize a troubleshooting process for this electrical problem. Give me possible causes, what measurements or observations could distinguish them, and what information I should verify before taking action."
+  },
+
+  {
+    id: "troubleshooting-002",
+    category: "troubleshooting",
+    title: "WHAT AM I MISSING?",
+    text:
+      "Review my reasoning about this electrical problem and identify assumptions I may be making, missing information, alternative explanations, and what I should verify."
+  }
+
+];
+
+
+let currentFilter = "all";
+
+
+/* ============================================================
+   DEFAULT DATA
+   ============================================================ */
+
+function jtsGetData() {
+
+  const raw =
+    localStorage.getItem(JTS_STORAGE_KEY);
+
+  if (!raw) {
+
+    return {
+
+      questions: [],
+
+      saved: [],
+
+      used: []
+
+    };
+
+  }
+
+  try {
+
+    return JSON.parse(raw);
+
+  } catch {
+
+    return {
+
+      questions: [],
+
+      saved: [],
+
+      used: []
+
+    };
+
+  }
+
+}
+
+
+function jtsSaveData(data) {
+
+  localStorage.setItem(
+    JTS_STORAGE_KEY,
+    JSON.stringify(data)
+  );
+
+}
+
+
+/* ============================================================
+   RENDER RECOMMENDED PROMPTS
+   ============================================================ */
+
+function jtsRenderRecommended() {
+
+  const container =
+    document.getElementById(
+      "recommended-prompts"
+    );
+
+  const prompts =
+    currentFilter === "all"
+      ? recommendedPrompts
+      : recommendedPrompts.filter(
+          p => p.category === currentFilter
+        );
+
+
+  container.innerHTML = prompts.map(prompt => `
+
+    <div class="prompt-card">
+
+      <div class="prompt-category">
+        [ ${prompt.category.toUpperCase()} ]
+      </div>
+
+      <div class="prompt-title">
+        ${jtsEscape(prompt.title)}
+      </div>
+
+      <div class="prompt-text">
+        ${jtsEscape(prompt.text)}
+      </div>
+
+      <div class="prompt-actions">
+
+        <button
+          class="small-button"
+          onclick="jtsUsePrompt('${prompt.id}')">
+
+          [ USE ]
+
+        </button>
+
+        <button
+          class="small-button"
+          onclick="jtsCopyPrompt('${prompt.id}')">
+
+          [ COPY ]
+
+        </button>
+
+        <button
+          class="small-button"
+          onclick="jtsSaveRecommended('${prompt.id}')">
+
+          [ SAVE ]
+
+        </button>
+
+      </div>
+
+    </div>
+
+  `).join("");
+
+}
+
+
+/* ============================================================
+   FILTER
+   ============================================================ */
+
+function jtsFilter(category) {
+
+  currentFilter = category;
+
+  document
+    .querySelectorAll(".category")
+    .forEach(button => {
+
+      button.classList.remove("active");
+
+    });
+
+
+  const matching =
+    [...document.querySelectorAll(".category")]
+      .find(button =>
+        button.textContent
+          .toLowerCase()
+          .includes(category)
+      );
+
+
+  if (matching) {
+
+    matching.classList.add("active");
+
+  }
+
+
+  jtsRenderRecommended();
+
+}
+
+
+/* ============================================================
+   USE PROMPT
+   ============================================================ */
+
+function jtsUsePrompt(id) {
+
+  const prompt =
+    recommendedPrompts.find(
+      p => p.id === id
+    );
+
+  if (!prompt) return;
+
+
+  const data = jtsGetData();
+
+  data.used.push({
+
+    id: prompt.id,
+
+    title: prompt.title,
+
+    date: new Date().toISOString()
+
+  });
+
+
+  jtsSaveData(data);
+
+  jtsUpdateStats();
+
+
+  /*
+    We cannot directly type into a cross-origin
+    TradeHog iframe.
+
+    Copying the prompt gives the user a
+    safe way to paste it into Chief Hog.
+  */
+
+  navigator.clipboard
+    .writeText(prompt.text)
+    .then(() => {
+
+      alert(
+        "Prompt copied.\n\nPaste it into Chief Hog."
+      );
+
+    })
+    .catch(() => {
+
+      alert(
+        "Prompt:\n\n" +
+        prompt.text
+      );
+
+    });
+
+}
+
+
+/* ============================================================
+   COPY PROMPT
+   ============================================================ */
+
+function jtsCopyPrompt(id) {
+
+  const prompt =
+    recommendedPrompts.find(
+      p => p.id === id
+    );
+
+  if (!prompt) return;
+
+
+  navigator.clipboard
+    .writeText(prompt.text)
+    .then(() => {
+
+      alert("Prompt copied to clipboard.");
+
+    });
+
+}
+
+
+/* ============================================================
+   SAVE RECOMMENDED
+   ============================================================ */
+
+function jtsSaveRecommended(id) {
+
+  const prompt =
+    recommendedPrompts.find(
+      p => p.id === id
+    );
+
+  if (!prompt) return;
+
+
+  const data = jtsGetData();
+
+
+  if (
+    data.saved.some(
+      p => p.id === prompt.id
+    )
+  ) {
+
+    alert("Already saved.");
+
+    return;
+
+  }
+
+
+  data.saved.push({
+
+    id: "saved-" + Date.now(),
+
+    title: prompt.title,
+
+    text: prompt.text,
+
+    category: prompt.category,
+
+    created: new Date().toISOString()
+
+  });
+
+
+  jtsSaveData(data);
+
+  jtsRenderSaved();
+
+  jtsUpdateStats();
+
+}
+
+
+/* ============================================================
+   CREATE CUSTOM PROMPT
+   ============================================================ */
+
+function jtsCreatePrompt() {
+
+  const title =
+    prompt("Name this saved input:");
+
+  if (!title) return;
+
+
+  const text =
+    prompt("Enter the prompt:");
+
+  if (!text) return;
+
+
+  const data = jtsGetData();
+
+
+  data.saved.push({
+
+    id: "saved-" + Date.now(),
+
+    title: title,
+
+    text: text,
+
+    category: "custom",
+
+    created: new Date().toISOString()
+
+  });
+
+
+  jtsSaveData(data);
+
+  jtsRenderSaved();
+
+  jtsUpdateStats();
+
+}
+
+
+/* ============================================================
+   RENDER SAVED
+   ============================================================ */
+
+function jtsRenderSaved() {
+
+  const container =
+    document.getElementById(
+      "saved-prompts"
+    );
+
+  const data = jtsGetData();
+
+
+  if (!data.saved.length) {
+
+    container.innerHTML = `
+
+      <div class="saved-item">
+
+        <div class="saved-item-title">
+          NO SAVED INPUTS YET
+        </div>
+
+        <div class="saved-item-text">
+          Save one of Josh's recommended prompts
+          or create your own.
+        </div>
+
+      </div>
+
+    `;
+
+    return;
+
+  }
+
+
+  container.innerHTML =
+    data.saved.map(prompt => `
+
+      <div class="saved-item">
+
+        <div class="saved-item-title">
+          ${jtsEscape(prompt.title)}
+        </div>
+
+        <div class="saved-item-text">
+          ${jtsEscape(prompt.text)}
+        </div>
+
+        <div class="saved-item-actions">
+
+          <button
+            class="small-button"
+            onclick="jtsUseSaved('${prompt.id}')">
+
+            [ USE ]
+
+          </button>
+
+          <button
+            class="small-button"
+            onclick="jtsCopySaved('${prompt.id}')">
+
+            [ COPY ]
+
+          </button>
+
+          <button
+            class="small-button"
+            onclick="jtsDeleteSaved('${prompt.id}')">
+
+            [ DELETE ]
+
+          </button>
+
+        </div>
+
+      </div>
+
+    `).join("");
+
+}
+
+
+/* ============================================================
+   SAVED PROMPT FUNCTIONS
+   ============================================================ */
+
+function jtsUseSaved(id) {
+
+  const data = jtsGetData();
+
+  const prompt =
+    data.saved.find(
+      p => p.id === id
+    );
+
+  if (!prompt) return;
+
+
+  data.used.push({
+
+    id: prompt.id,
+
+    title: prompt.title,
+
+    date: new Date().toISOString()
+
+  });
+
+
+  jtsSaveData(data);
+
+  jtsUpdateStats();
+
+
+  navigator.clipboard
+    .writeText(prompt.text)
+    .then(() => {
+
+      alert(
+        "Saved input copied.\n\nPaste it into Chief Hog."
+      );
+
+    });
+
+}
+
+
+function jtsCopySaved(id) {
+
+  const data = jtsGetData();
+
+  const prompt =
+    data.saved.find(
+      p => p.id === id
+    );
+
+  if (!prompt) return;
+
+
+  navigator.clipboard
+    .writeText(prompt.text)
+    .then(() => {
+
+      alert("Prompt copied.");
+
+    });
+
+}
+
+
+function jtsDeleteSaved(id) {
+
+  if (
+    !confirm(
+      "Delete this saved input?"
+    )
+  ) return;
+
+
+  const data = jtsGetData();
+
+  data.saved =
+    data.saved.filter(
+      p => p.id !== id
+    );
+
+
+  jtsSaveData(data);
+
+  jtsRenderSaved();
+
+  jtsUpdateStats();
+
+}
+
+
+/* ============================================================
+   QUESTION TRACKING
+   ============================================================ */
+
+function jtsRecordQuestion(question) {
+
+  if (!question) return;
+
+
+  const data = jtsGetData();
+
+
+  data.questions.unshift({
+
+    question: question,
+
+    date: new Date().toISOString()
+
+  });
+
+
+  /*
+    Keep local history manageable.
+  */
+
+  data.questions =
+    data.questions.slice(0, 100);
+
+
+  jtsSaveData(data);
+
+  jtsUpdateStats();
+
+  jtsRenderHistory();
+
+}
+
+
+/* ============================================================
+   HISTORY
+   ============================================================ */
+
+function jtsRenderHistory() {
+
+  const container =
+    document.getElementById(
+      "question-history"
+    );
+
+  const data = jtsGetData();
+
+
+  if (!data.questions.length) {
+
+    container.innerHTML = `
+
+      <div class="history-item">
+
+        <div class="history-question">
+          No questions recorded yet.
+        </div>
+
+      </div>
+
+    `;
+
+    return;
+
+  }
+
+
+  container.innerHTML =
+    data.questions
+      .slice(0, 20)
+      .map(item => `
+
+        <div class="history-item">
+
+          <div class="history-date">
+
+            ${new Date(item.date).toLocaleString()}
+
+          </div>
+
+          <div class="history-question">
+
+            ${jtsEscape(item.question)}
+
+          </div>
+
+        </div>
+
+      `)
+      .join("");
+
+}
+
+
+/* ============================================================
+   CLEAR HISTORY
+   ============================================================ */
+
+function jtsClearHistory() {
+
+  if (
+    !confirm(
+      "Clear your local question history?"
+    )
+  ) return;
+
+
+  const data = jtsGetData();
+
+  data.questions = [];
+
+  jtsSaveData(data);
+
+  jtsRenderHistory();
+
+  jtsUpdateStats();
+
+}
+
+
+/* ============================================================
+   STATS
+   ============================================================ */
+
+function jtsUpdateStats() {
+
+  const data = jtsGetData();
+
+
+  document.getElementById(
+    "jts-total-questions"
+  ).textContent =
+    data.questions.length;
+
+
+  document.getElementById(
+    "jts-saved-count"
+  ).textContent =
+    data.saved.length;
+
+
+  document.getElementById(
+    "jts-used-count"
+  ).textContent =
+    data.used.length;
+
+
+  /*
+    Session count.
+  */
+
+  let session =
+    Number(
+      sessionStorage.getItem(
+        "jts_ai_session_count"
+      ) || 0
+    );
+
+
+  document.getElementById(
+    "jts-session-count"
+  ).textContent =
+    session;
+
+}
+
+
+/* ============================================================
+   SESSION QUESTION TRACKING
+   ============================================================ */
+
+function jtsIncrementSession() {
+
+  let session =
+    Number(
+      sessionStorage.getItem(
+        "jts_ai_session_count"
+      ) || 0
+    );
+
+
+  session++;
+
+  sessionStorage.setItem(
+    "jts_ai_session_count",
+    session
+  );
+
+
+  jtsUpdateStats();
+
+}
+
+
+/* ============================================================
+   ESCAPE HTML
+   ============================================================ */
+
+function jtsEscape(value) {
+
+  return String(value)
+
+    .replaceAll("&", "&amp;")
+
+    .replaceAll("<", "&lt;")
+
+    .replaceAll(">", "&gt;")
+
+    .replaceAll('"', "&quot;")
+
+    .replaceAll("'", "&#039;");
+
+}
+
+
+/* ============================================================
+   INITIALIZE
+   ============================================================ */
+
+jtsRenderRecommended();
+
+jtsRenderSaved();
+
+jtsRenderHistory();
+
+jtsUpdateStats();
+
+
+</script>

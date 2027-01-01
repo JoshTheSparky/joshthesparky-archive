@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sparky Monthly Newsletter — Josh The Sparky</title>
+<style>
+  :root{
+    --navy:#000036;
+    --navy-deep:#00001f;
+    --navy-panel:#050525;
+    --copper:#c97a3d;
+    --amber:#e0a458;
+    --amber-dim:#8a6a3a;
+    --wire-green:#5a8f6f;
+    --off-white:#eee8dc;
+    --grey-line:#2b2b52;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--navy);
+    color:var(--off-white);
+    font-family:'Courier New', ui-monospace, Menlo, monospace;
+    line-height:1.5;
+    background-image:
+      linear-gradient(180deg, rgba(233,196,106,0.02) 1px, transparent 1px);
+    background-size:100% 3px;
+  }
+  a{color:var(--amber);}
+
+  .wrap{max-width:920px;margin:0 auto;padding:28px 20px 80px;}
+
+  /* ---- Header / breaker-panel strip ---- */
+  .panel-strip{
+    display:flex;gap:6px;padding:10px 0 22px;
+  }
+  .panel-strip span{
+    flex:1;height:6px;background:var(--grey-line);border-radius:1px;
+  }
+  .panel-strip span.on{background:var(--amber);box-shadow:0 0 6px var(--amber);}
+
+  header.hero{
+    border:1px solid var(--grey-line);
+    background:var(--navy-panel);
+    padding:34px 28px;
+    position:relative;
+    margin-bottom:26px;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;top:10px;left:10px;right:10px;bottom:10px;
+    border:1px solid var(--grey-line);
+    pointer-events:none;
+  }
+  .kicker{
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style:italic;
+    color:var(--wire-green);
+    font-size:0.95rem;
+    margin:0 0 6px;
+  }
+  h1{
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size:2.3rem;
+    letter-spacing:0.5px;
+    margin:0 0 10px;
+    color:var(--off-white);
+  }
+  h1 em{color:var(--amber);font-style:normal;}
+  .hero-sub{
+    max-width:60ch;
+    color:#c9c4b6;
+    margin:0 0 4px;
+    font-size:0.98rem;
+  }
+  .cadence{
+    display:inline-block;
+    margin-top:14px;
+    font-size:0.82rem;
+    color:var(--copper);
+    border:1px solid var(--amber-dim);
+    padding:5px 10px;
+  }
+
+  /* ---- Section labels ---- */
+  h2.section-label{
+    font-family: Georgia, serif;
+    font-size:1.25rem;
+    color:var(--off-white);
+    border-bottom:1px solid var(--grey-line);
+    padding-bottom:8px;
+    margin:44px 0 18px;
+  }
+  h2.section-label span{color:var(--amber);}
+
+  /* ---- Subscribe section ---- */
+  .subscribe-block{
+    border:1px solid var(--grey-line);
+    background:var(--navy-panel);
+    padding:24px;
+    display:grid;
+    grid-template-columns:1fr 460px;
+    gap:26px;
+    align-items:start;
+  }
+  .subscribe-copy p{color:#c9c4b6;font-size:0.94rem;}
+  .subscribe-copy ul{padding-left:18px;color:#c9c4b6;font-size:0.9rem;}
+  .subscribe-copy li{margin-bottom:6px;}
+  .embed-frame{
+    border:1px solid var(--amber-dim);
+    background:var(--navy-deep);
+    padding:10px;
+  }
+  .embed-frame iframe{
+    display:block;width:100%;height:320px;border:1px solid var(--navy)!important;
+    background:var(--navy)!important;
+    filter:none;
+  }
+  .embed-links{
+    display:flex;gap:14px;flex-wrap:wrap;
+    margin-top:10px;font-size:0.8rem;
+  }
+  .embed-links a{color:var(--wire-green);text-decoration:none;border-bottom:1px dotted var(--wire-green);}
+  .embed-links a:hover{color:var(--amber);border-color:var(--amber);}
+
+  @media (max-width:760px){
+    .subscribe-block{grid-template-columns:1fr;}
+  }
+
+  /* ---- Next issue callout ---- */
+  .next-issue{
+    border:1px dashed var(--copper);
+    padding:16px 18px;
+    margin:18px 0 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .next-issue .label{font-size:0.78rem;color:var(--copper);letter-spacing:0.5px;}
+  .next-issue .date{font-family:Georgia,serif;font-size:1.15rem;color:var(--off-white);}
+  #next-issue-wrap{display:none;}
+
+  /* ---- Archive grid ---- */
+  .archive-grid{display:flex;flex-direction:column;gap:12px;}
+  .issue-card{
+    border:1px solid var(--grey-line);
+    background:var(--navy-panel);
+    padding:16px 18px;
+    display:grid;
+    grid-template-columns:64px 1fr auto;
+    gap:16px;
+    align-items:center;
+    transition:border-color .15s;
+  }
+  .issue-card:hover{border-color:var(--amber-dim);}
+  .issue-num{
+    font-family:Georgia,serif;
+    font-size:1.6rem;
+    color:var(--amber);
+    text-align:center;
+    border-right:1px solid var(--grey-line);
+    padding-right:12px;
+  }
+  .issue-num small{display:block;font-family:'Courier New',monospace;font-size:0.6rem;color:var(--amber-dim);letter-spacing:1px;}
+  .issue-title{font-size:1rem;color:var(--off-white);margin:0 0 3px;}
+  .issue-meta{font-size:0.78rem;color:#9b9686;}
+  .issue-desc{font-size:0.85rem;color:#c9c4b6;margin-top:4px;}
+  .issue-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end;}
+  .btn{
+    font-family:'Courier New',monospace;
+    font-size:0.78rem;
+    padding:6px 12px;
+    border:1px solid var(--amber-dim);
+    color:var(--amber);
+    text-decoration:none;
+    white-space:nowrap;
+    background:transparent;
+  }
+  .btn:hover{background:var(--amber);color:var(--navy-deep);}
+  .btn.ghost{border-color:var(--grey-line);color:var(--wire-green);}
+  .btn.ghost:hover{background:var(--wire-green);color:var(--navy-deep);}
+  .status-tag{
+    font-size:0.68rem;letter-spacing:0.5px;
+    padding:2px 7px;border:1px solid;
+  }
+  .status-tag.upcoming{color:var(--copper);border-color:var(--copper);}
+  .status-tag.released{color:var(--wire-green);border-color:var(--wire-green);}
+
+  .empty-state{
+    color:#8a8672;font-size:0.85rem;border:1px dashed var(--grey-line);
+    padding:20px;text-align:center;
+  }
+
+  footer{
+    margin-top:50px;
+    padding-top:16px;
+    border-top:1px solid var(--grey-line);
+    font-size:0.75rem;
+    color:#6d6a5c;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+  footer a{color:#6d6a5c;}
+
+  @media (max-width:600px){
+    .issue-card{grid-template-columns:1fr;}
+    .issue-num{border-right:none;border-bottom:1px solid var(--grey-line);padding-right:0;padding-bottom:8px;text-align:left;}
+    .issue-actions{align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="panel-strip" id="panel-strip"></div>
+
+  <header class="hero">
+    <p class="kicker">JoshTheSparky.com — Reader Mail</p>
+    <h1>Sparky Monthly <em>Newsletter</em></h1>
+    <p class="hero-sub">The month's best clips, theory breakdowns, and behind-the-panel notes, delivered straight to your inbox — or read free right here on the site.</p>
+    <span class="cadence">⚡ New issue drops the 4th of every month</span>
+  </header>
+
+  <h2 class="section-label">Get it in your <span>inbox</span></h2>
+  <div class="subscribe-block">
+    <div class="subscribe-copy">
+      <p>Subscribe once and every issue lands straight in your inbox — powered by Substack, delivered securely, no spam.</p>
+      <ul>
+        <li>Free to subscribe</li>
+        <li>One email a month, on the 4th</li>
+        <li>Unsubscribe anytime from any issue</li>
+      </ul>
+      <div class="embed-links">
+        <a href="https://joshthesparky.substack.com" target="_blank" rel="noopener">joshthesparky.substack.com</a>
+        <a href="https://substack.com/@joshthesparky" target="_blank" rel="noopener">substack.com/@joshthesparky</a>
+      </div>
+    </div>
+    <div class="embed-frame">
+      <iframe src="https://joshthesparky.substack.com/embed" width="100%" height="320" style="border:1px solid #000036; background:#000036;" frameborder="0" scrolling="no"></iframe>
+    </div>
+  </div>
+
+  <div id="next-issue-wrap">
+    <div class="next-issue">
+      <div>
+        <div class="label">NEXT ISSUE</div>
+        <div class="date" id="next-issue-title">—</div>
+      </div>
+      <a class="btn" id="next-issue-link" href="#" target="_blank" rel="noopener">Notify me →</a>
+    </div>
+  </div>
+
+  <h2 class="section-label">Issue <span>archive</span></h2>
+  <div class="archive-grid" id="archive-grid">
+    <div class="empty-state">Loading issues…</div>
+  </div>
+
+  <footer>
+    <span>Sparky Monthly · Josh The Sparky</span>
+    <a href="https://www.joshthesparky.com/newsletter">joshthesparky.com/newsletter</a>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG
+   Drop a published-to-web Google Sheet CSV link below to drive
+   the archive automatically. Leave blank to use FALLBACK_ISSUES.
+
+   Expected columns (header row, any order):
+   ISSUE | TITLE | ISSUE_LABEL | RELEASE_DATE | STATUS | SITE_URL | SUBSTACK_URL | DESCRIPTION
+
+   - ISSUE:         issue number, e.g. 1, 2, 3
+   - TITLE:         e.g. Sparky Monthly Newsletter
+   - ISSUE_LABEL:   e.g. August 2026 Edition
+   - RELEASE_DATE:  YYYY-MM-DD — used to auto-sort and to decide
+                     released vs. upcoming (today >= date = released)
+   - STATUS:        optional manual override: "released" or "upcoming".
+                     Leave blank to auto-classify from RELEASE_DATE.
+   - SITE_URL:      path/URL on joshthesparky.com for the dedicated
+                     issue page, e.g.
+                     https://www.joshthesparky.com/newsletter/sparky-monthly-newsletter-issue-1
+   - SUBSTACK_URL:  the "Read on Substack" link for that issue
+   - DESCRIPTION:   one-line teaser for the card
+   ============================================================ */
+const CONFIG = {
+  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8n3iyy3FT2WaLsncQ2lKGrbzrTt6Hi3-nA_A15jYIzZ0xSNNg_3YPH7ZGpdaPNM_82sUBiBDmAjIs/pub?output=csv"
+};
+
+const FALLBACK_ISSUES = [
+  {
+    issue: 1,
+    title: "Sparky Monthly Newsletter",
+    issueLabel: "August 2026 Edition",
+    releaseDate: "2026-08-04",
+    status: "released",
+    siteUrl: "https://www.joshthesparky.com/newsletter/sparky-monthly-newsletter-issue-1",
+    substackUrl: "https://joshthesparky.substack.com/p/sparky-monthly-newsletter",
+    description: "Issue #1 — the one that started it all."
+  },
+  {
+    issue: 2,
+    title: "Sparky Monthly Newsletter",
+    issueLabel: "September 2026 Edition",
+    releaseDate: "2026-09-04",
+    status: "upcoming",
+    siteUrl: "https://www.joshthesparky.com/newsletter/sparky-monthly-newsletter-issue-2",
+    substackUrl: "",
+    description: "Issue #2 — drops September 4th."
+  }
+];
+
+function parseCSV(text){
+  const rows = [];
+  let row = [], field = "", inQuotes = false;
+  for(let i=0;i<text.length;i++){
+    const c = text[i], n = text[i+1];
+    if(inQuotes){
+      if(c === '"' && n === '"'){ field+='"'; i++; }
+      else if(c === '"'){ inQuotes = false; }
+      else { field += c; }
+    } else {
+      if(c === '"'){ inQuotes = true; }
+      else if(c === ','){ row.push(field); field=""; }
+      else if(c === '\n'){ row.push(field); rows.push(row); row=[]; field=""; }
+      else if(c === '\r'){ /* skip */ }
+      else { field += c; }
+    }
+  }
+  if(field.length || row.length){ row.push(field); rows.push(row); }
+  if(!rows.length) return [];
+  const headers = rows[0].map(h => h.trim().toUpperCase());
+  return rows.slice(1).filter(r => r.some(c => c && c.trim())).map(r => {
+    const obj = {};
+    headers.forEach((h,i) => obj[h] = (r[i]||"").trim());
+    return obj;
+  });
+}
+
+function normalizeRows(rawRows){
+  return rawRows.map(r => ({
+    issue: parseInt(r.ISSUE,10) || 0,
+    title: r.TITLE || "Sparky Monthly Newsletter",
+    issueLabel: r.ISSUE_LABEL || "",
+    releaseDate: r.RELEASE_DATE || "",
+    status: (r.STATUS || "").toLowerCase(),
+    siteUrl: r.SITE_URL || "",
+    substackUrl: r.SUBSTACK_URL || "",
+    description: r.DESCRIPTION || ""
+  }));
+}
+
+function classify(issues){
+  const today = new Date(); today.setHours(0,0,0,0);
+  return issues.map(iss => {
+    let status = iss.status;
+    if(status !== "released" && status !== "upcoming"){
+      const d = iss.releaseDate ? new Date(iss.releaseDate + "T00:00:00") : null;
+      status = (d && d <= today) ? "released" : "upcoming";
+    }
+    return {...iss, status};
+  });
+}
+
+function fmtDate(dateStr){
+  if(!dateStr) return "";
+  const d = new Date(dateStr + "T00:00:00");
+  if(isNaN(d)) return dateStr;
+  return d.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
+}
+
+function render(issues){
+  issues = classify(issues).sort((a,b) => b.issue - a.issue);
+
+  // panel strip decoration
+  const strip = document.getElementById('panel-strip');
+  strip.innerHTML = "";
+  const total = 24;
+  const onCount = Math.min(total, Math.max(4, issues.length * 3));
+  for(let i=0;i<total;i++){
+    const s = document.createElement('span');
+    if(i < onCount) s.className = 'on';
+    strip.appendChild(s);
+  }
+
+  // next issue callout
+  const upcoming = issues.filter(i => i.status === "upcoming").sort((a,b) => a.issue - b.issue)[0];
+  const wrap = document.getElementById('next-issue-wrap');
+  if(upcoming){
+    wrap.style.display = 'block';
+    document.getElementById('next-issue-title').textContent =
+      `Issue #${upcoming.issue} — ${fmtDate(upcoming.releaseDate)}`;
+    const link = document.getElementById('next-issue-link');
+    link.href = "https://joshthesparky.substack.com";
+  } else {
+    wrap.style.display = 'none';
+  }
+
+  // archive grid — show released issues (newest first)
+  const grid = document.getElementById('archive-grid');
+  const released = issues.filter(i => i.status === "released");
+  if(!released.length){
+    grid.innerHTML = '<div class="empty-state">No issues published yet — check back soon.</div>';
+    return;
+  }
+  grid.innerHTML = "";
+  released.forEach(iss => {
+    const card = document.createElement('div');
+    card.className = 'issue-card';
+    const actions = [];
+    if(iss.siteUrl){
+      actions.push(`<a class="btn" href="${iss.siteUrl}" target="_blank" rel="noopener">Read on site →</a>`);
+    }
+    if(iss.substackUrl){
+      actions.push(`<a class="btn ghost" href="${iss.substackUrl}" target="_blank" rel="noopener">Read on Substack →</a>`);
+    }
+    card.innerHTML = `
+      <div class="issue-num">#${iss.issue}<small>ISSUE</small></div>
+      <div>
+        <p class="issue-title">${iss.title}${iss.issueLabel ? " — " + iss.issueLabel : ""}</p>
+        <p class="issue-meta">${fmtDate(iss.releaseDate)} &nbsp;·&nbsp; <span class="status-tag released">RELEASED</span></p>
+        ${iss.description ? `<p class="issue-desc">${iss.description}</p>` : ""}
+      </div>
+      <div class="issue-actions">${actions.join("")}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+async function init(){
+  if(CONFIG.sheetCsvUrl && CONFIG.sheetCsvUrl.trim()){
+    try{
+      const res = await fetch(CONFIG.sheetCsvUrl, {cache:"no-store"});
+      if(!res.ok) throw new Error("bad response");
+      const text = await res.text();
+      const rows = normalizeRows(parseCSV(text));
+      if(rows.length){ render(rows); return; }
+    } catch(e){
+      console.warn("Newsletter CSV fetch failed, using fallback issues.", e);
+    }
+  }
+  render(FALLBACK_ISSUES);
+}
+init();
+</script>
+</body>
+</html>

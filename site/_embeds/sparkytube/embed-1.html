@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Videos — JoshTheSparky.com</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#000036;
+    --surface:#050A47;
+    --surface-2:#0A1258;
+    --line:#1B2568;
+    --copper:#C17A44;
+    --copper-bright:#E8A15C;
+    --hazard:#F0B429;
+    --live-red:#FF5A4E;
+    --text:#EDEEF5;
+    --text-dim:#A6ACC7;
+    --text-faint:#5E6690;
+  }
+
+  *{ box-sizing:border-box; }
+  html, body{ margin:0; padding:0; }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    background-attachment:fixed;
+    background-position:-1px -1px;
+    opacity:0;
+    animation:fadeIn .5s ease forwards;
+  }
+
+  @keyframes fadeIn{ to{ opacity:1; } }
+
+  .stripe{
+    height:10px;
+    width:100%;
+    background:repeating-linear-gradient(-45deg, var(--hazard), var(--hazard) 14px, #00002A 14px, #00002A 28px);
+  }
+
+  header{
+    max-width:960px;
+    margin:0 auto;
+    padding:28px 24px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+
+  .brand{ display:flex; align-items:center; gap:12px; }
+
+  .brand-mark{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:var(--surface-2);
+    border:2px solid var(--copper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .brand-mark svg{ width:20px; height:20px; }
+
+  .brand-name{
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+  }
+
+  .brand-sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--text-faint);
+    letter-spacing:.05em;
+    margin-top:2px;
+  }
+
+  .subscribe-btn{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    color:#000036;
+    background:var(--hazard);
+    padding:10px 18px;
+    border-radius:2px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+
+  main{
+    max-width:960px;
+    margin:0 auto;
+    padding:8px 24px 80px;
+  }
+
+  .status-banner{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border-radius:4px;
+    padding:10px 16px;
+    margin-bottom:18px;
+    background:rgba(166,172,199,.06);
+    border:1px solid rgba(166,172,199,.25);
+  }
+
+  .status-dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--text-dim);
+    flex-shrink:0;
+  }
+
+  .status-banner.is-playing{
+    background:rgba(240,180,41,.08);
+    border-color:rgba(240,180,41,.35);
+  }
+  .status-banner.is-playing .status-dot{ background:var(--hazard); animation:pulse 1.8s infinite; }
+  .status-banner.is-playing .status-text{ color:var(--hazard); }
+
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(240,180,41,.55); }
+    70%{ box-shadow:0 0 0 9px rgba(240,180,41,0); }
+    100%{ box-shadow:0 0 0 0 rgba(240,180,41,0); }
+  }
+
+  .status-text{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-weight:500;
+    color:var(--text-dim);
+  }
+
+  /* ===== RETRO TV PLAYER ===== */
+
+  .tv-cabinet{
+    position:relative;
+    background:linear-gradient(160deg, #0B1460 0%, #060B4A 50%, #030735 100%);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:16px 16px 0;
+    box-shadow:0 24px 50px -28px rgba(0,0,10,.75), inset 0 1px 0 rgba(255,255,255,.05);
+    scroll-margin-top:18px;
+  }
+
+  .screw{
+    position:absolute;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #cfd3e0, #6a7090 55%, #333a5c 100%);
+    box-shadow:0 1px 1px rgba(0,0,0,.6);
+    z-index:2;
+  }
+  .screw::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:6px;
+    height:1px;
+    background:rgba(0,0,0,.5);
+    transform:translate(-50%,-50%) rotate(35deg);
+  }
+  .screw-tl{ top:12px; left:12px; }
+  .screw-tr{ top:12px; right:12px; }
+  .screw-bl{ bottom:64px; left:12px; }
+  .screw-br{ bottom:64px; right:12px; }
+
+  .tv-screen-frame{
+    position:relative;
+    border-radius:9px;
+    overflow:hidden;
+    background:#000;
+    border:6px solid #020617;
+    box-shadow:inset 0 0 46px rgba(0,0,0,.9), inset 0 0 0 2px rgba(193,122,68,.22);
+  }
+
+  .player-frame{
+    position:relative;
+    width:100%;
+    aspect-ratio:16 / 9;
+    background:#000;
+  }
+
+  #playerFrame, #playerFrame iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+    display:block;
+  }
+
+  /* Scanlines sit above the picture but never block clicks on YouTube's controls. */
+  .scanlines{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:repeating-linear-gradient(to bottom, rgba(255,255,255,.045), rgba(255,255,255,.045) 1px, transparent 1px, transparent 3px);
+    mix-blend-mode:overlay;
+    opacity:.4;
+    z-index:3;
+  }
+
+  .tv-vignette{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,10,.55) 100%);
+    z-index:3;
+  }
+
+  @keyframes tvStatic{
+    0%{ filter:brightness(1) contrast(1) saturate(1); }
+    12%{ filter:brightness(2.2) contrast(1.5) saturate(0); }
+    24%{ filter:brightness(.25) contrast(1.2); }
+    40%{ filter:brightness(1.9) saturate(0); }
+    55%{ filter:brightness(.5); }
+    72%{ filter:brightness(1.25); }
+    100%{ filter:brightness(1) contrast(1) saturate(1); }
+  }
+  .tv-screen-frame.tuning{ animation:tvStatic .55s steps(3) 1; }
+
+  .tv-console{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:13px 4px 16px;
+  }
+
+  .tv-console-block{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    flex-shrink:0;
+  }
+  .tv-console-block.align-right{ margin-left:auto; }
+
+  .power-led{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--text-faint);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.4);
+    flex-shrink:0;
+    transition:background .2s ease, box-shadow .2s ease;
+  }
+  .power-led.on{ background:var(--live-red); box-shadow:0 0 8px 2px rgba(255,90,78,.65); }
+  .power-led.idle{ background:var(--copper); box-shadow:0 0 5px 1px rgba(193,122,68,.4); }
+
+  .console-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    white-space:nowrap;
+  }
+
+  .tv-readout{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    background:#00030c;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:4px 10px;
+    flex:1;
+    min-width:0;
+    max-width:220px;
+  }
+
+  .readout-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9px;
+    letter-spacing:.08em;
+    color:var(--text-faint);
+    flex-shrink:0;
+  }
+
+  .readout-value{
+    font-family:'VT323',monospace;
+    font-size:22px;
+    line-height:1;
+    letter-spacing:.06em;
+    color:var(--hazard);
+    text-shadow:0 0 7px rgba(240,180,41,.6);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  .player-fallback{
+    position:absolute;
+    inset:0;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    padding:24px;
+    text-align:center;
+    background:#00001f;
+    z-index:5;
+  }
+  .player-fallback.show{ display:flex; }
+  .player-fallback svg{ width:34px; height:34px; color:var(--text-faint); }
+  .player-fallback p{ margin:0; max-width:320px; font-size:14px; color:var(--text-dim); }
+
+  .title-row{ margin-top:26px; }
+
+  h1{
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    font-size:clamp(22px,3.4vw,32px);
+    line-height:1.25;
+    letter-spacing:.01em;
+    margin:0 0 6px;
+  }
+
+  .subtitle{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.04em;
+    color:var(--text-faint);
+    margin:0 0 16px;
+  }
+
+  .meta-panel{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:16px 20px;
+    margin-bottom:24px;
+  }
+
+  .gauge{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding-right:24px;
+    border-right:1px solid var(--line);
+    margin-right:24px;
+  }
+  .gauge svg{ display:block; }
+
+  .gauge-label, .meta-item-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--text-faint);
+    margin-bottom:3px;
+  }
+
+  .gauge-value{
+    font-family:'Oswald',sans-serif;
+    font-size:18px;
+    font-weight:500;
+    color:var(--copper-bright);
+  }
+
+  .meta-item{
+    display:flex;
+    flex-direction:column;
+    padding-right:24px;
+    margin-right:24px;
+    border-right:1px solid var(--line);
+  }
+  .meta-item:last-child{ border-right:none; margin-right:0; padding-right:0; }
+
+  .meta-item-value{ font-size:14px; font-weight:500; }
+  .meta-item-value a{ color:var(--copper-bright); text-decoration:none; }
+  .meta-item-value a:hover{ text-decoration:underline; }
+
+  .cta-row{
+    display:flex;
+    gap:12px;
+    margin-bottom:14px;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:13px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    letter-spacing:.01em;
+    border:none;
+    cursor:pointer;
+  }
+
+  .btn-primary{
+    background:linear-gradient(180deg, var(--copper-bright), var(--hazard));
+    color:#000036;
+    box-shadow:0 2px 0 #8a5a26, inset 0 1px 0 rgba(255,255,255,.35);
+  }
+
+  .btn-secondary{
+    background:transparent;
+    color:var(--text);
+    border:1px solid var(--line);
+    box-shadow:0 2px 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .btn-secondary:hover{ border-color:var(--copper); }
+  .btn-secondary:disabled{ opacity:.4; cursor:default; border-color:var(--line); }
+
+  .btn svg{ width:16px; height:16px; flex-shrink:0; }
+
+  .fine-note{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--text-faint);
+    margin:0 0 28px;
+  }
+  .fine-note a{ color:var(--copper-bright); text-decoration:none; }
+  .fine-note a:hover{ text-decoration:underline; }
+
+  .divider{ border:none; border-top:1px solid var(--line); margin:0 0 28px; }
+
+  section.block{ margin-bottom:32px; }
+
+  .block h2{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--text-faint);
+    font-weight:500;
+    margin:0 0 16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+
+  .h2-left{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+
+  .count-chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:var(--text-faint);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:2px 9px;
+    letter-spacing:.04em;
+    text-transform:none;
+  }
+
+  .order-btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    color:var(--copper-bright);
+    background:none;
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:4px 12px;
+    cursor:pointer;
+    letter-spacing:.04em;
+    text-transform:none;
+  }
+  .order-btn:hover{ border-color:var(--copper); }
+
+  .expect-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; }
+
+  .expect-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:12px 14px;
+    font-size:14px;
+  }
+  .expect-item .emoji{ font-size:16px; flex-shrink:0; }
+
+  .goal-line{
+    font-family:'Oswald',sans-serif;
+    font-size:16px;
+    font-weight:500;
+    color:var(--copper-bright);
+    border-left:3px solid var(--copper);
+    padding-left:14px;
+    margin:20px 0 0;
+  }
+
+  .broadcast-list{ display:flex; flex-direction:column; gap:10px; }
+
+  .broadcast-card{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:10px;
+    color:inherit;
+    transition:border-color .15s ease, background .15s ease;
+    width:100%;
+    font:inherit;
+    text-align:left;
+    cursor:pointer;
+  }
+  .broadcast-card:hover{ border-color:var(--copper); background:var(--surface-2); }
+  .broadcast-card:focus-visible{ outline:2px solid var(--copper-bright); outline-offset:2px; }
+  .broadcast-card.active{ border-color:var(--copper); background:var(--surface-2); box-shadow:0 0 0 1px var(--copper) inset; }
+  .broadcast-card.active .broadcast-title{ color:var(--copper-bright); }
+
+  .channel-badge{
+    width:36px;
+    flex-shrink:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:1px;
+    background:#00030c;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:6px 2px;
+    align-self:stretch;
+  }
+  .channel-badge .ch-num{ font-family:'VT323',monospace; font-size:19px; line-height:1; color:var(--copper-bright); }
+  .channel-badge .ch-tag{ font-family:'IBM Plex Mono',monospace; font-size:7px; letter-spacing:.08em; color:var(--text-faint); text-transform:uppercase; }
+  .broadcast-card.active .channel-badge{ border-color:var(--copper); }
+  .broadcast-card.active .channel-badge .ch-num{ color:var(--hazard); text-shadow:0 0 6px rgba(240,180,41,.55); }
+
+  .broadcast-thumb{
+    position:relative;
+    width:128px;
+    aspect-ratio:16/9;
+    flex-shrink:0;
+    border-radius:3px;
+    overflow:hidden;
+    background:#00002A;
+  }
+  .broadcast-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  .thumb-play{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,20,0);
+    transition:background .15s ease;
+  }
+  .broadcast-card:hover .thumb-play, .broadcast-card.active .thumb-play{ background:rgba(0,0,20,.35); }
+  .thumb-play svg{ width:26px; height:26px; color:#fff; opacity:0; transition:opacity .15s ease; filter:drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
+  .broadcast-card:hover .thumb-play svg, .broadcast-card.active .thumb-play svg{ opacity:1; }
+
+  .broadcast-info{ flex:1; min-width:0; }
+
+  .broadcast-title{
+    font-size:14px;
+    font-weight:600;
+    margin:0 0 5px;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+
+  .broadcast-meta{ display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+
+  .broadcast-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9.5px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    padding:2px 7px;
+    border-radius:20px;
+    font-weight:500;
+    background:rgba(166,172,199,.1);
+    color:var(--text-dim);
+  }
+  .broadcast-card.active .broadcast-tag{ background:rgba(240,180,41,.14); color:var(--hazard); }
+
+  .broadcast-openext{
+    flex-shrink:0;
+    width:30px;
+    height:30px;
+    border-radius:3px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--text-faint);
+    text-decoration:none;
+    border:1px solid var(--line);
+  }
+  .broadcast-openext:hover{ color:var(--copper-bright); border-color:var(--copper); }
+  .broadcast-openext svg{ width:14px; height:14px; }
+
+  .empty-note{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-faint); padding:14px 2px; }
+
+  .more-link-row{ margin-top:12px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+
+  .more-link{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--copper-bright);
+    background:none;
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:8px 16px;
+    cursor:pointer;
+  }
+  .more-link:hover{ border-color:var(--copper); }
+
+  footer{
+    max-width:960px;
+    margin:0 auto;
+    padding:36px 24px 44px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+    border-top:1px solid var(--line);
+  }
+  .footer-links{ display:flex; gap:22px; flex-wrap:wrap; }
+  .footer-links a{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-faint); text-decoration:none; letter-spacing:.02em; }
+  .footer-links a:hover{ color:var(--copper-bright); }
+  .footer-note{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-faint); }
+
+  @media (max-width:560px){
+    .gauge, .meta-item{ padding-right:16px; margin-right:16px; }
+    header{ padding:22px 18px 16px; }
+    main{ padding:8px 18px 60px; }
+    footer{ padding:30px 18px 36px; }
+    .expect-grid{ grid-template-columns:1fr; }
+  }
+
+  @media (max-width:430px){
+    .broadcast-thumb{ width:96px; }
+    .broadcast-title{ font-size:13px; }
+    .broadcast-openext{ display:none; }
+    .meta-panel{ flex-direction:column; align-items:flex-start; gap:14px; }
+    .gauge, .meta-item{ border-right:none; margin-right:0; padding-right:0; width:100%; }
+    .channel-badge{ width:28px; }
+    .channel-badge .ch-num{ font-size:15px; }
+    .channel-badge .ch-tag{ display:none; }
+  }
+
+  @media (max-width:480px){
+    .tv-console{ flex-wrap:wrap; row-gap:10px; }
+    .tv-readout{ order:3; max-width:100%; flex:1 1 100%; }
+    .screw-bl, .screw-br{ display:none; }
+  }
+
+  @media (max-width:600px){
+    .tv-cabinet{ padding:10px 10px 0; border-radius:12px; }
+    .tv-screen-frame{ border-width:4px; border-radius:7px; }
+    .tv-console{ padding:11px 2px 13px; }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    body{ animation:none; opacity:1; }
+    .status-dot{ animation:none !important; }
+    .tv-screen-frame.tuning{ animation:none !important; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="stripe"></div>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--hazard)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">JoshTheSparky</div>
+      <div class="brand-sub">The Sparky Channel · NECChat.com</div>
+    </div>
+  </div>
+
+  <a class="subscribe-btn" href="https://www.youtube.com/@JoshTheSparky4" target="_blank" rel="noopener">Subscribe</a>
+</header>
+
+<main>
+
+  <div class="status-banner" id="statusBanner">
+    <span class="status-dot"></span>
+    <span class="status-text" id="statusText">Tuning in…</span>
+  </div>
+
+  <div class="tv-cabinet" id="playerWrap">
+
+    <span class="screw screw-tl" aria-hidden="true"></span>
+    <span class="screw screw-tr" aria-hidden="true"></span>
+
+    <div class="tv-screen-frame" id="tvScreenFrame">
+
+      <div class="player-frame">
+
+        <div id="playerFrame"></div>
+
+        <div class="player-fallback show" id="playerFallback">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 2-3 4"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <p id="playerFallbackText">Loading the playlist…</p>
+          <a class="btn btn-primary" id="playerFallbackBtn" href="#" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+
+      </div>
+
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="tv-vignette" aria-hidden="true"></div>
+
+    </div>
+
+    <div class="tv-console">
+      <div class="tv-console-block">
+        <span class="power-led idle" id="powerLed" aria-hidden="true"></span>
+        <span class="console-label">Pwr</span>
+      </div>
+
+      <div class="tv-readout">
+        <span class="readout-label">Ch</span>
+        <span class="readout-value" id="channelReadout">--</span>
+      </div>
+
+      <div class="tv-console-block align-right">
+        <span class="console-label" id="consoleStatusLabel">Standby</span>
+      </div>
+    </div>
+
+    <span class="screw screw-bl" aria-hidden="true"></span>
+    <span class="screw screw-br" aria-hidden="true"></span>
+
+  </div>
+
+  <div class="title-row">
+    <h1 id="broadcastTitle">Loading…</h1>
+    <p class="subtitle" id="broadcastSubtitle">BINGE STUDY · JoshTheSparky.com</p>
+  </div>
+
+  <div class="meta-panel">
+
+    <div class="gauge">
+      <svg width="40" height="40" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="#1B2568" stroke-width="3"/>
+        <circle id="gaugeRing" cx="20" cy="20" r="17" fill="none" stroke="var(--text-dim)" stroke-width="3" stroke-dasharray="106.8" stroke-dashoffset="106.8" stroke-linecap="round" transform="rotate(-90 20 20)"/>
+      </svg>
+      <div>
+        <div class="gauge-label">Status</div>
+        <div class="gauge-value" id="gaugeValue">—</div>
+      </div>
+    </div>
+
+    <div class="meta-item">
+      <div class="meta-item-label">Video</div>
+      <div class="meta-item-value" id="metaPosition">—</div>
+    </div>
+
+    <div class="meta-item">
+      <div class="meta-item-label">Playlist</div>
+      <div class="meta-item-value"><a id="metaPlaylist" href="#" target="_blank" rel="noopener">BINGE STUDY ↗</a></div>
+    </div>
+
+  </div>
+
+  <div class="cta-row">
+
+    <button class="btn btn-secondary" id="prevBtn" type="button" disabled>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+      Previous
+    </button>
+
+    <button class="btn btn-secondary" id="nextBtn" type="button" disabled>
+      Next
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+    </button>
+
+    <a class="btn btn-primary" id="watchBtn" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      Watch on YouTube
+    </a>
+
+    <a class="btn btn-secondary" href="https://joshthesparky.com/sparkytube" target="_blank" rel="noopener">Bookmark this page</a>
+
+  </div>
+
+  <p class="fine-note">
+    Tap any video below to play it right here. The next video starts automatically when one ends.
+    This list updates itself whenever new videos are added to the playlist. Bookmark
+    <a href="https://joshthesparky.com/sparkytube" target="_blank" rel="noopener">www.JoshTheSparky.com/sparkytube</a>
+    to come back anytime.
+  </p>
+
+  <hr class="divider">
+
+  <section class="block">
+    <h2>What to Expect</h2>
+
+    <div class="expect-grid">
+      <div class="expect-item"><span class="emoji">⚡</span>NEC Code questions</div>
+      <div class="expect-item"><span class="emoji">📖</span>Code breakdowns</div>
+      <div class="expect-item"><span class="emoji">🧠</span>Reasoning behind the answers</div>
+      <div class="expect-item"><span class="emoji">💬</span>Live discussion</div>
+      <div class="expect-item"><span class="emoji">❓</span>Questions from viewers</div>
+      <div class="expect-item"><span class="emoji">🛠️</span>Real-world electrical context</div>
+    </div>
+
+    <p class="goal-line">The goal isn't just to give you the answer — it's to understand why.</p>
+  </section>
+
+  <hr class="divider">
+
+  <section class="block">
+
+    <h2>
+      <span class="h2-left">
+        <span>📺 Program Guide</span>
+        <span class="count-chip" id="listCount"></span>
+      </span>
+      <button class="order-btn" id="orderBtn" type="button">Order: playlist</button>
+    </h2>
+
+    <div class="broadcast-list" id="videoList">
+      <p class="empty-note">Loading videos…</p>
+    </div>
+
+    <div class="more-link-row" id="moreRow" style="display:none;">
+      <button class="more-link" id="showMoreBtn" type="button">Show more videos</button>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://joshthesparky.com" target="_blank" rel="noopener">JoshTheSparky.com</a>
+    <a href="https://joshthesparky.com/sparkytube" target="_blank" rel="noopener">Videos</a>
+    <a href="https://joshthesparky.com/sparkytube/timeline" target="_blank" rel="noopener">Schedule</a>
+    <a href="https://necchat.com" target="_blank" rel="noopener">NECChat.com</a>
+  </div>
+  <div class="footer-note">Educational content only · Verify against your locally adopted NEC</div>
+</footer>
+
+<script>
+
+/* ============================================================
+   CONFIGURATION
+
+   Everything is driven by the YouTube playlist below. Add a video
+   to the playlist on YouTube and it shows up here on its own.
+
+   newestFirst : false = list in the same order as the playlist
+                 true  = reversed (use this if your newest videos
+                         are added at the bottom of the playlist)
+   ============================================================ */
+
+const CONFIG = {
+  playlistId: 'PLUh9sX-ZXHyU',
+  playlistName: 'BINGE STUDY',
+  refreshMs: 5 * 60 * 1000,   // how often to re-check the playlist
+  newestFirst: false,
+  pageSize: 12,
+  autoAdvance: true
+};
+
+const PLAYLIST_URL = 'https://www.youtube.com/playlist?list=' + CONFIG.playlistId;
+const TITLE_CACHE_KEY = 'jts_video_titles_v1';
+const ORDER_KEY = 'jts_video_order_v1';
+
+
+/* ============================================================
+   STATE
+   ============================================================ */
+
+let videos = [];                 // [{ id, pos }] in playlist order (pos is 1-based)
+let titles = loadTitleCache();   // { videoId: title }
+let newestFirst = loadOrderPref();
+let visibleCount = CONFIG.pageSize;
+
+let ytApiReady = false;
+let probePlayer = null;          // hidden player used only to read the playlist
+let probeTries = 0;
+let player = null;               // the visible player
+let playerReady = false;
+let loadedVideoId = null;
+let currentVideoId = null;
+let pendingVideoId = null;
+let skipStreak = 0;
+let listSignature = '';
+let ytApiTimeout = null;
+
+const titleQueue = [];
+let titleWorkers = 0;
+
+
+/* ============================================================
+   SMALL HELPERS
+   ============================================================ */
+
+function $(id){ return document.getElementById(id); }
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => (
+    { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]
+  ));
+}
+
+function padCh(n){ return n ? String(n).padStart(2,'0') : '--'; }
+
+function watchUrl(id){ return 'https://www.youtube.com/watch?v=' + id; }
+
+function titleFor(id){ return titles[id] || 'Loading title…'; }
+
+function loadTitleCache(){
+  try{ return JSON.parse(localStorage.getItem(TITLE_CACHE_KEY)) || {}; }
+  catch(e){ return {}; }
+}
+
+function saveTitleCache(){
+  try{ localStorage.setItem(TITLE_CACHE_KEY, JSON.stringify(titles)); }
+  catch(e){}
+}
+
+function loadOrderPref(){
+  try{
+    const v = localStorage.getItem(ORDER_KEY);
+    if(v === 'newest') return true;
+    if(v === 'playlist') return false;
+  }catch(e){}
+  return CONFIG.newestFirst;
+}
+
+function saveOrderPref(){
+  try{ localStorage.setItem(ORDER_KEY, newestFirst ? 'newest' : 'playlist'); }
+  catch(e){}
+}
+
+function orderedVideos(){
+  return newestFirst ? videos.slice().reverse() : videos.slice();
+}
+
+function findVideo(id){
+  return videos.find(v => v.id === id) || null;
+}
+
+
+/* ============================================================
+   VIDEO TITLES
+   The YouTube player API gives video IDs but not titles, so titles
+   come from YouTube's public oEmbed endpoint (with noembed.com as a
+   backup) and are remembered in this browser.
+   ============================================================ */
+
+async function fetchTitle(id){
+  const target = encodeURIComponent(watchUrl(id));
+  const endpoints = [
+    'https://www.youtube.com/oembed?format=json&url=' + target,
+    'https://noembed.com/embed?url=' + target
+  ];
+
+  for(const url of endpoints){
+    try{
+      const res = await fetch(url);
+      if(!res.ok) continue;
+      const data = await res.json();
+      if(data && data.title) return data.title;
+    }catch(e){}
+  }
+  return null;
+}
+
+function queueTitles(){
+  videos.forEach(v => {
+    if(!titles[v.id] && !titleQueue.includes(v.id)) titleQueue.push(v.id);
+  });
+  while(titleWorkers < 4 && titleQueue.length){
+    titleWorkers++;
+    runTitleWorker();
+  }
+}
+
+async function runTitleWorker(){
+  while(titleQueue.length){
+    const id = titleQueue.shift();
+    if(titles[id]) continue;
+
+    const t = await fetchTitle(id);
+    if(t){
+      titles[id] = t;
+      applyTitle(id);
+    }
+  }
+  titleWorkers--;
+  saveTitleCache();
+}
+
+function applyTitle(id){
+  document.querySelectorAll('[data-title-for="' + id + '"]').forEach(el => {
+    el.textContent = titles[id];
+  });
+  if(id === currentVideoId) renderHeroText();
+}
+
+
+/* ============================================================
+   LOAD THE YOUTUBE IFRAME API
+   ============================================================ */
+
+(function loadYouTubeApi(){
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  tag.onerror = useEmbedFallback;
+  document.head.appendChild(tag);
+
+  /* If the API never loads (blocked, offline), fall back to a plain playlist embed. */
+  ytApiTimeout = setTimeout(function(){
+    if(!ytApiReady) useEmbedFallback();
+  }, 9000);
+})();
+
+window.onYouTubeIframeAPIReady = function(){
+  ytApiReady = true;
+  clearTimeout(ytApiTimeout);
+
+  /* The off-screen probe div sits at the end of the page, so make sure it exists first. */
+  if(document.getElementById('probe')) createProbe();
+  else document.addEventListener('DOMContentLoaded', createProbe);
+};
+
+function useEmbedFallback(){
+  if(ytApiReady || player) return;
+
+  const host = $('playerFrame');
+  host.innerHTML =
+    '<iframe src="https://www.youtube.com/embed/videoseries?list=' + CONFIG.playlistId +
+    '" title="YouTube video player" frameborder="0" ' +
+    'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+    'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+
+  $('playerFallback').classList.remove('show');
+  $('broadcastTitle').textContent = CONFIG.playlistName;
+  $('broadcastSubtitle').textContent = 'Playlist player · the program guide needs the YouTube player API';
+  $('videoList').innerHTML =
+    '<p class="empty-note">The video list could not load. Use the player above, or ' +
+    '<a href="' + PLAYLIST_URL + '" target="_blank" rel="noopener" style="color:var(--copper-bright)">open the playlist on YouTube</a>.</p>';
+}
+
+
+/* ============================================================
+   PLAYLIST WATCHER
+   A tiny off-screen player cues the playlist, and getPlaylist()
+   returns every video ID in it. Re-cueing it on a timer is how the
+   page notices new uploads without a reload.
+   ============================================================ */
+
+function playerOrigin(){
+  return (location.protocol === 'http:' || location.protocol === 'https:')
+    ? { origin: location.origin }
+    : {};
+}
+
+function createProbe(){
+  const vars = Object.assign({
+    listType: 'playlist',
+    list: CONFIG.playlistId,
+    playsinline: 1
+  }, playerOrigin());
+
+  probePlayer = new YT.Player('probe', {
+    width: '200',
+    height: '112',
+    playerVars: vars,
+    events: {
+      onReady: function(){
+        try{ probePlayer.mute(); }catch(e){}
+        readProbe();
+      },
+      onStateChange: function(){
+        readProbe();
+      },
+      onError: function(){
+        if(!videos.length) showPlayerFallback("The playlist couldn't be loaded.");
+      }
+    }
+  });
+
+  setInterval(refreshPlaylist, CONFIG.refreshMs);
+}
+
+function readProbe(){
+  if(!probePlayer || typeof probePlayer.getPlaylist !== 'function') return;
+
+  let ids = null;
+  try{ ids = probePlayer.getPlaylist(); }catch(e){}
+
+  if(!ids || !ids.length){
+    /* The list isn't ready for a moment after cueing. Try again shortly. */
+    if(probeTries < 12){
+      probeTries++;
+      setTimeout(readProbe, 800);
+    }else if(!videos.length){
+      showPlayerFallback("The playlist couldn't be loaded.");
+    }
+    return;
+  }
+
+  probeTries = 0;
+  applyPlaylist(ids);
+}
+
+function refreshPlaylist(){
+  if(!probePlayer || typeof probePlayer.cuePlaylist !== 'function') return;
+  try{
+    probeTries = 0;
+    probePlayer.cuePlaylist({ listType: 'playlist', list: CONFIG.playlistId });
+    setTimeout(readProbe, 1200);
+  }catch(e){}
+}
+
+function applyPlaylist(ids){
+
+  const unique = [];
+  ids.forEach(id => { if(id && !unique.includes(id)) unique.push(id); });
+
+  const signature = unique.join(',');
+  if(signature === listSignature) return;
+  listSignature = signature;
+
+  videos = unique.map((id, i) => ({ id: id, pos: i + 1 }));
+
+  /* Keep whatever the viewer is watching; otherwise pick the first in the list. */
+  if(!currentVideoId || !findVideo(currentVideoId)){
+    const first = orderedVideos()[0];
+    if(first) selectVideo(first.id, { autoplay: false, scroll: false, tune: false });
+  }
+
+  renderList();
+  updateNav();
+  renderHeroText();
+  queueTitles();
+}
+
+
+/* ============================================================
+   THE VISIBLE PLAYER
+   One video at a time. The player is only touched when the
+   selected video actually changes, so list refreshes never
+   interrupt playback.
+   ============================================================ */
+
+function showPlayerFallback(message, url){
+  $('playerFallbackText').textContent = message;
+  $('playerFallbackBtn').href = url || PLAYLIST_URL;
+  $('playerFallback').classList.add('show');
+}
+
+function hidePlayerFallback(){
+  $('playerFallback').classList.remove('show');
+}
+
+function setPlayback(state){
+  const banner = $('statusBanner');
+  const statusText = $('statusText');
+  const gaugeValue = $('gaugeValue');
+  const gaugeRing = $('gaugeRing');
+  const led = $('powerLed');
+  const label = $('consoleStatusLabel');
+
+  if(state === 'playing'){
+    banner.className = 'status-banner is-playing';
+    statusText.textContent = 'Now Playing';
+    gaugeValue.textContent = 'Playing';
+    gaugeRing.setAttribute('stroke', 'var(--hazard)');
+    gaugeRing.setAttribute('stroke-dashoffset', '0');
+    led.className = 'power-led on';
+    label.textContent = 'Playing';
+  }else if(state === 'ended'){
+    banner.className = 'status-banner';
+    statusText.textContent = 'Finished';
+    gaugeValue.textContent = 'Finished';
+    gaugeRing.setAttribute('stroke', 'var(--text-dim)');
+    gaugeRing.setAttribute('stroke-dashoffset', '0');
+    led.className = 'power-led idle';
+    label.textContent = 'Standby';
+  }else{
+    banner.className = 'status-banner';
+    statusText.textContent = 'Ready';
+    gaugeValue.textContent = 'Ready';
+    gaugeRing.setAttribute('stroke', 'var(--text-dim)');
+    gaugeRing.setAttribute('stroke-dashoffset', '26.7');
+    led.className = 'power-led idle';
+    label.textContent = 'Standby';
+  }
+}
+
+function createPlayer(videoId, autoplay){
+
+  const vars = Object.assign({
+    rel: 0,
+    modestbranding: 1,
+    playsinline: 1,
+    controls: 1,
+    iv_load_policy: 3,
+    fs: 1,
+    autoplay: autoplay ? 1 : 0
+  }, playerOrigin());
+
+  loadedVideoId = videoId;
+
+  player = new YT.Player('playerFrame', {
+    videoId: videoId,
+    playerVars: vars,
+    events: {
+
+      onReady: function(){
+        playerReady = true;
+        hidePlayerFallback();
+
+        if(pendingVideoId && pendingVideoId !== loadedVideoId){
+          const id = pendingVideoId;
+          pendingVideoId = null;
+          loadedVideoId = id;
+          player.loadVideoById({ videoId: id });
+        }
+      },
+
+      onStateChange: function(e){
+        if(e.data === YT.PlayerState.PLAYING){
+          skipStreak = 0;
+          hidePlayerFallback();
+          setPlayback('playing');
+        }
+        else if(e.data === YT.PlayerState.PAUSED){
+          setPlayback('ready');
+        }
+        else if(e.data === YT.PlayerState.ENDED){
+          setPlayback('ended');
+          if(CONFIG.autoAdvance) goRelative(1, { autoplay: true });
+        }
+        else if(e.data === YT.PlayerState.CUED || e.data === YT.PlayerState.BUFFERING){
+          hidePlayerFallback();
+        }
+      },
+
+      onError: function(e){
+        handlePlayerError(e);
+      }
+
+    }
+  });
+}
+
+function handlePlayerError(e){
+  /* 2: bad ID · 100: removed/private · 101/150: embedding disabled */
+  const code = e && typeof e.data !== 'undefined' ? e.data : null;
+  console.warn('YouTube player error:', code);
+
+  let message = "This video isn't available in the embedded player.";
+  if(code === 100) message = 'This video is no longer available.';
+  if(code === 101 || code === 150) message = 'This video does not allow embedded playback.';
+
+  /* Private or removed videos in the playlist are skipped, but never in an endless loop. */
+  const list = orderedVideos();
+  const idx = list.findIndex(v => v.id === currentVideoId);
+  if(CONFIG.autoAdvance && skipStreak < 3 && idx >= 0 && idx < list.length - 1){
+    skipStreak++;
+    showPlayerFallback(message + ' Skipping to the next video…', watchUrl(currentVideoId));
+    setTimeout(function(){ goRelative(1, { autoplay: true }); }, 1800);
+    return;
+  }
+
+  showPlayerFallback(message, watchUrl(currentVideoId));
+}
+
+function selectVideo(id, opts){
+
+  opts = opts || {};
+  const autoplay = opts.autoplay !== false;
+
+  if(!id) return;
+
+  if(id === currentVideoId){
+    if(opts.scroll) $('playerWrap').scrollIntoView({ behavior:'smooth', block:'start' });
+    return;
+  }
+
+  const changed = currentVideoId !== null;
+  currentVideoId = id;
+
+  if(changed && opts.tune !== false) triggerTuning();
+
+  renderHeroText();
+  markActiveCard();
+  updateNav();
+
+  if(!ytApiReady) return;
+
+  if(!player){
+    createPlayer(id, autoplay);
+  }
+  else if(!playerReady){
+    pendingVideoId = id;
+  }
+  else if(id !== loadedVideoId){
+    hidePlayerFallback();
+    loadedVideoId = id;
+    if(autoplay) player.loadVideoById({ videoId: id });
+    else player.cueVideoById({ videoId: id });
+  }
+
+  if(opts.scroll !== false){
+    $('playerWrap').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+}
+
+function goRelative(step, opts){
+  const list = orderedVideos();
+  const idx = list.findIndex(v => v.id === currentVideoId);
+  const next = list[idx + step];
+  if(!next) return;
+  selectVideo(next.id, Object.assign({ scroll: false }, opts || {}));
+}
+
+function triggerTuning(){
+  const frame = $('tvScreenFrame');
+  if(!frame) return;
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+
+  frame.classList.remove('tuning');
+  void frame.offsetWidth;
+  frame.classList.add('tuning');
+}
+
+
+/* ============================================================
+   PAGE TEXT FOR THE SELECTED VIDEO
+   ============================================================ */
+
+function renderHeroText(){
+
+  const v = findVideo(currentVideoId);
+  if(!v) return;
+
+  $('channelReadout').textContent = padCh(v.pos);
+  $('broadcastTitle').textContent = titles[v.id] || 'Loading title…';
+  $('broadcastSubtitle').textContent = CONFIG.playlistName + ' · JoshTheSparky.com';
+  $('metaPosition').textContent = v.pos + ' of ' + videos.length;
+  $('metaPlaylist').href = PLAYLIST_URL;
+  $('metaPlaylist').textContent = CONFIG.playlistName + ' ↗';
+  $('watchBtn').href = watchUrl(v.id);
+
+  if(titles[v.id]) document.title = titles[v.id] + ' — JoshTheSparky.com';
+}
+
+function updateNav(){
+  const list = orderedVideos();
+  const idx = list.findIndex(v => v.id === currentVideoId);
+  $('prevBtn').disabled = idx <= 0;
+  $('nextBtn').disabled = idx < 0 || idx >= list.length - 1;
+}
+
+
+/* ============================================================
+   PROGRAM GUIDE
+   ============================================================ */
+
+function cardHtml(v){
+  return '' +
+    '<div class="channel-badge">' +
+      '<span class="ch-num">' + padCh(v.pos) + '</span>' +
+      '<span class="ch-tag">Ch</span>' +
+    '</div>' +
+
+    '<div class="broadcast-thumb">' +
+      '<img src="https://img.youtube.com/vi/' + v.id + '/mqdefault.jpg" alt="" loading="lazy">' +
+      '<span class="thumb-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>' +
+    '</div>' +
+
+    '<div class="broadcast-info">' +
+      '<p class="broadcast-title" data-title-for="' + v.id + '">' + esc(titleFor(v.id)) + '</p>' +
+      '<div class="broadcast-meta"><span class="broadcast-tag">Video ' + v.pos + '</span></div>' +
+    '</div>' +
+
+    '<a class="broadcast-openext" href="' + watchUrl(v.id) + '" target="_blank" rel="noopener" title="Open on YouTube">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>' +
+        '<polyline points="15 3 21 3 21 9"/>' +
+        '<line x1="10" y1="14" x2="21" y2="3"/>' +
+      '</svg>' +
+    '</a>';
+}
+
+function renderList(){
+
+  const container = $('videoList');
+  const list = orderedVideos();
+
+  $('listCount').textContent = list.length ? list.length + ' videos' : '';
+  $('orderBtn').textContent = newestFirst ? 'Order: reversed' : 'Order: playlist';
+
+  if(!list.length){
+    container.innerHTML = '<p class="empty-note">No videos found in this playlist yet.</p>';
+    $('moreRow').style.display = 'none';
+    return;
+  }
+
+  /* Always show enough cards to include the video that's playing. */
+  const activeIdx = list.findIndex(v => v.id === currentVideoId);
+  const shown = Math.min(list.length, Math.max(visibleCount, activeIdx + 1));
+
+  container.innerHTML = '';
+
+  list.slice(0, shown).forEach(v => {
+    const card = document.createElement('div');
+    card.className = 'broadcast-card';
+    card.dataset.videoId = v.id;
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.innerHTML = cardHtml(v);
+
+    card.addEventListener('click', function(e){
+      if(e.target.closest('.broadcast-openext')) return;
+      selectVideo(v.id, { autoplay: true, scroll: true });
+    });
+
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        selectVideo(v.id, { autoplay: true, scroll: true });
+      }
+    });
+
+    container.appendChild(card);
+  });
+
+  const more = $('moreRow');
+  if(shown < list.length){
+    more.style.display = 'flex';
+    $('showMoreBtn').textContent = 'Show more videos (' + (list.length - shown) + ' left)';
+  }else{
+    more.style.display = 'none';
+  }
+
+  markActiveCard();
+}
+
+function markActiveCard(){
+  document.querySelectorAll('.broadcast-card').forEach(c => {
+    c.classList.toggle('active', c.dataset.videoId === currentVideoId);
+  });
+}
+
+
+/* ============================================================
+   CONTROLS
+   ============================================================ */
+
+$('prevBtn').addEventListener('click', function(){ goRelative(-1, { autoplay: true }); });
+$('nextBtn').addEventListener('click', function(){ goRelative(1, { autoplay: true }); });
+
+$('showMoreBtn').addEventListener('click', function(){
+  visibleCount += CONFIG.pageSize;
+  renderList();
+});
+
+$('orderBtn').addEventListener('click', function(){
+  newestFirst = !newestFirst;
+  saveOrderPref();
+  renderList();
+  updateNav();
+});
+
+$('playerFallbackBtn').href = PLAYLIST_URL;
+$('metaPlaylist').href = PLAYLIST_URL;
+
+/* Check for new videos whenever the tab comes back into view. */
+document.addEventListener('visibilitychange', function(){
+  if(!document.hidden) refreshPlaylist();
+});
+
+</script>
+
+<!-- Off-screen player that only reads the playlist. Not display:none, because browsers may skip loading hidden frames. -->
+<div aria-hidden="true" style="position:fixed; left:-9999px; top:0; width:200px; height:112px; overflow:hidden; pointer-events:none;">
+  <div id="probe"></div>
+</div>
+
+</body>
+</html>

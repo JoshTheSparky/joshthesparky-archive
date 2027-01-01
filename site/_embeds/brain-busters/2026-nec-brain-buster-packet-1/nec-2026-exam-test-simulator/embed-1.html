@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 NEC Brain Busters | JoshTheSparky</title>
+<!--
+  EMBED: host this file on your site and drop it in with:
+  <iframe src="/path/JoshTheSparky-NEC-Brain-Busters.html" style="width:100%;border:0;min-height:700px" id="jts-quiz" title="2026 NEC Brain Busters"></iframe>
+  Optional auto-resize (paste on the parent page):
+  <script>addEventListener('message',function(e){if(e.data&&e.data.type==='jts-quiz-height'){document.getElementById('jts-quiz').style.height=e.data.height+'px'}})</script>
+-->
+<style>
+:root{
+  --bg:#000036; --panel:#06065e; --panel2:#0b0b7a; --line:#3a3aff;
+  --gold:#ffd400; --cyan:#00e5ff; --text:#f2f4ff; --muted:#9fa6e8;
+  --good:#39ff14; --bad:#ff5a5a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:Verdana,Tahoma,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+body{
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 3px);
+}
+.mono{font-family:"Courier New",Courier,monospace}
+#app{max-width:760px;margin:0 auto;padding:12px}
+.window{border:3px solid var(--gold);background:var(--panel);box-shadow:6px 6px 0 #00001a}
+.titlebar{background:linear-gradient(90deg,#1a1aff,#000036);color:var(--gold);padding:8px 12px;
+  font-family:"Courier New",Courier,monospace;font-weight:700;letter-spacing:1px;font-size:15px;
+  border-bottom:3px solid var(--gold);display:flex;justify-content:space-between;gap:8px}
+.titlebar span:last-child{color:var(--cyan);white-space:nowrap}
+.body{padding:14px}
+h1,h2{font-family:"Courier New",Courier,monospace;color:var(--gold);margin:0 0 8px;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:24px;text-align:center;text-shadow:3px 3px 0 #000}
+h2{font-size:18px}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.sub{color:var(--cyan);font-family:"Courier New",monospace;text-align:center;margin:0 0 14px}
+
+/* buttons */
+.btn{font-family:"Courier New",Courier,monospace;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:1px;
+  background:var(--gold);color:#000036;border:3px outset #fff27a;padding:10px 16px;min-height:46px;cursor:pointer;
+  touch-action:manipulation}
+.btn:hover{background:#ffe84d}
+.btn:active{border-style:inset;transform:translate(1px,1px)}
+.btn.alt{background:#1a1aff;color:#fff;border-color:#6d6dff}
+.btn.alt:hover{background:#3030ff}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.row.split{justify-content:space-between}
+.row.split .btn{flex:1 1 0;min-width:110px}
+
+/* progress */
+.prog{margin-bottom:12px}
+.prog-top{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:14px;color:var(--cyan);margin-bottom:4px}
+.bar{height:20px;background:#000020;border:2px solid var(--gold);padding:2px;display:flex;gap:2px}
+.seg{flex:1;background:#14145a}
+.seg.on{background:var(--gold)}
+.seg.good{background:var(--good)}
+.seg.bad{background:var(--bad)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:14px}
+.tile{font-family:"Courier New",monospace;font-weight:700;font-size:15px;padding:0;min-height:40px;
+  background:#14145a;color:var(--text);border:2px solid var(--line);cursor:pointer;touch-action:manipulation}
+.tile.ans{background:#2a2ad0;border-color:var(--cyan)}
+.tile.cur{outline:3px solid var(--gold);outline-offset:1px;color:var(--gold)}
+.tile.good{background:#0d5a0d;border-color:var(--good)}
+.tile.bad{background:#6a0f0f;border-color:var(--bad)}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(5,1fr)}.tile{min-height:44px}}
+
+/* question */
+.qlabel{font-family:"Courier New",monospace;color:var(--gold);font-weight:700;font-size:15px;letter-spacing:1px;margin-bottom:6px}
+.qtext{font-size:17px;margin:0 0 14px;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:#0f0f8f;color:var(--text);border:3px outset #5a5aff;padding:11px 12px;font:inherit;font-size:16px;
+  cursor:pointer;min-height:52px;touch-action:manipulation}
+.opt:hover{background:#1c1cb8}
+.opt .ltr{flex:0 0 32px;height:32px;display:flex;align-items:center;justify-content:center;
+  background:var(--gold);color:#000036;font-family:"Courier New",monospace;font-weight:700;font-size:17px}
+.opt.sel{background:#2a2ad0;border:3px solid var(--gold)}
+.opt.sel .ltr{background:var(--cyan)}
+.opt.locked{cursor:default}
+.opt.right{background:#0d5a0d;border:3px solid var(--good)}
+.opt.wrong{background:#6a0f0f;border:3px solid var(--bad)}
+.hint{margin-top:12px;border:2px dashed var(--cyan);padding:10px 12px;color:var(--cyan);background:#00002a}
+.explain{margin-top:14px;border:3px solid var(--gold);background:#00002a;padding:12px}
+.explain b.k{color:var(--gold);font-family:"Courier New",monospace;letter-spacing:1px}
+.verdict{font-family:"Courier New",monospace;font-weight:700;font-size:18px;margin-bottom:6px}
+.verdict.good{color:var(--good)}.verdict.bad{color:var(--bad)}
+.warn{margin-top:12px;border:3px solid var(--bad);background:#2a0000;padding:10px 12px}
+
+/* results */
+.score{font-family:"Courier New",monospace;font-size:56px;font-weight:700;color:var(--gold);text-align:center;text-shadow:4px 4px 0 #000;line-height:1.1}
+.rating{text-align:center;color:var(--cyan);font-family:"Courier New",monospace;font-size:18px;margin:6px 0 14px}
+.footer{text-align:center;color:var(--gold);font-family:"Courier New",monospace;margin:14px 0 6px;letter-spacing:1px;font-size:14px}
+.footer small{color:var(--muted);display:block}
+
+#printSheet{display:none}
+@media print{
+  body{background:#fff;color:#000;background-image:none}
+  #app{display:none}
+  #printSheet{display:block;font-family:Arial,sans-serif;padding:0 8px}
+  #printSheet h1{color:#000;text-shadow:none;font-size:20px;text-align:left}
+  #printSheet .pq{margin:0 0 14px;page-break-inside:avoid}
+  #printSheet .po{margin-left:18px}
+  #printSheet .line{display:inline-block;width:80px;border-bottom:1px solid #000}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="printSheet"></div>
+
+<script>
+(function(){
+"use strict";
+
+var QUESTIONS = [
+ {
+  q:"A 5 HP, 230-volt, single-phase motor is rated for continuous duty and has a service factor of 1.15. The motor nameplate indicates a full-load current of 22 amperes.\n\nThe branch-circuit conductors are copper THHN, and the terminals are rated 75°C.\n\nWhat are the minimum branch-circuit conductor size and the maximum initial overload setting permitted under 430.32(A)(1)?",
+  o:["#12 AWG Cu THHN and 25.3 A","#10 AWG Cu THHN and 27.5 A","#10 AWG Cu THHN and 35 A","#8 AWG Cu THHN and 27.5 A"],
+  a:1,
+  hint:"Don't use the motor nameplate current alone to size the branch-circuit conductors.",
+  ex:"Branch-circuit conductors are sized from the FLC in Table 430.248, not the nameplate. A 5 HP, 230 V single-phase motor is 28 A. Conductors = 28 A x 125% = 35 A, which is #10 AWG Cu at 75°C (35 A). The overload uses the nameplate: with a service factor of 1.15 or more, 22 A x 125% = 27.5 A.",
+  ref:"430.6(A)(1), Table 430.248, 430.22, 430.32(A)(1)"
+ },
+ {
+  q:"How many #12 AWG THHN conductors are permitted in a 4\" x 4\" metal box that is 1½ inches deep, with no devices, no internal clamps, and no equipment grounding conductors?",
+  o:["8","9","10","11"],
+  a:1,
+  hint:"Determine the box volume first, then apply the conductor volume allowance for #12 AWG conductors.",
+  ex:"Table 314.16(A) gives a 4 x 1½ in. square box a volume of 21.0 cu in. Each #12 AWG conductor requires 2.25 cu in. (Table 314.16(B)). 21.0 / 2.25 = 9.33, so round down: 9 conductors.",
+  ref:"314.16(A), Table 314.16(A), Table 314.16(B)"
+ },
+ {
+  q:"According to the NEC, what is the maximum trade size permitted for Intermediate Metal Conduit (IMC)?",
+  o:["Trade Size 4","Trade Size 5","Trade Size 6","Trade Size 8"],
+  a:0,
+  hint:"Look at the NEC article and table covering IMC dimensions and permitted trade sizes.",
+  ex:"Article 342 covers IMC. It may not be smaller than trade size ½ (metric designator 16) or larger than trade size 4 (metric designator 103).",
+  ref:"Article 342, 342.20"
+ },
+ {
+  q:"A feeder supplies the following two motor-operated loads:\n\n30 A air compressor\n24 A dust collector\n\nThe equipment is listed and designed so only one load can operate at a time.\n\nAccording to the 2026 NEC, what is the minimum calculated load for this feeder?",
+  o:["30 A","37.5 A","54 A","67.5 A"],
+  a:0,
+  hint:"Consider whether both loads must be included simultaneously when the equipment is designed so they cannot operate at the same time.",
+  ex:"Noncoincident loads: where it is unlikely that two or more loads will be in use at the same time, only the largest one needs to be included in the calculation. Here the 30 A compressor is the larger of the two, so the calculated load is 30 A.",
+  ref:"220.60 (noncoincident loads)"
+ },
+ {
+  q:"A living room wall is 14 ft long, unbroken by doorways, fireplaces, or similar openings.\n\nAccording to NEC 210.52(A)(1), what is the minimum number of receptacle outlets required on this wall?",
+  o:["2","3","4","5"],
+  a:0,
+  hint:"Apply the receptacle spacing rule based on the wall's length.",
+  ex:"The 12-ft rule: receptacles must be placed so no point along the floor line is more than 6 ft from a receptacle. Each receptacle covers 12 ft of wall, so a 14 ft wall needs a minimum of 2 properly spaced receptacles (for example, one within 6 ft of each end and no more than 12 ft apart).",
+  ref:"210.52(A)(1), 210.52(A)(2)"
+ },
+ {
+  q:"A 120/240V, single-phase dwelling service is installed using a 200A panelboard. The grounding electrode system consists of two 8-ft ground rods driven 6 ft apart. A grounding electrode conductor is run from the service equipment to the first rod and then to the second rod.\n\nThe measured resistance of the first rod to earth is 38 ohms.\n\nAccording to NEC 250.53(A)(2) and 250.53(A)(3), what is required for this grounding electrode system?",
+  o:["No additional action is required because two rods are already installed.","A supplemental grounding electrode is required because resistance exceeds 25 ohms.","The system must be reconfigured because ground rods cannot be used in pairs.","The grounding electrode conductor must be increased in size to reduce resistance."],
+  a:0,
+  hint:"Pay close attention to the exception involving a single rod's resistance to earth.",
+  ex:"A single rod that does not measure 25 ohms or less must be supplemented by an additional electrode. The 38-ohm first rod fails that test on its own, but the second rod is the supplemental electrode, and it is spaced at least 6 ft away. The requirement is already met, so no additional action is needed. Conductor size does not change earth resistance.",
+  ref:"250.53(A)(2), 250.53(A)(3)"
+ },
+ {
+  q:"Commercial Kitchen Demand Factors\n\nA restaurant feeder supplies the following kitchen equipment:\n\nElectric range\nDeep fryer\nIce machine\nDishwasher\n\nAccording to NEC 2026 Article 120.56, which statement correctly describes the equipment that may be included when applying the commercial kitchen equipment demand factors?",
+  o:["Only electric cooking appliances qualify.","Only cooking appliances and dishwashers qualify.","Qualifying commercial cooking equipment, dishwasher booster heaters, water heaters, instantaneous water heaters, and other qualifying kitchen equipment may be included.","All equipment located anywhere in the restaurant automatically qualifies."],
+  a:2,
+  hint:"Pay close attention to the phrase \"other kitchen equipment\" and the requirements in 120.56.",
+  ex:"The commercial kitchen demand factors are not limited to cooking appliances. They apply to qualifying commercial electric cooking equipment, dishwasher booster heaters, water heaters, and other qualifying kitchen equipment. Equipment elsewhere in the restaurant does not automatically qualify.",
+  ref:"120.56 (2026 NEC)"
+ },
+ {
+  q:"A restaurant has the following kitchen equipment connected to a feeder:\n\nElectric Range = 12 kW\nDeep Fryer = 8 kW\nGriddle = 10 kW\nConvection Oven = 15 kW\n\nUsing the applicable NEC demand factors for commercial kitchen equipment, what is the calculated demand load?",
+  o:["33.75 kW","36.00 kW","40.50 kW","45.00 kW"],
+  a:1,
+  hint:"Don't simply add the nameplate ratings. Identify and apply the applicable demand factor.",
+  ex:"Connected load: 12 + 8 + 10 + 15 = 45 kW. With 4 units of equipment, the kitchen equipment demand factor is 80%. 45 kW x 0.80 = 36.00 kW. (The result may not be less than the sum of the two largest pieces: 15 + 12 = 27 kW.)",
+  ref:"120.56 / commercial kitchen equipment demand table"
+ },
+ {
+  q:"A dwelling unit contains 4 household electric ranges, each rated at 14 kW.\n\nUsing NEC Table 220.55 and the applicable notes, what is the calculated demand load?",
+  o:["17 kW","18.7 kW","20 kW","22 kW"],
+  a:1,
+  hint:"Start with the number of appliances and their individual ratings, then apply the applicable Table 220.55 demand factor and notes.",
+  ex:"Column C for 4 ranges gives 17 kW. Note 1: for ranges of equal rating over 12 kW and not over 27 kW, increase Column C by 5% for each kW (or major fraction) the rating exceeds 12 kW. 14 kW exceeds 12 kW by 2, so the increase is 10%. 17 kW x 1.10 = 18.7 kW.",
+  ref:"Table 220.55, Column C, Note 1"
+ },
+ {
+  q:"A single-family dwelling has 2,400 square feet of floor area, calculated from the outside dimensions and excluding open porches, garages, and unfinished spaces.\n\nAccording to the 2026 NEC, at what VA per square foot is the general lighting load calculated for:\n\n1) determining the minimum number of branch circuits required, and\n2) performing the standard feeder/service load calculation?",
+  o:["2 VA/ft² for both","3 VA/ft² for both","2 VA/ft² for branch circuits / 3 VA/ft² for feeder/service","3 VA/ft² for branch circuits / 2 VA/ft² for feeder/service"],
+  a:1,
+  hint:"The NEC uses different values for these two purposes. Pay close attention to which calculation you're performing and which table or section applies.",
+  ex:"Dwelling units use 3 VA/ft² in Table 220.12 for the general lighting load, and that same load is used to determine the number of branch circuits (210.11(A)) and in the standard feeder/service calculation. 2,400 ft² x 3 VA = 7,200 VA.",
+  ref:"Table 220.12, 210.11(A), 220.40-220.42"
+ }
+];
+
+var N = QUESTIONS.length, LTR = ["A","B","C","D","E"];
+var KEY = "jts_nec_bb_2026_v1";
+var app = document.getElementById("app");
+var S = {view:"start", cur:0, ans:[], submitted:false, hints:{}, warn:false};
+for (var i=0;i<N;i++) S.ans.push(null);
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({view:S.view,cur:S.cur,ans:S.ans,submitted:S.submitted})); }catch(e){} }
+function load(){
+  try{
+    var d = JSON.parse(localStorage.getItem(KEY)||"null");
+    if(d && d.ans && d.ans.length===N){ S.ans=d.ans; S.cur=d.cur||0; S.submitted=!!d.submitted; S.view=d.view||"start"; }
+  }catch(e){}
+}
+function resize(){
+  try{ parent.postMessage({type:"jts-quiz-height", height:document.documentElement.scrollHeight},"*"); }catch(e){}
+}
+function answered(){ var c=0; S.ans.forEach(function(a){ if(a!==null) c++; }); return c; }
+function score(){ var c=0; S.ans.forEach(function(a,i){ if(a===QUESTIONS[i].a) c++; }); return c; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function frame(title, right, inner){
+  return '<div class="window"><div class="titlebar"><span>&#9889; '+title+' &#9889;</span><span>'+right+'</span></div><div class="body">'+inner+'</div></div>'+
+    '<div class="footer">&#9889; ALWAYS LEARNING. &#9889;<small>JoshTheSparky.com &middot; Based on the 2026 NEC</small></div>';
+}
+function progress(){
+  var h='<div class="prog"><div class="prog-top"><span>ANSWERED: '+answered()+'/'+N+'</span><span>'+(S.submitted?'REVIEW MODE':'EXAM MODE')+'</span></div><div class="bar">';
+  for(var i=0;i<N;i++){
+    var c="seg";
+    if(S.submitted){ c += (S.ans[i]===QUESTIONS[i].a)?" good":" bad"; }
+    else if(S.ans[i]!==null){ c+=" on"; }
+    h+='<div class="'+c+'"></div>';
+  }
+  return h+'</div></div>';
+}
+function tiles(){
+  var h='<div class="tiles">';
+  for(var i=0;i<N;i++){
+    var c="tile";
+    if(S.submitted) c += (S.ans[i]===QUESTIONS[i].a)?" good":" bad";
+    else if(S.ans[i]!==null) c+=" ans";
+    if(i===S.cur && S.view==="quiz") c+=" cur";
+    h+='<button class="'+c+'" data-go="'+i+'" aria-label="Question '+(i+1)+'">'+(i+1)+'</button>';
+  }
+  return h+'</div>';
+}
+
+function renderStart(){
+  var resume = answered()>0 && !S.submitted;
+  var inner =
+   '<h1>2026 NEC<br>Brain Busters</h1>'+
+   '<p class="sub">10 QUESTIONS &middot; OPEN-BOOK STYLE &middot; 2026 NEC</p>'+
+   '<p>Ready to test yourself? Work through all 10 questions before checking the Explanation Key.</p>'+
+   '<p>Pick the answer you believe is correct. Use the hint if you need it, but try to solve the problem yourself first.</p>'+
+   '<p class="muted">Tap the numbered boxes to jump between questions. You can change answers any time before you submit.</p>'+
+   '<div class="row">'+
+   '<button class="btn" data-act="start">'+(resume?'&#9654; RESUME EXAM':(S.submitted?'&#9654; VIEW RESULTS':'&#9654; START EXAM'))+'</button>'+
+   (resume||S.submitted?'<button class="btn ghost" data-act="reset">RESTART</button>':'')+
+   '<button class="btn alt" data-act="print">&#128424; STUDY SHEET</button>'+
+   '</div>';
+  app.innerHTML = frame("NEC BRAIN BUSTERS","v2026",inner);
+}
+
+function renderQuiz(){
+  var q = QUESTIONS[S.cur], sel = S.ans[S.cur], i;
+  var inner = progress()+tiles();
+  inner += '<div class="qlabel">&#9889; BRAIN BUSTER #'+(S.cur+1)+' OF '+N+' &#9889;</div>';
+  inner += '<p class="qtext">'+esc(q.q)+'</p><div class="opts">';
+  for(i=0;i<q.o.length;i++){
+    var c="opt";
+    if(S.submitted){
+      c+=" locked";
+      if(i===q.a) c+=" right";
+      else if(i===sel) c+=" wrong";
+    } else if(sel===i) c+=" sel";
+    inner += '<button class="'+c+'" data-pick="'+i+'"'+(S.submitted?' disabled':'')+'><span class="ltr">'+LTR[i]+'</span><span>'+esc(q.o[i])+'</span></button>';
+  }
+  inner += '</div>';
+
+  if(!S.submitted){
+    inner += '<div class="row" style="justify-content:flex-start"><button class="btn ghost" data-act="hint">&#128161; '+(S.hints[S.cur]?'HIDE':'SHOW')+' HINT</button></div>';
+    if(S.hints[S.cur]) inner += '<div class="hint">&#128161; '+esc(q.hint)+'</div>';
+  } else {
+    var ok = sel===q.a;
+    inner += '<div class="explain"><div class="verdict '+(ok?'good':'bad')+'">'+
+      (ok?'&#10004; CORRECT':(sel===null?'&#10008; NOT ANSWERED':'&#10008; INCORRECT'))+
+      ' &mdash; ANSWER: '+LTR[q.a]+'</div>'+
+      '<p style="margin:0 0 8px">'+esc(q.ex)+'</p>'+
+      '<p class="muted mono" style="margin:0"><b class="k">NEC REF:</b> '+esc(q.ref)+'</p></div>';
+  }
+
+  if(S.warn && !S.submitted){
+    var un = N-answered();
+    inner += '<div class="warn"><b>'+un+' question'+(un===1?'':'s')+' unanswered.</b> Unanswered questions count as incorrect.'+
+      '<div class="row" style="justify-content:flex-start"><button class="btn alt" data-act="firstun">GO TO FIRST UNANSWERED</button><button class="btn" data-act="forcesubmit">SUBMIT ANYWAY</button></div></div>';
+  }
+
+  inner += '<div class="row split">'+
+    '<button class="btn alt" data-act="prev"'+(S.cur===0?' disabled':'')+'>&#9664; PREV</button>';
+  if(S.cur<N-1) inner += '<button class="btn" data-act="next">NEXT &#9654;</button>';
+  else if(S.submitted) inner += '<button class="btn" data-act="results">RESULTS &#9654;</button>';
+  else inner += '<button class="btn" data-act="submit">SUBMIT &#9654;</button>';
+  inner += '</div>';
+
+  if(!S.submitted && S.cur<N-1 && answered()===N){
+    inner += '<div class="row"><button class="btn" data-act="submit">&#10004; SUBMIT ALL ANSWERS</button></div>';
+  }
+  if(S.submitted){
+    inner += '<div class="row"><button class="btn ghost" data-act="results">BACK TO SCORE</button></div>';
+  }
+  app.innerHTML = frame("BRAIN BUSTER", (S.cur+1)+"/"+N, inner);
+}
+
+function renderResults(){
+  var sc = score(), pct = Math.round(sc/N*100), msg;
+  if(pct===100) msg="MASTER ELECTRICIAN STATUS!";
+  else if(pct>=80) msg="SOLID WORK, JOURNEYMAN!";
+  else if(pct>=70) msg="PASSING. KEEP STUDYING!";
+  else msg="HIT THE CODE BOOK AND TRY AGAIN!";
+  var inner = '<h2 class="center">EXAM COMPLETE</h2><div class="score">'+sc+' / '+N+'</div>'+
+    '<div class="rating">'+pct+'% &mdash; '+msg+'</div>'+
+    progress()+
+    '<p class="muted center">Tap a number to review that question and its explanation.</p>'+tiles()+
+    '<div class="row"><button class="btn" data-act="review">&#128270; EXPLANATION KEY</button>'+
+    '<button class="btn alt" data-act="retake">&#8635; RETAKE</button>'+
+    '<button class="btn alt" data-act="print">&#128424; PRINT</button></div>';
+  app.innerHTML = frame("YOUR RESULTS","FINAL",inner);
+}
+
+function render(){
+  if(S.view==="start") renderStart();
+  else if(S.view==="results") renderResults();
+  else renderQuiz();
+  save();
+  resize();
+}
+
+function buildPrint(){
+  var h='<h1>2026 NEC Brain Busters &mdash; JoshTheSparky.com</h1><p>Name: ________________________ &nbsp; Date: ____________ &nbsp; Score: ______ / '+N+'</p>';
+  QUESTIONS.forEach(function(q,i){
+    h+='<div class="pq"><b>#'+(i+1)+'.</b> '+esc(q.q).replace(/\n/g,'<br>');
+    q.o.forEach(function(o,j){ h+='<div class="po">'+LTR[j]+'. '+esc(o)+'</div>'; });
+    h+='<div class="po">My answer: <span class="line"></span></div></div>';
+  });
+  h+='<p style="page-break-before:always"><b>ANSWER KEY</b></p>';
+  QUESTIONS.forEach(function(q,i){
+    h+='<div class="pq"><b>#'+(i+1)+': '+LTR[q.a]+'</b> &mdash; '+esc(q.ex)+' <i>('+esc(q.ref)+')</i></div>';
+  });
+  document.getElementById("printSheet").innerHTML=h;
+}
+
+app.addEventListener("click", function(e){
+  var t = e.target.closest("button"); if(!t) return;
+  if(t.hasAttribute("data-go")){
+    S.cur = +t.getAttribute("data-go"); S.view="quiz"; S.warn=false; render(); return;
+  }
+  if(t.hasAttribute("data-pick")){
+    if(S.submitted) return;
+    S.ans[S.cur] = +t.getAttribute("data-pick"); S.warn=false; render(); return;
+  }
+  var a = t.getAttribute("data-act"); if(!a) return;
+  switch(a){
+    case "start":
+      if(S.submitted){ S.view="results"; }
+      else { S.view="quiz"; }
+      break;
+    case "reset": case "retake":
+      S.ans=[]; for(var i=0;i<N;i++) S.ans.push(null);
+      S.cur=0; S.submitted=false; S.hints={}; S.warn=false; S.view="quiz"; break;
+    case "print": buildPrint(); window.print(); return;
+    case "hint": S.hints[S.cur]=!S.hints[S.cur]; break;
+    case "prev": if(S.cur>0) S.cur--; S.warn=false; break;
+    case "next": if(S.cur<N-1) S.cur++; S.warn=false; break;
+    case "submit":
+      if(answered()<N){ S.warn=true; } else { S.submitted=true; S.view="results"; S.warn=false; }
+      break;
+    case "forcesubmit": S.submitted=true; S.view="results"; S.warn=false; break;
+    case "firstun":
+      for(var k=0;k<N;k++){ if(S.ans[k]===null){ S.cur=k; break; } }
+      S.warn=false; break;
+    case "review": S.cur=0; S.view="quiz"; break;
+    case "results": S.view="results"; break;
+  }
+  render();
+  try{ window.scrollTo(0,0); parent.postMessage({type:"jts-quiz-scrolltop"},"*"); }catch(e2){}
+});
+
+window.addEventListener("resize", resize);
+load();
+if(S.view==="quiz" && S.submitted) S.view="results";
+render();
+})();
+</script>
+</body>
+</html>

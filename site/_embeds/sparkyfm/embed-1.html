@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SparkyFM</title>
+<style>
+:root{
+  --bg:#000036;      /* main JoshTheSparky navy */
+  --bg2:#05054f;     /* panels */
+  --bg3:#0c0c75;     /* raised / hover */
+  --line:#2b2bb8;    /* borders */
+  --hi:#6a6aff;      /* bevel highlight */
+  --text:#e9ecff;
+  --dim:#8f96dc;
+  --accent:#ffcc00;  /* spark yellow */
+  --ok:#3dff7a;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:13px/1.35 Tahoma,Verdana,"Segoe UI",Arial,sans-serif;overflow:hidden}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+#app{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;height:100vh;height:100dvh;max-width:1400px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+
+/* title bar */
+.titlebar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(#10109a,#000036);border-bottom:2px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:20px;letter-spacing:.5px}
+.logo svg{width:26px;height:26px;filter:drop-shadow(0 0 4px var(--accent))}
+.logo b{color:var(--accent)}
+.tag{color:var(--dim);font-size:11px;margin-left:4px}
+.conn{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dim)}
+.led{width:9px;height:9px;border-radius:50%;background:#777;box-shadow:0 0 0 1px #000 inset}
+.led.on{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.led.warn{background:var(--accent);box-shadow:0 0 6px var(--accent)}
+
+/* tabs */
+.tabs{display:flex;gap:2px;padding:6px 8px 0;background:var(--bg2);border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{padding:6px 16px;background:linear-gradient(#14148f,#08085f);border:1px solid var(--line);border-bottom:none;border-radius:5px 5px 0 0;cursor:pointer;color:var(--dim);white-space:nowrap}
+.tab.on{background:var(--bg);color:#fff;border-top:2px solid var(--accent);font-weight:bold}
+
+/* main */
+main{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:0}
+.side{background:var(--bg2);border-right:1px solid var(--line);padding:10px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.box{border:1px solid var(--line);background:var(--bg);padding:8px;border-radius:3px}
+.box h4{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--accent)}
+.cover{display:none;width:100%;aspect-ratio:1;object-fit:cover;background:#000020;border:1px solid var(--line);display:block}
+.np-title{font-weight:bold;margin-top:6px;word-break:break-word}
+.np-sub{color:var(--dim);font-size:11px;margin-top:2px}
+label.f{display:block;font-size:11px;color:var(--dim);margin:6px 0 2px}
+select,input[type=search]{width:100%;background:#00002a;border:1px solid var(--line);border-top-color:#000;border-left-color:#000;padding:5px 6px;border-radius:2px}
+.btn{background:linear-gradient(#1d1db0,#0a0a62);border:1px solid #3b3bd0;border-top-color:var(--hi);color:#fff;padding:5px 12px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:linear-gradient(#2a2ad0,#10109a)}
+.btn:active{background:#05053f;border-top-color:#3b3bd0}
+.btn.gold{background:linear-gradient(#ffe45c,#d9a800);color:#000036;border-color:#a37f00;font-weight:bold}
+
+.content{display:flex;flex-direction:column;min-height:0}
+.toolbar{display:flex;gap:6px;padding:8px;background:var(--bg2);border-bottom:1px solid var(--line);align-items:center}
+.toolbar input{flex:1}
+.count{color:var(--dim);font-size:11px;white-space:nowrap}
+.scroll{flex:1;min-height:0;overflow:auto}
+.panel{padding:16px;max-width:760px}
+.panel h2{margin-top:0;color:var(--accent)}
+.panel li{margin:6px 0}
+
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;background:linear-gradient(#17179f,#08085f);border:1px solid var(--line);padding:5px 8px;text-align:left;font-weight:bold;cursor:pointer;user-select:none;white-space:nowrap;z-index:1}
+th.on::after{content:attr(data-arrow);color:var(--accent);margin-left:4px}
+td{padding:6px 8px;border-bottom:1px solid #0d0d6a;vertical-align:middle}
+tbody tr:nth-child(even){background:#02023f}
+tbody tr:hover{background:var(--bg3)}
+tbody tr.playing{background:#1c1c00;box-shadow:inset 3px 0 0 var(--accent)}
+tbody tr.playing .t{color:var(--accent)}
+.t{cursor:pointer;word-break:break-word}
+.num{white-space:nowrap;text-align:right;color:var(--dim)}
+.star{cursor:pointer;color:#4a4aa8;font-size:16px;background:none;border:none;padding:2px 4px}
+.star.on{color:var(--accent)}
+.bars{display:inline-flex;gap:1px;align-items:flex-end;height:12px}
+.bars i{width:3px;background:#2d2d8a;display:block}
+.bars i.f{background:var(--ok)}
+.act{color:var(--accent);text-decoration:none;font-size:15px;padding:2px 4px}
+.pl{background:none;border:none;color:var(--ok);cursor:pointer;font-size:15px;padding:2px 6px 2px 0}
+.empty{padding:24px;color:var(--dim)}
+.banner{background:#3a2e00;color:var(--accent);border-bottom:1px solid #7a6000;padding:5px 10px;font-size:11px}
+
+/* player */
+.player{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:8px 12px;background:linear-gradient(#0e0e86,#000036);border-top:2px solid var(--line)}
+.ctrls{display:flex;gap:4px;align-items:center}
+.ctrls .btn{padding:5px 9px;min-width:36px}
+.ctrls .play{min-width:48px;font-weight:bold}
+.mid{min-width:0}
+.ticker{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:bold}
+.seekrow{display:flex;gap:8px;align-items:center;margin-top:3px;font-size:11px;color:var(--dim)}
+input[type=range]{accent-color:var(--accent);flex:1;min-width:0;margin:0}
+.right{display:flex;gap:8px;align-items:center}
+.right input[type=range]{width:80px;flex:none}
+.status{display:flex;gap:12px;padding:3px 10px;background:#00001c;border-top:1px solid var(--line);font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden}
+.status span:last-child{margin-left:auto}
+
+/* compact mode (radio-podcast-and-audio page) */
+.compact main{grid-template-columns:1fr}
+.compact .side,.compact .tabs{display:none}
+.compact .titlebar{padding:6px 10px}
+.compact .logo{font-size:17px}
+
+/* mobile */
+@media (max-width:760px){
+  main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  main{grid-template-rows:minmax(0,1fr)}
+  .side{display:none}
+  .c-q,.c-ep,.c-date{display:none}
+  .tag{display:none}
+  td{padding:10px 6px}
+  .player{grid-template-columns:1fr;gap:6px}
+  .ctrls{justify-content:center}
+  .right{justify-content:center}
+  .status span:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="titlebar">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffcc00" d="M13.5 1 4 14h6l-1.5 9L20 9.5h-6.5z"/></svg>
+      <span>Sparky<b>FM</b></span><span class="tag">radio &amp; podcast network</span>
+    </div>
+    <div class="conn"><span class="led" id="led"></span><span id="connTxt">Connecting…</span></div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <div class="tab on" data-v="search">Search</div>
+    <div class="tab" data-v="library">Library <span id="savedN"></span></div>
+    <div class="tab" data-v="links">Links</div>
+    <div class="tab" data-v="about">About</div>
+  </nav>
+
+  <main>
+    <aside class="side">
+      <div class="box np-box">
+        <h4>Now Playing</h4>
+        <img class="cover" id="cover" alt="" onload="this.style.display='block'" onerror="this.style.display='none'">
+        <div class="np-title" id="npTitle">Nothing playing</div>
+        <div class="np-sub" id="npSub">Double-click an episode</div>
+      </div>
+      <div class="box">
+        <h4>Filter</h4>
+        <label class="f" for="season">Season</label>
+        <select id="season"><option value="">All seasons</option></select>
+        <label class="f" for="sort">Sort by</label>
+        <select id="sort">
+          <option value="date:-1">Newest first</option>
+          <option value="date:1">Oldest first</option>
+          <option value="ep:-1">Episode # (high-low)</option>
+          <option value="ep:1">Episode # (low-high)</option>
+          <option value="dur:-1">Longest first</option>
+          <option value="dur:1">Shortest first</option>
+          <option value="title:1">Title A-Z</option>
+        </select>
+      </div>
+      <div class="box stat-box">
+        <h4>Network</h4>
+        <div id="stats" class="np-sub">—</div>
+        <p style="margin:8px 0 0"><button class="btn" id="copyFeed">Copy RSS feed</button></p>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div id="banner" class="banner" hidden></div>
+      <div class="toolbar" id="toolbar">
+        <input type="search" id="q" placeholder="Search episodes…" autocomplete="off">
+        <button class="btn gold" id="goSearch">Search</button>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="scroll" id="scroll">
+        <table id="tbl">
+          <thead><tr>
+            <th style="width:30px"></th>
+            <th data-k="title">Title</th>
+            <th data-k="q" class="c-q">Quality</th>
+            <th data-k="ep" class="c-ep">Ep</th>
+            <th data-k="dur">Length</th>
+            <th data-k="date" class="c-date">Date</th>
+            <th style="width:30px"></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="empty" class="empty" hidden></div>
+        <div id="panel" class="panel" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="player">
+    <div class="ctrls">
+      <button class="btn" id="prev" title="Previous">|◀</button>
+      <button class="btn" id="back" title="Back 15s">-15</button>
+      <button class="btn gold play" id="play" title="Play / pause">▶</button>
+      <button class="btn" id="fwd" title="Forward 30s">+30</button>
+      <button class="btn" id="next" title="Next">▶|</button>
+    </div>
+    <div class="mid">
+      <div class="ticker" id="ticker">SparkyFM — pick an episode to start</div>
+      <div class="seekrow"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0"><span id="dur">0:00</span></div>
+    </div>
+    <div class="right">
+      <button class="btn" id="speed" title="Playback speed">1x</button>
+      <span title="Volume">🔊</span><input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume">
+    </div>
+  </div>
+  <div class="status"><span id="stLeft">Ready</span><span id="stMid"></span><span id="stRight">SparkyFM v1.0</span></div>
+</div>
+
+<script>
+/* ============ CONFIG — edit these ============ */
+const MODE = "compact";   // "full" for /SparkyFM, "compact" for /radio-podcast-and-audio
+const CONFIG = {
+  feed: "https://media.rss.com/joshthesparky/feed.xml",
+  showPage: "https://rss.com/podcasts/joshthesparky/",
+  fullPageUrl: "https://www.joshthesparky.com/SparkyFM",
+  compactLimit: 8
+};
+const LINKS = [
+  ["Main site & study hub","https://www.joshthesparky.com"],
+  ["Subscribe / support","https://www.joshthesparky.com/subscribe"],
+  ["SparkyTube live","https://www.joshthesparky.com/sparkytube/live"],
+  ["Sparky's Journal","https://www.joshthesparky.com/sparkys-journal"],
+  ["Newsletter (Substack)","https://joshthesparky.substack.com"],
+  ["Show page on RSS.com","https://rss.com/podcasts/joshthesparky/"]
+];
+/* cached copy shown only if the live feed can't be reached */
+const FALLBACK = {
+  title:"www.JoshTheSparky.com Radio Podcast",
+  img:"https://img.rss.com/joshthesparky/536/podcast_cover_20260811_232134_9998bef79babb9ebd9445eeefb54df4a.png",
+  desc:"The JoshTheSparky Radio Podcast follows the real journey of becoming an electrician.",
+  eps:[
+    [3392968,"NEC Definitions A-Z Ep. 4: PV Array, Askarel, Associated Apparatus & WSAF | Article 100 Study",13,"2026-12-15",608],
+    [3392137,"ARTICLE 250 AND 270 BOTH COVER GROUNDING AND BONDING - DEEP NEC WEB BROWSING (15)",9,"2026-12-13",3649],
+    [3392927,"NEC Definitions A-Z Ep. 3 | Amplifier, Appliance, Applicator, Approved & AFCI Explained",12,"2026-12-12",561],
+    [3392283,"NEC Definitions A–Z Ep. 2: “Accessible” — Equipment vs. Wiring Methods (NEC 404.8 & Article 368)",11,"2026-12-10",377],
+    [3392321,"NEC Definitions A-Z Ep. 1 - Why You're Misunderstanding NEC Definitions (And How to Fix It)",10,"2026-12-08",805],
+    [3391995,"HOW DEEP IS ARTICLE 270? - DEEP NEC WEB BROWSING (14)",8,"2026-12-07",3493],
+    [3292414,"Sparky Monthly Newsletter – November #4 Edition (October Recap)",6,"2026-11-06",1673],
+    [3293724,"Electrician Apprentice take on the Introduction to The NEC (Article 90)",7,"2026-11-04",4990],
+    [3291595,"Moderating The Noise",5,"2026-11-03",682],
+    [3147063,"THE BEST SOCIAL MEDIA PLATFORM FOR ELECTRICIANS?",4,"2026-09-13",485]
+  ]
+};
+
+/* ============ helpers ============ */
+const $ = s => document.querySelector(s);
+const fmt = s => { s = Math.max(0, Math.floor(s||0)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60;
+  return (h? h+":"+String(m).padStart(2,"0") : m)+":"+String(x).padStart(2,"0"); };
+const fmtDate = t => t ? new Date(t).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}) : "";
+const parseDur = v => { if(!v) return 0; if(/^\d+$/.test(v)) return +v; const p=v.split(":").map(Number); return p.reduce((a,b)=>a*60+b,0); };
+const el = (tag, props, ...kids) => { const n=document.createElement(tag); Object.assign(n, props||{}); kids.forEach(k=>n.append(k)); return n; };
+
+/* ============ state ============ */
+let eps = [], show = {title:"SparkyFM", img:"", desc:""};
+let view = "search", sortKey = "date", sortDir = -1, curId = null, live = false;
+let saved = new Set();
+try { saved = new Set(JSON.parse(localStorage.getItem("sfm_saved")||"[]")); } catch(e){}
+const persist = () => { try { localStorage.setItem("sfm_saved", JSON.stringify([...saved])); } catch(e){} };
+const audio = new Audio(); audio.preload = "none";
+let dragging = false;
+
+if (MODE === "compact") $("#app").classList.add("compact");
+
+/* ============ feed ============ */
+async function fetchFeed(){
+  const u = CONFIG.feed;
+  const tries = [u,
+    "https://api.allorigins.win/raw?url="+encodeURIComponent(u),
+    "https://corsproxy.io/?"+encodeURIComponent(u),
+    "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)];
+  for (const t of tries){
+    try{
+      const c = new AbortController(); const to = setTimeout(()=>c.abort(), 9000);
+      const r = await fetch(t,{signal:c.signal}); clearTimeout(to);
+      if(!r.ok) continue;
+      const d = new DOMParser().parseFromString(await r.text(),"text/xml");
+      if(d.querySelector("parsererror") || !d.getElementsByTagName("item").length) continue;
+      return d;
+    }catch(e){}
+  }
+  return null;
+}
+const tx = (p,tag) => { const n=p.getElementsByTagName(tag)[0]; return n? n.textContent.trim() : ""; };
+const plain = h => { try{ return new DOMParser().parseFromString(h,"text/html").body.textContent.replace(/\s+/g," ").trim(); }catch(e){ return h; } };
+
+function parseFeed(doc){
+  const ch = doc.getElementsByTagName("channel")[0];
+  const kid = n => Array.from(ch.children).find(c=>c.nodeName===n);
+  const im = kid("itunes:image");
+  show = { title: tx(ch,"title") || "SparkyFM",
+           img: (im && im.getAttribute("href")) || "",
+           desc: plain(tx(ch,"description")) };
+  eps = Array.from(doc.getElementsByTagName("item")).map((it,i)=>{
+    const enc = it.getElementsByTagName("enclosure")[0];
+    const ii = it.getElementsByTagName("itunes:image")[0];
+    const dur = parseDur(tx(it,"itunes:duration"));
+    const len = enc ? +enc.getAttribute("length")||0 : 0;
+    let q = 4;
+    if (len && dur){ const k = len*8/dur/1000; q = k>=192?5 : k>=128?4 : k>=96?3 : k>=64?2 : 1; }
+    return { id: tx(it,"guid") || ("e"+i), title: tx(it,"title"),
+      desc: plain(tx(it,"description")), date: Date.parse(tx(it,"pubDate"))||0,
+      audio: enc ? enc.getAttribute("url") : "", dur, q,
+      ep: +tx(it,"itunes:episode")||0, season: +tx(it,"itunes:season")||0,
+      img: (ii && ii.getAttribute("href")) || show.img, link: tx(it,"link") };
+  });
+}
+function useFallback(){
+  show = { title:FALLBACK.title, img:FALLBACK.img, desc:FALLBACK.desc };
+  eps = FALLBACK.eps.map(e=>({ id:"fb"+e[0], title:e[1], desc:"", date:Date.parse(e[3]+"T12:00:00"), audio:"",
+    dur:e[4], q:4, ep:e[2], season:1, img:FALLBACK.img, link:"https://rss.com/podcasts/joshthesparky/"+e[0]+"/" }));
+}
+
+/* ============ rendering ============ */
+function visible(){
+  const q = $("#q").value.trim().toLowerCase(), s = $("#season").value;
+  let list = eps.filter(e => (!q || (e.title+" "+e.desc).toLowerCase().includes(q)) &&
+                             (!s || String(e.season)===s) &&
+                             (view!=="library" || saved.has(e.id)));
+  list.sort((a,b)=>{ const x=a[sortKey], y=b[sortKey];
+    return (typeof x==="string" ? x.localeCompare(y) : (x-y)) * sortDir; });
+  return list;
+}
+function render(){
+  const isTable = view==="search" || view==="library";
+  $("#tbl").hidden = !isTable; $("#toolbar").hidden = !isTable;
+  $("#panel").hidden = isTable; $("#empty").hidden = true;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", t.dataset.v===view));
+  $("#savedN").textContent = saved.size ? "("+saved.size+")" : "";
+  if(!isTable){ renderPanel(); return; }
+
+  document.querySelectorAll("th[data-k]").forEach(th=>{
+    const on = th.dataset.k===sortKey; th.classList.toggle("on", on);
+    th.dataset.arrow = sortDir<0 ? "▼" : "▲";
+  });
+  let list = visible();
+  const total = list.length;
+  if (MODE==="compact" && !$("#q").value.trim()) list = list.slice(0, CONFIG.compactLimit);
+  $("#count").textContent = total + " result" + (total===1?"":"s");
+  const tb = $("#rows"); tb.textContent = "";
+  list.forEach(e=>{
+    const tr = el("tr"); if(e.id===curId) tr.classList.add("playing");
+    const star = el("button",{className:"star"+(saved.has(e.id)?" on":""),title:"Save to Library",textContent:saved.has(e.id)?"★":"☆"});
+    star.onclick = ev=>{ ev.stopPropagation(); saved.has(e.id)?saved.delete(e.id):saved.add(e.id); persist(); render(); };
+    const pl = el("button",{className:"pl",textContent:(e.id===curId && !audio.paused)?"❚❚":"▶",title:"Play"});
+    pl.onclick = ev=>{ ev.stopPropagation(); (e.id===curId)? toggle() : playEp(e); };
+    const t = el("td",{className:"t"}, pl, e.title);
+    t.onclick = ()=>{ (e.id===curId)? toggle() : playEp(e); };
+    const bars = el("span",{className:"bars"});
+    for(let i=1;i<=5;i++){ const b=el("i"); b.style.height=(i*2+2)+"px"; if(i<=e.q) b.className="f"; bars.append(b); }
+    const dl = el("a",{className:"act",href:e.audio||e.link,target:"_blank",rel:"noopener",title:e.audio?"Download":"Open episode page",textContent:e.audio?"⬇":"↗"});
+    tr.append(el("td",{},star), t, el("td",{className:"c-q"},bars),
+      el("td",{className:"num c-ep",textContent:e.ep?("E"+e.ep):""}),
+      el("td",{className:"num",textContent:fmt(e.dur)}),
+      el("td",{className:"num c-date",textContent:fmtDate(e.date)}),
+      el("td",{},dl));
+    tb.append(tr);
+  });
+  const em = $("#empty");
+  if(!list.length){ em.hidden=false; em.textContent = view==="library" ? "Your library is empty. Tap ☆ on an episode to save it here." : "No files match your search."; }
+  else if (MODE==="compact" && total>list.length){
+    em.hidden=false; em.textContent="";
+    em.append(el("a",{href:CONFIG.fullPageUrl,target:"_blank",rel:"noopener",textContent:"▶ Browse all "+total+" episodes in the full SparkyFM"}));
+  }
+  const hrs = eps.reduce((a,e)=>a+e.dur,0)/3600;
+  $("#stats").textContent = eps.length+" files shared · "+hrs.toFixed(1)+" hrs of audio";
+  $("#stMid").textContent = eps.length+" files · "+hrs.toFixed(1)+" hrs";
+}
+function renderPanel(){
+  const p = $("#panel"); p.textContent = "";
+  if(view==="links"){
+    p.append(el("h2",{textContent:"Links"}));
+    const ul = el("ul");
+    LINKS.forEach(l=>ul.append(el("li",{},el("a",{href:l[1],target:"_blank",rel:"noopener",textContent:l[0]}))));
+    p.append(ul);
+  } else {
+    p.append(el("h2",{textContent:show.title}));
+    if(show.img) p.append(Object.assign(el("img",{src:show.img,alt:"",className:"cover"}),{style:"max-width:220px;margin-bottom:10px"}));
+    p.append(el("p",{textContent:show.desc||"Radio, podcast and audio from JoshTheSparky."}));
+    p.append(el("p",{textContent:"Episodes load straight from the show's RSS feed, so new uploads appear here automatically."}));
+  }
+}
+
+/* ============ player ============ */
+function playEp(e){
+  if(!e.audio){ window.open(e.link,"_blank","noopener"); return; }
+  curId = e.id; audio.src = e.audio; audio.playbackRate = speeds[si];
+  audio.play().catch(()=>{});
+  setNow(e); render();
+}
+function setNow(e){
+  $("#cover").src = e.img || show.img || "";
+  $("#npTitle").textContent = e.title;
+  $("#npSub").textContent = (e.ep?"Episode "+e.ep+" · ":"")+fmtDate(e.date);
+  $("#ticker").textContent = "♪ " + e.title;
+  $("#stLeft").textContent = "Streaming: " + e.title;
+  if("mediaSession" in navigator){
+    try{
+      navigator.mediaSession.metadata = new MediaMetadata({title:e.title,artist:"JoshTheSparky",album:show.title,artwork:e.img?[{src:e.img,sizes:"512x512"}]:[]});
+      navigator.mediaSession.setActionHandler("play",()=>audio.play());
+      navigator.mediaSession.setActionHandler("pause",()=>audio.pause());
+      navigator.mediaSession.setActionHandler("seekbackward",()=>skip(-15));
+      navigator.mediaSession.setActionHandler("seekforward",()=>skip(30));
+      navigator.mediaSession.setActionHandler("previoustrack",()=>step(-1));
+      navigator.mediaSession.setActionHandler("nexttrack",()=>step(1));
+    }catch(x){}
+  }
+}
+function toggle(){ if(!audio.src){ const l=visible().find(e=>e.audio); if(l) playEp(l); return; } audio.paused? audio.play().catch(()=>{}) : audio.pause(); }
+function skip(n){ if(audio.duration) audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime+n)); }
+function step(d){
+  const l = visible().filter(e=>e.audio); if(!l.length) return;
+  const i = l.findIndex(e=>e.id===curId);
+  playEp(l[(i<0 ? 0 : (i+d+l.length)%l.length)]);
+}
+const speeds=[1,1.25,1.5,1.75,2,0.75]; let si=0;
+$("#speed").onclick = ()=>{ si=(si+1)%speeds.length; audio.playbackRate=speeds[si]; $("#speed").textContent=speeds[si]+"x"; };
+$("#play").onclick = toggle;
+$("#back").onclick = ()=>skip(-15); $("#fwd").onclick = ()=>skip(30);
+$("#prev").onclick = ()=>step(-1); $("#next").onclick = ()=>step(1);
+$("#vol").oninput = e=>{ audio.volume = e.target.value/100; };
+const seek = $("#seek");
+seek.oninput = ()=>{ dragging=true; if(audio.duration) $("#cur").textContent = fmt(seek.value/1000*audio.duration); };
+seek.onchange = ()=>{ if(audio.duration) audio.currentTime = seek.value/1000*audio.duration; dragging=false; };
+audio.ontimeupdate = ()=>{ if(!dragging && audio.duration){ seek.value = audio.currentTime/audio.duration*1000; $("#cur").textContent = fmt(audio.currentTime); } };
+audio.onloadedmetadata = ()=>{ $("#dur").textContent = fmt(audio.duration); };
+audio.onplay = audio.onpause = ()=>{ $("#play").textContent = audio.paused?"▶":"❚❚"; render(); };
+audio.onended = ()=>step(1);
+audio.onerror = ()=>{ $("#stLeft").textContent = "Couldn't stream that file — try the ⬇ link"; };
+document.addEventListener("keydown", e=>{
+  if(e.code==="Space" && !/INPUT|SELECT|BUTTON/.test(document.activeElement.tagName)){ e.preventDefault(); toggle(); }
+});
+
+/* ============ wiring ============ */
+$("#tabs").onclick = e=>{ const t=e.target.closest(".tab"); if(t){ view=t.dataset.v; render(); } };
+$("#q").oninput = render; $("#goSearch").onclick = render;
+$("#season").onchange = render;
+$("#sort").onchange = e=>{ const [k,d]=e.target.value.split(":"); sortKey=k; sortDir=+d; render(); };
+document.querySelector("thead").onclick = e=>{
+  const th=e.target.closest("th[data-k]"); if(!th) return;
+  const k=th.dataset.k; if(sortKey===k) sortDir*=-1; else { sortKey=k; sortDir=(k==="title")?1:-1; } render();
+};
+$("#copyFeed").onclick = ()=>{
+  const done=()=>{ $("#copyFeed").textContent="Copied!"; setTimeout(()=>$("#copyFeed").textContent="Copy RSS feed",1500); };
+  try{ navigator.clipboard.writeText(CONFIG.feed).then(done,()=>prompt("RSS feed:",CONFIG.feed)); }catch(e){ prompt("RSS feed:",CONFIG.feed); }
+};
+
+(async function init(){
+  render();
+  $("#stLeft").textContent = "Connecting to rss.com…";
+  const doc = await fetchFeed();
+  if(doc){ parseFeed(doc); live = true;
+    $("#led").className="led on"; $("#connTxt").textContent="Connected · live feed";
+    $("#stLeft").textContent="Connected to rss.com";
+  } else { useFallback();
+    $("#led").className="led warn"; $("#connTxt").textContent="Offline · cached list";
+    const b=$("#banner"); b.hidden=false;
+    b.textContent="Live feed couldn't be reached, so this is a saved list of recent episodes. Tapping one opens its page on RSS.com.";
+    $("#stLeft").textContent="Using cached episode list";
+  }
+  $("#cover").src = show.img;
+  const seasons = [...new Set(eps.map(e=>e.season).filter(Boolean))].sort((a,b)=>b-a);
+  seasons.forEach(s=>$("#season").append(el("option",{value:s,textContent:"Season "+s})));
+  render();
+})();
+</script>
+</body>
+</html>

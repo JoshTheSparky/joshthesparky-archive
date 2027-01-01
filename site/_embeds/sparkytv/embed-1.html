@@ -1,0 +1,783 @@
+<!doctype html>
+<!-- ============================================================
+  JTS TV - channel-surfing TV for JoshTheSparky.com
+  Paste this whole block into Google Sites:  Insert > Embed > Embed code
+  (make the embed box full width and as tall as it allows)
+
+  No API key needed. Each channel is a YouTube playlist, read the same
+  way your other SparkyTube embeds do it, so new videos added to a
+  playlist show up on their own.
+
+  EDIT ME: the CHANNELS list near the top of the script at the bottom.
+  A channel with list:"" is hidden until you paste its playlist ID
+  (the part after list= in a YouTube playlist link).
+============================================================ -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JTS TV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000036; --surface:#050A47; --surface-2:#0A1258; --line:#1B2568;
+    --copper:#C17A44; --copper-bright:#E8A15C; --hazard:#F0B429; --red:#FF5A4E; --green:#3FCB8A;
+    --text:#EDEEF5; --dim:#A6ACC7; --faint:#7F88B5;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background-color:var(--bg); color:var(--text);
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; line-height:1.5;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px; background-position:-1px -1px;
+    -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent; overflow-x:hidden;
+  }
+  button{font:inherit;color:inherit}
+  .stripe{height:8px;background:repeating-linear-gradient(-45deg,var(--hazard),var(--hazard) 14px,#00002A 14px,#00002A 28px)}
+  .wrap{max-width:1240px;margin:0 auto;padding:12px max(14px,env(safe-area-inset-right)) 26px max(14px,env(safe-area-inset-left))}
+
+  /* ---- header ---- */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .mark{width:38px;height:38px;border-radius:50%;background:var(--surface-2);border:2px solid var(--copper);display:flex;align-items:center;justify-content:center;flex:none}
+  .mark svg{width:20px;height:20px}
+  .bname{font-family:'Oswald',sans-serif;font-weight:700;font-size:21px;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
+  .bname span{color:var(--hazard)}
+  .bsub{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--faint);letter-spacing:.05em}
+  .clockbox{text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap;flex:none}
+  .clockbox .k{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .clockbox .t{font-size:16px;color:var(--copper-bright);font-variant-numeric:tabular-nums}
+
+  /* ---- layout ---- */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px;align-items:start}
+  .stage-col{min-width:0}
+  @media (max-width:940px){.layout{grid-template-columns:minmax(0,1fr)}}
+
+  /* ---- TV cabinet ---- */
+  .cabinet{position:relative;background:linear-gradient(160deg,#0B1460 0%,#060B4A 50%,#030735 100%);border:1px solid var(--line);border-radius:16px;padding:14px 14px 0;
+    box-shadow:0 24px 50px -28px rgba(0,0,10,.75),inset 0 1px 0 rgba(255,255,255,.05)}
+  .screw{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#cfd3e0,#6a7090 55%,#333a5c);box-shadow:0 1px 1px rgba(0,0,0,.6);z-index:2}
+  .screw.a{top:10px;left:10px}.screw.b{top:10px;right:10px}
+  .screenframe{position:relative;border-radius:9px;overflow:hidden;background:#000;border:6px solid #020617;box-shadow:inset 0 0 46px rgba(0,0,0,.9),inset 0 0 0 2px rgba(193,122,68,.22)}
+  .screen{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+  #yt,#yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  #static{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:0;pointer-events:none;z-index:2;transition:opacity .12s}
+  .scan{position:absolute;inset:0;pointer-events:none;z-index:8;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.045),rgba(255,255,255,.045) 1px,transparent 1px,transparent 3px);mix-blend-mode:overlay;opacity:.35}
+  .vig{position:absolute;inset:0;pointer-events:none;z-index:8;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,10,.5) 100%)}
+
+  /* on-screen display */
+  .osd{position:absolute;top:4%;left:3.5%;z-index:6;pointer-events:none;font-family:'VT323',monospace;color:var(--hazard);text-shadow:0 0 8px rgba(240,180,41,.7);opacity:0;transition:opacity .25s}
+  .osd.show{opacity:1}
+  .osd-ch{font-size:clamp(30px,7vw,64px);line-height:1;letter-spacing:.06em}
+  .osd-name{font-size:clamp(16px,3vw,28px);letter-spacing:.08em;text-transform:uppercase;max-width:70vw}
+  .osd-clock{font-size:clamp(14px,2.4vw,22px);color:#fff;text-shadow:0 0 6px rgba(255,255,255,.5)}
+
+  /* slates (station ID, commercial break, tap to play, no signal) */
+  .slate{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4%;gap:6px;
+    background:radial-gradient(ellipse at 20% 10%,rgba(255,196,0,.16),transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(255,90,31,.18),transparent 55%),linear-gradient(160deg,#0b0d14,#05060a)}
+  .slate.show{display:flex}
+  .slate svg{width:clamp(34px,8vw,84px);height:auto;filter:drop-shadow(0 0 14px rgba(255,196,0,.55))}
+  .sl-kicker{font-family:'IBM Plex Mono',monospace;font-size:clamp(10px,1.7vw,16px);letter-spacing:.45em;text-transform:uppercase;color:var(--hazard);font-weight:500}
+  .sl-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(20px,5.2vw,54px);letter-spacing:.04em;text-transform:uppercase;line-height:1.05}
+  .sl-big{font-family:'VT323',monospace;font-size:clamp(38px,11vw,120px);line-height:1;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.35)}
+  .sl-sub{font-size:clamp(11px,1.9vw,18px);color:var(--dim);max-width:80%}
+  .sl-next{font-size:clamp(11px,2vw,18px);color:var(--text);max-width:86%;overflow-wrap:anywhere}
+  .sl-next small{display:block;font-family:'IBM Plex Mono',monospace;font-size:.7em;letter-spacing:.3em;text-transform:uppercase;color:var(--hazard)}
+  .sl-row{display:flex;gap:12px;align-items:center;margin-top:6px}
+  .sl-count{font-family:'VT323',monospace;font-size:clamp(18px,3vw,28px);color:var(--copper-bright)}
+  .btn{min-height:44px;padding:8px 18px;border-radius:3px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-weight:600;font-size:13px;touch-action:manipulation}
+  .btn.primary{background:linear-gradient(180deg,var(--copper-bright),var(--hazard));color:#000036;border:0;box-shadow:0 2px 0 #8a5a26}
+
+  /* power-off screen */
+  .off{position:absolute;inset:0;z-index:7;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#02030c;text-align:center;padding:4%}
+  .off.show{display:flex}
+  .off p{margin:0;font-family:'IBM Plex Mono',monospace;font-size:clamp(10px,1.8vw,13px);color:var(--faint);letter-spacing:.06em}
+  #powerBig{min-height:56px;font-size:clamp(14px,2.6vw,20px);padding:12px 28px;border-radius:99px}
+
+  /* console strip */
+  .console{display:flex;align-items:center;gap:10px;padding:12px 2px 14px;flex-wrap:wrap}
+  .led{width:10px;height:10px;border-radius:50%;background:var(--faint);flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+  .led.on{background:var(--red);box-shadow:0 0 8px 2px rgba(255,90,78,.65)}
+  .led.idle{background:var(--copper);box-shadow:0 0 5px 1px rgba(193,122,68,.4)}
+  .lbl{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .readout{display:flex;align-items:center;gap:8px;background:#00030c;border:1px solid var(--line);border-radius:4px;padding:2px 10px;min-width:96px}
+  .readout .v{font-family:'VT323',monospace;font-size:26px;line-height:1.1;color:var(--hazard);text-shadow:0 0 7px rgba(240,180,41,.6)}
+  .cbtns{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+  .cbtn{min-width:46px;min-height:44px;padding:6px 12px;background:var(--surface);border:1px solid var(--line);border-radius:3px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .cbtn:active,.cbtn.on{background:var(--surface-2);border-color:var(--copper)}
+  @media (hover:hover){.cbtn:hover{border-color:var(--copper)}}
+  .cbtn.chbtn{color:var(--hazard)}
+
+  /* now playing */
+  .now{margin:16px 2px 10px}
+  .now .k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--hazard);display:flex;align-items:center;gap:8px}
+  .now .k i{width:8px;height:8px;border-radius:50%;background:var(--faint);display:inline-block}
+  .now.live .k i{background:var(--red);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,78,.55)}70%{box-shadow:0 0 0 9px rgba(255,90,78,0)}100%{box-shadow:0 0 0 0 rgba(255,90,78,0)}}
+  .now h1{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(19px,3.2vw,28px);line-height:1.25;margin:4px 0 4px;overflow-wrap:anywhere}
+  .now .m{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--faint)}
+  .now a{color:var(--copper-bright);text-decoration:none}
+  .now a:hover{text-decoration:underline}
+
+  /* channel strip (phones and tablets) */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .chip{flex:none;scroll-snap-align:start;min-height:44px;padding:6px 14px;border-radius:3px;background:var(--surface);border:1px solid var(--line);cursor:pointer;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;touch-action:manipulation}
+  .chip b{font-family:'VT323',monospace;font-size:20px;font-weight:400;color:var(--copper-bright)}
+  .chip.on{background:var(--surface-2);border-color:var(--copper)}
+  .chip.on b{color:var(--hazard);text-shadow:0 0 6px rgba(240,180,41,.55)}
+  @media (min-width:941px){.chips{display:none}}
+
+  /* side panel */
+  .side{background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0;overflow:hidden}
+  .tabs{display:flex;border-bottom:1px solid var(--line);background:var(--surface-2)}
+  .tab{flex:1;min-height:46px;background:transparent;border:0;border-bottom:3px solid transparent;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);touch-action:manipulation}
+  .tab.on{color:var(--text);border-bottom-color:var(--hazard)}
+  .pane{display:none;max-height:640px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .pane.on{display:block}
+  @media (max-width:940px){.pane{max-height:min(60vh,520px)}}
+
+  .chrow{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+  .chmain{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 12px;background:transparent;border:0;text-align:left;cursor:pointer;touch-action:manipulation;min-height:58px}
+  .chnum{font-family:'VT323',monospace;font-size:28px;line-height:1;color:var(--copper-bright);width:38px;text-align:center;flex:none}
+  .chtxt{min-width:0}
+  .chname{font-family:'Oswald',sans-serif;font-weight:500;font-size:16px;letter-spacing:.03em;text-transform:uppercase;line-height:1.2;overflow-wrap:anywhere}
+  .chtag{font-size:12px;color:var(--dim);line-height:1.35}
+  .chcnt{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--faint);letter-spacing:.05em}
+  .chlink{flex:none;width:46px;display:flex;align-items:center;justify-content:center;color:var(--faint);text-decoration:none;border-left:1px solid var(--line);font-size:15px}
+  @media (hover:hover){.chmain:hover,.chlink:hover,.ep:hover{background:var(--surface-2)}}
+  .chrow.on{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--hazard)}
+  .chrow.on .chnum{color:var(--hazard);text-shadow:0 0 6px rgba(240,180,41,.55)}
+
+  .pghead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:1}
+  .pgname{font-family:'Oswald',sans-serif;font-weight:500;font-size:15px;letter-spacing:.04em;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+  .pgcount{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--faint);display:block}
+  .orderbtn{flex:none;min-height:36px;padding:4px 12px;border-radius:20px;border:1px solid var(--line);background:transparent;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--copper-bright);touch-action:manipulation}
+  ul.pglist{list-style:none;margin:0;padding:0}
+  .ep{width:100%;display:flex;gap:10px;align-items:center;padding:8px 10px;background:transparent;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;min-height:64px;touch-action:manipulation}
+  .ep.on{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--hazard)}
+  .ep.on .ept{color:var(--copper-bright)}
+  .epn{font-family:'VT323',monospace;font-size:20px;color:var(--faint);width:30px;text-align:right;flex:none}
+  .ept-wrap{min-width:0;flex:1}
+  .epth{width:96px;aspect-ratio:16/9;object-fit:cover;background:#00002A;border-radius:3px;flex:none;display:block}
+  .ept{font-size:13px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .more{display:block;width:calc(100% - 24px);margin:10px 12px;min-height:44px}
+  .empty{padding:18px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--faint)}
+
+  footer{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--faint)}
+  footer a{color:var(--faint);text-decoration:none}
+  footer a:hover{color:var(--copper-bright)}
+  .help{font-size:11px;color:var(--faint);margin:6px 2px 0;font-family:'IBM Plex Mono',monospace}
+  @media (hover:none){.help{display:none}}
+  .toast{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);z-index:7;background:rgba(0,0,10,.85);border:1px solid var(--line);padding:6px 14px;border-radius:20px;font-family:'IBM Plex Mono',monospace;font-size:12px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+  .toast.show{opacity:1}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--hazard);outline-offset:2px}
+
+  @media (max-width:560px){
+    .cabinet{padding:9px 9px 0;border-radius:12px}
+    .screenframe{border-width:4px;border-radius:7px}
+    .bname{font-size:18px}
+    .cbtns{margin-left:0;width:100%}
+    .cbtns .cbtn{flex:1 1 0}
+    .console{gap:8px}
+    .epth{width:84px}
+  }
+  @media (prefers-reduced-motion:reduce){.now.live .k i{animation:none}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#F0B429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <div><div class="bname">JTS <span>TV</span></div><div class="bsub">Pick a channel</div></div>
+    </div>
+    <div class="clockbox"><div class="k">Eastern Time</div><div class="t" id="clock">--:--</div></div>
+  </div>
+
+  <div class="layout">
+    <section class="stage-col">
+      <div class="cabinet">
+        <span class="screw a" aria-hidden="true"></span><span class="screw b" aria-hidden="true"></span>
+        <div class="screenframe" id="frame">
+          <div class="screen" id="screen">
+            <div id="yt"></div>
+            <canvas id="static" width="160" height="90" aria-hidden="true"></canvas>
+
+            <div class="slate" id="slate" role="status">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffc400" d="M37 2 10 36h17l-5 26 32-38H37z"/></svg>
+              <div class="sl-kicker" id="slKicker"></div>
+              <div class="sl-title" id="slTitle"></div>
+              <div class="sl-big" id="slBig"></div>
+              <div class="sl-sub" id="slSub"></div>
+              <div class="sl-next" id="slNext"></div>
+              <div class="sl-row"><span class="sl-count" id="slCount"></span><button class="btn primary" id="slSkip" type="button" style="display:none">Skip</button></div>
+            </div>
+
+            <div class="osd" id="osd"><div class="osd-ch" id="osdCh"></div><div class="osd-name" id="osdName"></div><div class="osd-clock" id="osdClock"></div></div>
+            <div class="toast" id="toast" role="status"></div>
+
+            <div class="off show" id="off">
+              <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path fill="#4a4f7a" d="M37 2 10 36h17l-5 26 32-38H37z"/></svg>
+              <button class="btn primary" id="powerBig" type="button">&#9211; TURN ON THE TV</button>
+              <p>JTS TV &middot; pick a series like a channel</p>
+            </div>
+            <div class="scan" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="console">
+          <span class="led idle" id="led" aria-hidden="true"></span><span class="lbl">Pwr</span>
+          <div class="readout"><span class="lbl">Ch</span><span class="v" id="chNum">--</span></div>
+          <button class="cbtn" id="power" type="button" aria-label="Power" title="Power">&#9211;</button>
+          <div class="cbtns">
+            <button class="cbtn chbtn" id="chDn" type="button" aria-label="Channel down" title="Channel down (Down arrow)">&#9660; CH</button>
+            <button class="cbtn chbtn" id="chUp" type="button" aria-label="Channel up" title="Channel up (Up arrow)">&#9650; CH</button>
+            <button class="cbtn" id="prev" type="button" aria-label="Previous video" title="Previous (Left arrow)">&#9664;&#9664;</button>
+            <button class="cbtn" id="next" type="button" aria-label="Next video" title="Next (Right arrow)">&#9654;&#9654;</button>
+            <button class="cbtn" id="mute" type="button" aria-label="Mute" title="Mute (M)">&#9835; Mute</button>
+            <button class="cbtn" id="fs" type="button" aria-label="Full screen" title="Full screen (F)" style="display:none">&#9974;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="help">Keys: &uarr;/&darr; change channel &middot; &larr;/&rarr; previous/next video &middot; type a number to jump to a channel &middot; M mute &middot; G guide</div>
+
+      <div class="now" id="now">
+        <div class="k"><i></i><span id="nowK">Standby</span></div>
+        <h1 id="nowTitle">Turn on the TV to start watching</h1>
+        <div class="m" id="nowMeta"></div>
+      </div>
+      <div class="chips" id="chips" aria-label="Channels"></div>
+    </section>
+
+    <aside class="side">
+      <div class="tabs" role="tablist">
+        <button class="tab on" id="tabCh" type="button" role="tab" aria-selected="true">Channels</button>
+        <button class="tab" id="tabPg" type="button" role="tab" aria-selected="false">Programs</button>
+      </div>
+      <div class="pane on" id="paneCh"></div>
+      <div class="pane" id="panePg">
+        <div class="pghead"><div><span class="pgname" id="pgName">&mdash;</span><span class="pgcount" id="pgCount"></span></div><button class="orderbtn" id="orderBtn" type="button">Order: playlist</button></div>
+        <ul class="pglist" id="pgList"><li class="empty">Pick a channel to see its programs.</li></ul>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <span><a href="https://www.joshthesparky.com" target="_blank" rel="noopener">JoshTheSparky.com</a> &middot; <a href="https://www.joshthesparky.com/sparkytube" target="_blank" rel="noopener">SparkyTube</a> &middot; <a href="https://necchat.com" target="_blank" rel="noopener">NECChat.com</a></span>
+    <span>Educational content only &middot; Verify against your locally adopted NEC</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     EDIT ME
+     Each channel = one YouTube playlist. "list" is the playlist ID
+     (the part after list= in the playlist link). Channels with list:""
+     stay hidden until you fill them in.
+     Playlists made from your channel ID need no setup:
+       UULF... = all long-form uploads    UUSH... = Shorts    UULV... = past livestreams
+     ===================================================================== */
+  var CHANNEL_ID = 'UCFRVgEqV2Gw9nyje_vSuUFQ';
+  var SITE = 'https://www.joshthesparky.com';
+  var CHANNELS = [
+    { name: 'All Videos',            tag: 'Every long-form upload, newest first', list: 'UULF' + CHANNEL_ID.slice(2), link: SITE + '/sparkytube' },
+    { name: 'Deep NEC Web Browsing', tag: 'The series, episode by episode',       list: 'PLOie-_divhWg',              link: SITE + '/sparkytube/deep-nec-web-browsing-series' },
+    { name: 'Binge Study',           tag: 'Settle in and study the NEC',          list: 'PLUh9sX-ZXHyU',              link: SITE + '/sparkytube' },
+    { name: 'Brain Busters',         tag: 'NEC code question breakdowns',         list: '',                           link: SITE + '/brain-busters' },
+    { name: 'Question of the Week',  tag: 'Weekly code discussion',               list: '',                           link: SITE + '/question-of-the-week' },
+    { name: 'Definitions',           tag: 'NEC Definitions A-Z [2026]',           list: 'PLAfeHzLgY7cU',              link: SITE + '/learn' },
+    { name: 'Breaks Down The NEC', tag: 'JoshTheSparky breaks down the NEC',    list: 'PLJnidMCNGp5M',              link: SITE + '/sparkytube' },
+    { name: 'Quick Hits',            tag: 'Short, fast code answers',             list: '',                           link: SITE + '/quick-hits' },
+    { name: 'Sparky Reviews',        tag: 'Tools, books and gear',                list: '',                           link: SITE + '/sparkys-reviews' },
+    { name: 'Live Replays',          tag: 'Past livestreams',                     list: 'UULV' + CHANNEL_ID.slice(2), link: SITE + '/sparkytube/live' },
+    { name: 'Shorts',                tag: 'Quick clips',                          list: 'UUSH' + CHANNEL_ID.slice(2), link: SITE + '/sparkytube' }
+  ];
+
+  var STATION_NAME = 'Josh The Sparky TV';
+  var BREAK_EVERY = 3;        // commercial break after this many videos (0 = no breaks)
+  var BREAK_SECONDS = 8;
+  var ID_SECONDS = 6;         // top-of-the-hour station ID length
+  var ADS = [];               // optional sponsor/house ad videos, e.g. ['VIDEO_ID', 'VIDEO_ID']
+  var PAGE = 40;              // programs shown per page
+  /* ===================================================================== */
+
+  var CH = CHANNELS.filter(function (c) { return c.list; });
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TZ = 'America/New_York';
+
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem('jtstv_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem('jtstv_' + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var titles = store.get('titles', {});
+  var counts = store.get('counts', {});
+  var orders = store.get('orders', {});           // per playlist: playlist | reverse | shuffle
+  var ORDER_LABEL = { playlist: 'Order: playlist', reverse: 'Order: reversed', shuffle: 'Order: shuffle' };
+  var ORDER_NEXT = { playlist: 'reverse', reverse: 'shuffle', shuffle: 'playlist' };
+
+  var S = { on: false, ch: -1, ids: [], idx: 0, muted: false, tune: 0, epCount: 0, idHour: null, err: 0,
+            kind: 'ep', shown: PAGE, slateDone: null, playing: false };
+  var player = null, ready = false, waiters = [];
+  var idCache = {};
+
+  /* ---------------- time helpers (Eastern) ---------------- */
+  var fClock = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+  var fHour = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour12: false, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric' });
+  function clockText() { return fClock.format(new Date()); }
+  function hourKey() { return fHour.format(new Date()); }
+  function tickClock() { $('clock').textContent = clockText(); $('osdClock').textContent = clockText() + ' ET'; }
+  setInterval(tickClock, 1000); tickClock();
+
+  /* ---------------- small helpers ---------------- */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dedupe(a) { var seen = {}, out = []; a.forEach(function (x) { if (x && !seen[x]) { seen[x] = 1; out.push(x); } }); return out; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function titleOf(id) { return titles[id] || ''; }
+  var toastTimer;
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600); }
+
+  /* ---------------- tuning static ---------------- */
+  var cv = $('static'), ctx = cv.getContext('2d'), img = ctx.createImageData(cv.width, cv.height);
+  var staticRun = 0;
+  function drawNoise() {
+    var d = img.data;
+    for (var i = 0; i < d.length; i += 4) { var v = (Math.random() * 255) | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+    ctx.putImageData(img, 0, 0);
+  }
+  function staticOn() {
+    if (reduce) { cv.style.opacity = 1; drawNoise(); return; }
+    var token = ++staticRun; cv.style.opacity = 1;
+    var last = 0;
+    (function frame(t) {
+      if (token !== staticRun) return;
+      if (t - last > 45) { drawNoise(); last = t; }
+      requestAnimationFrame(frame);
+    })(0);
+  }
+  function staticOff() { staticRun++; cv.style.opacity = 0; }
+  var staticMinTimer = null, staticHold = false;
+  function startTuning(minMs) {
+    staticHold = true; staticOn();
+    clearTimeout(staticMinTimer);
+    staticMinTimer = setTimeout(function () { staticHold = false; if (S.playing) staticOff(); }, minMs || 700);
+    setTimeout(function () { if (!S.playing && S.on && cv.style.opacity === '1' && $('slate').classList.contains('show')) staticOff(); }, 9000);
+  }
+
+  /* ---------------- on-screen display ---------------- */
+  var osdTimer;
+  function showOSD(chText, name) {
+    $('osdCh').textContent = chText; $('osdName').textContent = name || '';
+    $('osd').classList.add('show'); clearTimeout(osdTimer);
+    osdTimer = setTimeout(function () { $('osd').classList.remove('show'); }, 3800);
+  }
+  function chLabel(i) { return 'CH ' + pad(i + 1); }
+
+  /* ---------------- slates ---------------- */
+  var slateTimer = null;
+  function hideSlate() { clearInterval(slateTimer); S.slateDone = null; $('slate').classList.remove('show'); }
+  function showSlate(o) {
+    clearInterval(slateTimer);
+    $('slKicker').textContent = o.kicker || '';
+    $('slTitle').textContent = o.title || '';
+    $('slBig').textContent = o.big || '';
+    $('slSub').textContent = o.sub || '';
+    var nx = $('slNext'); nx.textContent = '';
+    if (o.next) { var k = el('small', '', 'Up next'); var d = el('div', '', o.next); nx.appendChild(k); nx.appendChild(d); }
+    var sk = $('slSkip'); sk.style.display = o.done ? 'inline-flex' : 'none'; sk.textContent = o.skipLabel || 'Skip';
+    S.slateDone = o.done || null;
+    $('slate').classList.add('show');
+    var cnt = $('slCount'); cnt.textContent = '';
+    if (o.seconds) {
+      var left = o.seconds; cnt.textContent = left + 's';
+      slateTimer = setInterval(function () { left--; cnt.textContent = Math.max(left, 0) + 's'; if (left <= 0) endSlate(); }, 1000);
+    }
+  }
+  function endSlate() {
+    clearInterval(slateTimer);
+    var d = S.slateDone; S.slateDone = null;
+    $('slate').classList.remove('show');
+    if (d) d();
+  }
+  $('slSkip').addEventListener('click', endSlate);
+
+  /* ---------------- YouTube player ---------------- */
+  function whenReady() { return new Promise(function (res) { if (ready) res(); else waiters.push(res); }); }
+
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player('yt', {
+      width: '100%', height: '100%',
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, controls: 1, iv_load_policy: 3, fs: 1 },
+      events: {
+        onReady: function () { ready = true; waiters.splice(0).forEach(function (f) { f(); }); },
+        onStateChange: onState,
+        onError: onPlayerError
+      }
+    });
+  };
+  (function loadAPI() {
+    if (window.YT && YT.Player) { window.onYouTubeIframeAPIReady(); return; }
+    var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  })();
+
+  function onState(e) {
+    if (!S.on) return;
+    var st = e.data;
+    if (st === 1) {                      // playing
+      S.playing = true; S.err = 0; clearTimeout(watchdog);
+      if (!staticHold) staticOff();
+      setStatus(S.kind === 'ad' ? 'Commercial' : 'On air', true);
+      if ($('slate').classList.contains('show') && S.slateDone && $('slSkip').textContent === 'Tap to play') hideSlate();
+    } else if (st === 2) {
+      setStatus('Paused', false);
+    } else if (st === 3) {
+      setStatus('Tuning...', false);
+    } else if (st === 0) {
+      S.playing = false; onEnded();
+    }
+  }
+
+  var errTimer;
+  function onPlayerError() {
+    if (!S.on) return;
+    S.err++; S.playing = false;
+    if (S.err > 3) { noSignal(CH[S.ch]); return; }
+    toast('That video is unavailable, skipping...');
+    clearTimeout(errTimer);
+    errTimer = setTimeout(function () { stepEpisode(1, true); }, 1200);
+  }
+
+  function noSignal(c) {
+    startTuning(300);
+    showSlate({ kicker: 'No signal', title: 'Channel unavailable', sub: 'This channel could not load right now. Try another channel.', done: function () { if (c && c.link) window.open(c.link, '_blank', 'noopener'); }, skipLabel: 'Open on the site' });
+    setStatus('No signal', false);
+  }
+
+  /* ---------------- reading a playlist (no API key) ---------------- */
+  function getIds(c, token) {
+    if (idCache[c.list]) return Promise.resolve(idCache[c.list]);
+    return whenReady().then(function () {
+      return new Promise(function (resolve) {
+        var tries = 0, phase = 1;
+        var stale = Object.keys(idCache).map(function (k) { return idCache[k].join(','); });
+        try { player.mute(); player.cuePlaylist({ listType: 'playlist', list: c.list, index: 0 }); } catch (e) {}
+        var t = setInterval(function () {
+          if (token !== S.tune) { clearInterval(t); resolve([]); return; }
+          tries++;
+          var l = null; try { l = player.getPlaylist(); } catch (e) {}
+          if (tries > 1 && l && l.length && stale.indexOf(l.join(',')) === -1) {
+            clearInterval(t);
+            idCache[c.list] = dedupe(l); counts[c.list] = idCache[c.list].length; store.set('counts', counts);
+            resolve(idCache[c.list]); return;
+          }
+          // Some phones only reveal the list once playback starts.
+          if (phase === 1 && tries === 8) { phase = 2; try { player.loadPlaylist({ listType: 'playlist', list: c.list, index: 0 }); } catch (e) {} }
+          if (tries >= 34) { clearInterval(t); resolve([]); }
+        }, 450);
+      });
+    });
+  }
+
+  function orderedIds(c, ids) {
+    var mode = orders[c.list] || 'playlist';
+    var a = ids.slice();
+    if (mode === 'reverse') a.reverse();
+    else if (mode === 'shuffle') { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } }
+    return a;
+  }
+
+  /* ---------------- tuning to a channel ---------------- */
+  var watchdog;
+  function tuneTo(i, opts) {
+    opts = opts || {};
+    if (!CH.length) return;
+    i = ((i % CH.length) + CH.length) % CH.length;
+    var token = ++S.tune, c = CH[i];
+    S.ch = i; S.ids = []; S.idx = 0; S.err = 0; S.shown = PAGE; S.kind = 'ep'; S.playing = false;
+    clearTimeout(errTimer); hideSlate();
+    store.set('ch', i);
+    startTuning(900);
+    showOSD(chLabel(i), c.name);
+    setStatus('Tuning...', false);
+    renderChannels(); renderConsole();
+    $('pgName').textContent = c.name; $('pgCount').textContent = 'Tuning...';
+    $('pgList').textContent = ''; $('pgList').appendChild(el('li', 'empty', 'Tuning in...'));
+    $('nowTitle').textContent = c.name; $('nowMeta').textContent = chLabel(i) + ' · ' + c.tag;
+    getIds(c, token).then(function (ids) {
+      if (token !== S.tune || !S.on) return;
+      if (!ids.length) { noSignal(c); return; }
+      S.ids = orderedIds(c, ids);
+      renderPrograms(); renderChannels();
+      playEpisode(opts.ep || 0);
+    });
+  }
+
+  function playEpisode(n, quiet) {
+    if (!S.ids.length) return;
+    n = ((n % S.ids.length) + S.ids.length) % S.ids.length;
+    S.idx = n; S.kind = 'ep'; S.playing = false;
+    hideSlate();
+    try {
+      player.loadVideoById({ videoId: S.ids[n] });
+      if (!S.muted) player.unMute();
+    } catch (e) {}
+    queueTitles([S.ids[n]]);
+    renderNow(); markActive();
+    clearTimeout(watchdog);
+    watchdog = setTimeout(function () {
+      if (S.on && !S.playing && !$('slate').classList.contains('show')) {
+        staticOff();
+        showSlate({ kicker: 'Ready', title: 'Tap to play', sub: 'Your browser needs a tap to start the video.', done: function () { try { player.playVideo(); if (!S.muted) player.unMute(); } catch (e) {} }, skipLabel: 'Tap to play' });
+      }
+    }, 6000);
+  }
+
+  function stepEpisode(d, user) {
+    if (!S.ids.length) return;
+    if (user) { startTuning(450); }
+    playEpisode(S.idx + d);
+  }
+
+  /* ---------------- between videos: station ID and commercial breaks ---------------- */
+  function onEnded() {
+    if (S.kind === 'ad') { playEpisode(S.idx + 1); return; }
+    if (!S.ids.length) return;
+    var nextIdx = (S.idx + 1) % S.ids.length;
+    var nextTitle = titleOf(S.ids[nextIdx]);
+    S.epCount++;
+    startTuning(500);
+    var hk = hourKey();
+    if (S.idHour !== hk) {
+      S.idHour = hk;
+      showSlate({ kicker: 'You are watching', title: STATION_NAME, big: clockText(), sub: 'Top of the hour', next: nextTitle, seconds: ID_SECONDS, done: function () { playEpisode(nextIdx); } });
+      staticOff();
+      return;
+    }
+    if (BREAK_EVERY && S.epCount % BREAK_EVERY === 0) {
+      if (ADS.length) {
+        S.kind = 'ad'; S.idx = S.idx;   // resumes at the next episode when the ad ends
+        showOSD('AD', 'Commercial break');
+        try { player.loadVideoById({ videoId: ADS[Math.floor(Math.random() * ADS.length)] }); } catch (e) {}
+        staticOff();
+        return;
+      }
+      var others = CH.filter(function (c, i) { return i !== S.ch; });
+      var pick = others.length ? others[Math.floor(Math.random() * others.length)] : null;
+      var promo = pick ? 'Also on JTS TV: ' + chLabel(CH.indexOf(pick)) + ' ' + pick.name : 'JoshTheSparky.com';
+      showSlate({ kicker: 'Commercial break', title: 'We’ll be right back', sub: promo, next: nextTitle, seconds: BREAK_SECONDS, done: function () { playEpisode(nextIdx); } });
+      staticOff();
+      return;
+    }
+    playEpisode(nextIdx);
+  }
+
+  /* ---------------- titles (YouTube oEmbed, remembered in this browser) ---------------- */
+  var tq = [], workers = 0, saveT;
+  function queueTitles(ids) {
+    ids.forEach(function (id) { if (!titles[id] && tq.indexOf(id) === -1) tq.push(id); });
+    while (workers < 4 && tq.length) { workers++; runWorker(); }
+  }
+  function runWorker() {
+    var id = tq.shift();
+    if (!id) { workers--; return; }
+    fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) { if (d && d.title) { titles[id] = d.title; applyTitle(id); clearTimeout(saveT); saveT = setTimeout(function () { store.set('titles', titles); }, 1500); } })
+      .catch(function () {})
+      .then(function () { runWorker(); });
+  }
+  function applyTitle(id) {
+    var nodes = document.querySelectorAll('[data-t="' + id + '"]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = titles[id];
+    if (S.ids[S.idx] === id) renderNow();
+  }
+
+  /* ---------------- rendering ---------------- */
+  function setStatus(text, live) {
+    $('nowK').textContent = text; $('now').classList.toggle('live', !!live);
+    $('led').className = 'led ' + (S.on ? 'on' : 'idle');
+  }
+  function renderConsole() { $('chNum').textContent = S.ch >= 0 ? pad(S.ch + 1) : '--'; }
+
+  function renderChannels() {
+    var pane = $('paneCh'); pane.textContent = '';
+    var chips = $('chips'); chips.textContent = '';
+    CH.forEach(function (c, i) {
+      var row = el('div', 'chrow' + (i === S.ch ? ' on' : ''));
+      var b = el('button', 'chmain'); b.type = 'button';
+      b.appendChild(el('span', 'chnum', pad(i + 1)));
+      var tx = el('span', 'chtxt');
+      tx.appendChild(el('span', 'chname', c.name));
+      tx.appendChild(document.createElement('br'));
+      tx.appendChild(el('span', 'chtag', c.tag));
+      if (counts[c.list]) { tx.appendChild(document.createElement('br')); tx.appendChild(el('span', 'chcnt', counts[c.list] + ' videos')); }
+      b.appendChild(tx);
+      b.addEventListener('click', function () { surf(i); });
+      var a = el('a', 'chlink', '↗'); a.href = c.link || SITE; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Open the ' + c.name + ' page'; a.setAttribute('aria-label', 'Open the ' + c.name + ' page');
+      row.appendChild(b); row.appendChild(a); pane.appendChild(row);
+
+      var chip = el('button', 'chip' + (i === S.ch ? ' on' : '')); chip.type = 'button';
+      chip.appendChild(el('b', '', pad(i + 1))); chip.appendChild(document.createTextNode(c.name));
+      chip.addEventListener('click', function () { surf(i); });
+      chips.appendChild(chip);
+    });
+    var on = chips.querySelector('.chip.on');
+    if (on && on.scrollIntoView) { try { chips.scrollLeft = Math.max(0, on.offsetLeft - 16); } catch (e) {} }
+  }
+
+  function renderPrograms() {
+    var c = CH[S.ch]; if (!c) return;
+    $('pgName').textContent = c.name;
+    $('pgCount').textContent = S.ids.length + ' videos';
+    $('orderBtn').textContent = ORDER_LABEL[orders[c.list] || 'playlist'];
+    var ul = $('pgList'); ul.textContent = '';
+    var upto = Math.min(S.ids.length, Math.max(S.shown, S.idx + 1));
+    var batch = [];
+    for (var i = 0; i < upto; i++) (function (i) {
+      var id = S.ids[i];
+      var li = el('li'); var b = el('button', 'ep' + (i === S.idx ? ' on' : '')); b.type = 'button'; b.setAttribute('data-i', i);
+      b.appendChild(el('span', 'epn', pad(i + 1)));
+      var im = document.createElement('img'); im.className = 'epth'; im.loading = 'lazy'; im.alt = ''; im.src = 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
+      b.appendChild(im);
+      var w = el('span', 'ept-wrap'); var t = el('span', 'ept', titleOf(id) || 'Loading title...'); t.setAttribute('data-t', id); w.appendChild(t); b.appendChild(w);
+      b.addEventListener('click', function () { startTuning(450); playEpisode(i); showOSD(chLabel(S.ch), titleOf(id) || CH[S.ch].name); });
+      li.appendChild(b); ul.appendChild(li); batch.push(id);
+    })(i);
+    if (upto < S.ids.length) {
+      var li = el('li'); var m = el('button', 'btn more', 'Show more (' + (S.ids.length - upto) + ' left)'); m.type = 'button';
+      m.addEventListener('click', function () { S.shown += PAGE; renderPrograms(); });
+      li.appendChild(m); ul.appendChild(li);
+    }
+    queueTitles(batch);
+  }
+
+  function markActive() {
+    var btns = $('pgList').querySelectorAll('.ep');
+    var found = null;
+    for (var i = 0; i < btns.length; i++) {
+      var on = +btns[i].getAttribute('data-i') === S.idx;
+      btns[i].classList.toggle('on', on); if (on) found = btns[i];
+    }
+    if (!found && S.idx < S.ids.length) { S.shown = Math.max(S.shown, S.idx + 1); renderPrograms(); return; }
+    var pane = $('panePg');
+    if (found && pane.classList.contains('on')) pane.scrollTop = Math.max(0, found.offsetTop - pane.clientHeight / 3);
+  }
+
+  function renderNow() {
+    var c = CH[S.ch]; var id = S.ids[S.idx];
+    if (!c || !id) return;
+    $('nowTitle').textContent = titleOf(id) || 'Loading title...';
+    $('nowTitle').setAttribute('data-t', id);
+    var m = $('nowMeta'); m.textContent = chLabel(S.ch) + ' · ' + c.name + ' · ' + (S.idx + 1) + ' of ' + S.ids.length + ' · ';
+    var a = el('a', '', 'Watch on YouTube ↗'); a.href = 'https://www.youtube.com/watch?v=' + id; a.target = '_blank'; a.rel = 'noopener'; m.appendChild(a);
+  }
+
+  /* ---------------- controls ---------------- */
+  function surf(i) {
+    if (!S.on) { power(true, i); } else { tuneTo(i); }
+    if (window.innerWidth <= 940) { /* keep the TV in view on phones */ try { $('frame').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }
+  }
+
+  function power(on, startCh) {
+    if (on === S.on) return;
+    S.on = on;
+    $('off').classList.toggle('show', !on);
+    $('led').className = 'led ' + (on ? 'on' : 'idle');
+    $('power').classList.toggle('on', on);
+    if (on) {
+      S.idHour = hourKey(); S.epCount = 0;
+      var start = startCh != null ? startCh : Math.min(store.get('ch', 0), CH.length - 1);
+      tuneTo(start);
+    } else {
+      S.tune++; clearTimeout(watchdog); clearTimeout(errTimer); hideSlate(); staticOff(); S.playing = false;
+      try { player.stopVideo(); } catch (e) {}
+      $('osd').classList.remove('show'); setStatus('Standby', false);
+      $('nowTitle').textContent = 'Turn on the TV to start watching'; $('nowMeta').textContent = '';
+    }
+  }
+
+  $('powerBig').addEventListener('click', function () { power(true); });
+  $('power').addEventListener('click', function () { power(!S.on); });
+  $('chUp').addEventListener('click', function () { if (S.on) tuneTo(S.ch + 1); else power(true); });
+  $('chDn').addEventListener('click', function () { if (S.on) tuneTo(S.ch - 1); else power(true); });
+  $('next').addEventListener('click', function () { if (S.on) stepEpisode(1, true); });
+  $('prev').addEventListener('click', function () { if (S.on) stepEpisode(-1, true); });
+  $('mute').addEventListener('click', function () {
+    S.muted = !S.muted;
+    try { if (S.muted) player.mute(); else player.unMute(); } catch (e) {}
+    $('mute').innerHTML = S.muted ? '&#9835; Unmute' : '&#9835; Mute'; $('mute').classList.toggle('on', S.muted);
+  });
+  $('orderBtn').addEventListener('click', function () {
+    var c = CH[S.ch]; if (!c) return;
+    orders[c.list] = ORDER_NEXT[orders[c.list] || 'playlist']; store.set('orders', orders);
+    var cur = S.ids[S.idx];
+    S.ids = orderedIds(c, idCache[c.list] || S.ids);
+    var at = S.ids.indexOf(cur); S.idx = at >= 0 ? at : 0; S.shown = PAGE;
+    renderPrograms(); markActive();
+  });
+  function tab(which) {
+    var ch = which === 'ch';
+    $('tabCh').classList.toggle('on', ch); $('tabPg').classList.toggle('on', !ch);
+    $('tabCh').setAttribute('aria-selected', ch); $('tabPg').setAttribute('aria-selected', !ch);
+    $('paneCh').classList.toggle('on', ch); $('panePg').classList.toggle('on', !ch);
+    if (!ch) markActive();
+  }
+  $('tabCh').addEventListener('click', function () { tab('ch'); });
+  $('tabPg').addEventListener('click', function () { tab('pg'); });
+
+  var fsEl = $('screen');
+  var fsOk = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+  if (fsOk) {
+    $('fs').style.display = 'inline-flex';
+    $('fs').addEventListener('click', function () {
+      var inFs = document.fullscreenElement || document.webkitFullscreenElement;
+      if (inFs) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+      else { (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen).call(fsEl); }
+    });
+  }
+
+  /* number keys: type 2 -> channel 02 */
+  var numBuf = '', numTimer;
+  function numKey(d) {
+    if (!S.on) return;
+    numBuf += d;
+    var width = String(CH.length).length;
+    showOSD('CH ' + (numBuf + '--').slice(0, Math.max(width, 2)), '');
+    clearTimeout(numTimer);
+    var commit = function () { var n = parseInt(numBuf, 10); numBuf = ''; if (n >= 1 && n <= CH.length) tuneTo(n - 1); else toast('No such channel'); };
+    if (numBuf.length >= width) commit(); else numTimer = setTimeout(commit, 1200);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (/^[0-9]$/.test(k)) { numKey(k); return; }
+    if (k === 'ArrowUp') { e.preventDefault(); $('chUp').click(); }
+    else if (k === 'ArrowDown') { e.preventDefault(); $('chDn').click(); }
+    else if (k === 'ArrowRight') { $('next').click(); }
+    else if (k === 'ArrowLeft') { $('prev').click(); }
+    else if (k === 'm' || k === 'M') { $('mute').click(); }
+    else if (k === 'g' || k === 'G') { tab($('tabPg').classList.contains('on') ? 'ch' : 'pg'); }
+    else if ((k === 'f' || k === 'F') && fsOk) { $('fs').click(); }
+  });
+
+  /* ---------------- boot ---------------- */
+  if (!CH.length) { $('off').querySelector('p').textContent = 'No channels are set up yet.'; $('powerBig').style.display = 'none'; }
+  renderChannels(); renderConsole();
+  (function resumeHint() {
+    var last = store.get('ch', 0);
+    if (CH[last]) $('off').querySelector('p').textContent = 'JTS TV · last watched: ' + CH[last].name;
+  })();
+})();
+</script>
+</body>
+</html>

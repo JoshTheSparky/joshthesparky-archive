@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Learn the NEC — A JoshTheSparky Course</title>
+<style>
+:root{
+  --bg:#000036; --panel:#0a0b4d; --panel2:#06073f; --ink:#f2f3ff; --sub:#9ca1e0;
+  --line:rgba(255,255,255,.14); --accent:#ffb100; --accent2:#ffd166; --good:#4ade80; --bad:#f87171;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6;}
+.shell{display:flex;min-height:100%;height:100%;max-width:1240px;margin:0 auto;}
+.nav{width:270px;flex-shrink:0;background:var(--panel2);border-right:1px solid var(--line);padding:22px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.brand{font-size:1.05rem;font-weight:800;letter-spacing:.02em;color:var(--accent);margin:0 8px 2px;}
+.brand small{display:block;font-size:.7rem;color:var(--sub);font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin-top:5px;}
+.tag{margin:8px 8px 18px;font-size:.78rem;color:var(--sub);font-style:italic;}
+.progress-bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 8px;}
+.progress-fill{height:100%;background:var(--accent);width:0%;transition:width .3s;}
+.progress-label{font-size:.7rem;color:var(--sub);margin:6px 8px 16px;}
+.navlist{list-style:none;margin:0;padding:0;}
+.navlist li{margin-bottom:1px;}
+.navbtn{width:100%;text-align:left;background:none;border:none;padding:8px 8px;border-radius:6px;color:var(--ink);font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:8px;}
+.navbtn:hover{background:var(--bg);}
+.navbtn.active{background:var(--accent);color:#000036;font-weight:700;}
+.navbtn .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--sub);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.58rem;}
+.navbtn.done .dot{background:var(--good);border-color:var(--good);color:#000;}
+.navbtn.active .dot{border-color:#000036;color:#000036;}
+.main{flex:1;padding:40px 46px 80px;min-width:0;overflow-x:hidden;}
+.panel{display:none;}
+.panel.active{display:block;animation:fade .25s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h1{font-size:1.85rem;margin:0 0 6px;color:#fff;}
+.kicker{text-transform:uppercase;letter-spacing:.1em;font-size:.7rem;color:var(--accent);margin-bottom:10px;font-weight:700;}
+h2{font-size:1.1rem;margin:22px 0 8px;color:var(--accent2);}
+p{color:var(--ink);margin:8px 0;}
+.sub{color:var(--sub);}
+ul,ol{margin:6px 0;padding-left:20px;}
+li{margin-bottom:4px;font-size:.93rem;}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0;}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0;}
+@media(min-width:640px){.grid.g2{grid-template-columns:1fr 1fr;}.grid.g3{grid-template-columns:1fr 1fr 1fr;}}
+.grid .card h2{margin-top:0;font-size:.92rem;}
+.example{font-style:italic;color:var(--sub);border-left:3px solid var(--accent);padding-left:12px;margin:12px 0;font-size:.92rem;}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;font-size:.78rem;}
+.flow span{background:var(--panel);border:1px solid var(--accent);padding:5px 11px;border-radius:14px;color:var(--accent2);}
+.quiz{background:var(--panel);border:1px solid var(--accent);border-radius:10px;padding:16px 18px;margin:24px 0;}
+.qhead{text-transform:uppercase;font-size:.68rem;letter-spacing:.08em;color:var(--accent);margin-bottom:8px;font-weight:700;}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 13px;margin-bottom:7px;cursor:pointer;font-size:.87rem;color:var(--ink);}
+.opt:hover{border-color:var(--accent);}
+.opt.correct{border-color:var(--good);background:rgba(74,222,128,.12);}
+.opt.wrong{border-color:var(--bad);background:rgba(248,113,113,.12);}
+.feedback{margin-top:9px;font-size:.85rem;padding:9px 11px;border-radius:6px;display:none;}
+.feedback.show{display:block;}
+.feedback.good{background:rgba(74,222,128,.15);}
+.feedback.bad{background:rgba(248,113,113,.15);}
+.nav-btns{display:flex;justify-content:space-between;margin-top:30px;gap:10px;}
+button.pill{background:var(--accent);color:#000036;border:none;padding:10px 18px;border-radius:20px;cursor:pointer;font-size:.84rem;font-weight:700;}
+button.pill.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400;}
+button.pill:disabled{opacity:.35;cursor:default;}
+.projstep{display:flex;gap:10px;align-items:flex-start;margin:10px 0;}
+.projstep .n{background:var(--accent);color:#000036;font-weight:800;border-radius:50%;width:24px;height:24px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.78rem;}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="nav">
+    <div class="brand">⚡ JoshTheSparky<small>How to Learn the NEC</small></div>
+    <div class="tag">Stop memorizing answers. Start learning how to find them.</div>
+    <div class="progress-bar"><div class="progress-fill" id="pfill"></div></div>
+    <div class="progress-label" id="plabel"></div>
+    <ul class="navlist" id="navlist"></ul>
+  </nav>
+  <main class="main" id="main">
+    <div id="content"></div>
+    <div class="nav-btns">
+      <button class="pill ghost" id="prevBtn">← Back</button>
+      <button class="pill" id="completeBtn">Mark module complete</button>
+      <button class="pill ghost" id="nextBtn">Next →</button>
+    </div>
+  </main>
+</div>
+
+<script>
+const M = [
+{title:"Welcome", kicker:"Course Goal", body:`
+<h1>Learn the Code. Navigate it. Apply it. Verify it. Explain it.</h1>
+<p>You don't learn the NEC by memorizing the book — you learn how to <b>navigate</b> it, <b>understand</b> it, <b>apply</b> it, <b>verify</b> it, and <b>explain</b> it. That's the whole course.</p>
+<div class="card"><p class="sub">By the end you'll be able to: navigate the Code confidently, find the right Article/Part/Section/Table, understand definitions before applying rules, recognize when sections interact, use tables correctly, calculate what's actually required, distinguish shall / permitted / informational language, verify instead of assume, and explain why an answer is correct.</p></div>
+<p class="sub">15 modules, each ending in a quick check, plus a capstone final project. Progress saves in this browser.</p>`},
+
+{title:"1 · What Is the NEC?", kicker:"Module 1", body:`
+<h1>What Is the NEC?</h1>
+<div class="grid g3">
+<div class="card"><h2>The foundation</h2><ul><li>What NFPA 70 is</li><li>What the NEC is intended to accomplish</li><li>Code vs. law</li><li>Adoption by jurisdictions & the AHJ</li><li>Why your locally adopted edition matters</li></ul></div>
+<div class="card"><h2>How it's organized</h2><ul><li>Articles, Parts, Sections, Subsections</li><li>Tables & Figures</li><li>Informational Notes</li><li>Annexes & Chapters</li></ul></div>
+<div class="card"><h2>Mandatory vs. informational</h2><ul><li>Mandatory requirements ("shall")</li><li>Permissive language ("shall be permitted")</li><li>Explanatory material</li><li>Informational Notes — not enforceable</li></ul></div>
+</div>`,
+quiz:{q:"An Informational Note under a Code section is:",opts:["Enforceable, same as the rule above it","Explanatory only — not enforceable","A permissive rule"],correct:1}},
+
+{title:"2 · Stop Reading Like a Book", kicker:"Module 2", body:`
+<h1>Stop Reading the NEC Like a Book</h1>
+<p>The NEC isn't meant to be read straight through. It's meant to be searched.</p>
+<h2>1 — Start with the question</h2>
+<div class="example">"What is the minimum conductor size?" vs. "What is the required ampacity?" — those aren't necessarily the same question.</div>
+<h2>2 — Identify the subject</h2>
+<p class="sub">Conductors? Overcurrent protection? Grounding? Motors? Dwelling units? Services? Receptacles? Raceways? Equipment?</p>
+<h2>3 — Find the governing Article</h2>
+<div class="flow"><span>Subject</span><span>→ Article</span><span>→ Rule</span><span>→ Exception</span><span>→ Table</span><span>→ Calculation</span><span>→ Verification</span></div>`,
+quiz:{q:"Before searching the Code, the very first step is to:",opts:["Open Article 90","Pin down exactly what's being asked","Jump to the relevant table"],correct:1}},
+
+{title:"3 · Article 90", kicker:"Module 3", body:`
+<h1>Article 90: Learn How the Code Thinks</h1>
+<div class="grid g2">
+<div class="card"><h2>90.1–90.2</h2><ul><li><b>Purpose:</b> practical safeguarding of people/property</li><li><b>Scope:</b> what the NEC covers — and doesn't</li></ul></div>
+<div class="card"><h2>90.3 — Code Arrangement</h2><ul><li>Chapters 1–4 apply generally</li><li>Chapters 5–8 may supplement or modify Chapters 1–4</li><li>Chapter 9: tables, applied as referenced</li></ul></div>
+<div class="card"><h2>90.4 — Enforcement</h2><ul><li>The AHJ interprets and approves</li><li>Special permission & alternative methods</li></ul></div>
+<div class="card"><h2>90.5–90.9</h2><ul><li>Mandatory / permissive / explanatory language</li><li>Formal interpretations</li><li>Examination of equipment, wiring planning, units of measurement</li></ul></div>
+</div>
+<p class="sub">Challenge: read Article 90 once, cover to cover, like an electrician — not a student cramming.</p>`,
+quiz:{q:"Under 90.3, which chapters are allowed to modify the general rules in Chapters 1–4?",opts:["Chapters 5 through 8","Chapter 9 only","None — Chapters 1–4 always control"],correct:0}},
+
+{title:"4 · Article 100", kicker:"Module 4", body:`
+<h1>Article 100: Learn the Language</h1>
+<p>You can't effectively use the NEC if you don't know what its words mean.</p>
+<ul><li>General definitions vs. defined terms specific to an Article</li><li>Special meanings and context</li></ul>
+<div class="example">When the NEC defines a word, don't assume you know what it means just because you use it every day. That's a massive exam and field skill.</div>`,
+quiz:{q:"When a term you use casually every day also appears in Article 100, you should:",opts:["Use your everyday meaning — it's usually close enough","Check the Article 100 definition before applying the rule","Skip the definition and go straight to the rule text"],correct:1}},
+
+{title:"5 · Find a Code Rule", kicker:"Module 5 · The Method", body:`
+<h1>Learn How to Find a Code Rule</h1>
+<p>The JoshTheSparky NEC Method™ — run every question through the same nine steps:</p>
+<ol>
+<li><b>Read</b> — read the question carefully</li>
+<li><b>Identify</b> — determine exactly what subject is involved</li>
+<li><b>Locate</b> — find the appropriate Article/Section</li>
+<li><b>Define</b> — check important Article 100 definitions</li>
+<li><b>Read</b> — the entire applicable section, not just one sentence</li>
+<li><b>Check</b> — exceptions, tables, notes, cross-references, special rules</li>
+<li><b>Calculate</b> — perform any required calculations</li>
+<li><b>Verify</b> — confirm the answer using the surrounding Code</li>
+<li><b>Explain</b> — explain why the answer is correct</li>
+</ol>
+<p class="sub">Getting "12 AWG" but not being able to explain why means you haven't necessarily mastered the problem.</p>`,
+quiz:{q:"The final step of the Method — Explain — matters because:",opts:["It's required for exam credit","A correct answer without a correct reason isn't mastery yet","It replaces the Verify step"],correct:1}},
+
+{title:"6 · Sections Connect", kicker:"Module 6", body:`
+<h1>Learn How NEC Sections Connect</h1>
+<p>This is where students move from memorizing Code to actually understanding it. The answer doesn't always live in one place.</p>
+<div class="flow"><span>Art. 100 definition</span><span>→ 310 conductor rules</span><span>→ 110.14 terminations</span><span>→ 310.16 ampacity table</span><span>→ temp. correction</span><span>→ adjustment factors</span><span>→ equipment rating</span><span>→ overcurrent protection</span></div>
+<p class="sub">The NEC is interconnected — that's one of the biggest lessons of this whole course.</p>`,
+quiz:{q:"A single conductor-sizing problem can require pulling from:",opts:["Exactly one Article, always","Multiple interacting Articles and Tables","Only Article 310"],correct:1}},
+
+{title:"7 · Tables Aren't Cheat Sheets", kicker:"Module 7", body:`
+<h1>Tables Are Not Cheat Sheets</h1>
+<p>Before using any table, ask:</p>
+<ul><li>What does this table cover?</li><li>What conditions does it assume?</li><li>What units are being used?</li><li>What column applies?</li><li>Are there exceptions?</li><li>Is another section modifying this table?</li><li>Do I actually qualify to use this table?</li></ul>
+<p class="sub">Practice with: 310.16 · 250.102(C) · 250.122 · 300.5 · 430-series tables · dwelling tables · demand-factor tables</p>`,
+quiz:{q:"Before pulling a number from a table, you should first confirm:",opts:["That you actually qualify to use that table under the stated conditions","That the table is the shortest one available","That the number is in amps"],correct:0}},
+
+{title:"8 · Calculations", kicker:"Module 8", body:`
+<h1>Calculations</h1>
+<p>Learning the NEC isn't just reading — you need to apply numbers to Code rules.</p>
+<div class="grid g2">
+<div class="card"><h2>Core topics</h2><ul><li>Ohm's Law: E, I, R, P</li><li>Power: Watts, VA, kW, kVA</li><li>Single-phase & three-phase calculations</li><li>Continuous loads</li></ul></div>
+<div class="card"><h2>Applied topics</h2><ul><li>Ampacity, voltage drop, conductor sizing</li><li>Overcurrent protection</li><li>Box fill, raceway/conduit fill</li><li>Dwelling & demand-factor calcs, motor calcs</li></ul></div>
+</div>
+<div class="example">Don't calculate just because a calculation exists. First determine whether the NEC actually requires that calculation.</div>`,
+quiz:{q:"Before running any calculation, the first question should be:",opts:["Which formula is fastest?","Does the NEC actually require this calculation here?","Is the answer in amps or volts?"],correct:1}},
+
+{title:"9 · Exceptions & Cross-References", kicker:"Module 9", body:`
+<h1>Exceptions, Notes & Cross-References</h1>
+<p>Learn to recognize the language that changes an answer:</p>
+<ul><li><b>Exception:</b> ...</li><li><b>Informational Note:</b> ...</li><li>See also...</li><li>As permitted by...</li><li>Where permitted...</li></ul>
+<div class="flow"><span>Rule</span><span>→ Exception</span><span>→ Related Rule</span><span>→ Table</span><span>→ Application</span></div>
+<p class="sub">The goal: stop finding one sentence and declaring "that's the answer."</p>`,
+quiz:{q:"Finding a rule that seems to answer the question means you should:",opts:["Stop there — that's the answer","Keep reading for exceptions, notes, and cross-references before deciding","Move to the next question"],correct:1}},
+
+{title:"10 · Attacking Code Questions", kicker:"Module 10", body:`
+<h1>Code Questions: Attack the Question First</h1>
+<div class="example">"A dwelling has..." — STOP. What information actually matters?</div>
+<ol>
+<li>Identify the subject</li>
+<li>Identify the relevant Article</li>
+<li>Find the governing rule</li>
+<li>Determine whether a special dwelling rule applies</li>
+<li>Perform the calculation</li>
+<li>Verify</li>
+<li>Answer</li>
+</ol>
+<p class="sub">This turns every practice question into a lesson in methodology, not a guess.</p>`,
+quiz:{q:"When a question mentions a dwelling unit specifically, step 4 asks you to check:",opts:["Whether a special dwelling rule modifies the general rule","Whether the dwelling is over 1000V","Nothing — dwelling is just flavor text"],correct:0}},
+
+{title:"11 · Verify Yourself", kicker:"Module 11", body:`
+<h1>Learn to Verify Yourself</h1>
+<p>Don't trust your first answer. Ask:</p>
+<ul><li>Did I use the correct edition?</li><li>Is this Code adopted in my jurisdiction?</li><li>Did I miss an exception?</li><li>Did I use the correct table?</li><li>Did I apply the correct definition?</li><li>Did another Article modify the general rule?</li><li>Did I actually answer the question being asked?</li></ul>
+<div class="example">Where did this answer come from? You should be able to point directly to the Code.</div>`,
+quiz:{q:"A good verification habit ends with being able to:",opts:["Recite the answer from memory","Point directly to the Code citation that supports it","Move on to the next question quickly"],correct:1}},
+
+{title:"12 · Memorization → Understanding", kicker:"Module 12", body:`
+<h1>From Memorization to Understanding</h1>
+<div class="grid g2">
+<div class="card"><h2>Bad study method</h2><p class="sub">"I need to memorize 310.16."</p></div>
+<div class="card"><h2>Better method</h2><p class="sub">"I need to understand when 310.16 applies, how to use it, and what rules modify it."</p></div>
+</div>
+<div class="flow"><span>Understand</span><span>→ Apply</span><span>→ Practice</span><span>→ Explain</span><span>→ Verify</span><span>→ Repeat</span></div>`,
+quiz:{q:"The better study method treats 310.16 as something to:",opts:["Memorize word for word","Understand — when it applies, how to use it, what modifies it","Skip, since it's just a table"],correct:1}},
+
+{title:"13 · Build Your Study System", kicker:"Module 13", body:`
+<h1>Build Your Own NEC Study System</h1>
+<div class="grid g3">
+<div class="card"><h2>Daily · 15–30 min</h2><ul><li>Read a Code section</li><li>Write down one thing learned</li><li>Answer one question</li></ul></div>
+<div class="card"><h2>Weekly</h2><ul><li>One Article</li><li>10–25 questions</li><li>One calculation</li><li>One explanation</li></ul></div>
+<div class="card"><h2>Monthly</h2><ul><li>Review previous Articles</li><li>Rework missed questions</li><li>Identify weak areas</li></ul></div>
+</div>
+<p class="sub">Built on spaced repetition and active recall — not simply rereading.</p>`,
+quiz:{q:"Spaced repetition and active recall are used here instead of:",opts:["Simply rereading the same material","Doing calculations","Taking practice quizzes"],correct:0}},
+
+{title:"14 · Teach It Back", kicker:"Module 14", body:`
+<h1>Teach It Back</h1>
+<p>Have the student explain: "Teach this Code rule to an apprentice." Then evaluate:</p>
+<ul><li>Did they identify the correct rule?</li><li>Did they explain the terminology?</li><li>Did they explain the calculation?</li><li>Did they mention exceptions?</li><li>Did they explain why?</li></ul>
+<div class="example">Final challenge: if you can't explain it, you probably don't understand it yet.</div>`,
+quiz:{q:"Struggling to teach a rule back to an apprentice usually means:",opts:["The rule is poorly written","You've found what to study next","You should pick an easier rule instead"],correct:1}},
+
+{title:"15 · The Learning Loop", kicker:"Module 15", body:`
+<h1>The NEC Learning Loop</h1>
+<p>A system students can keep using forever:</p>
+<div class="flow"><span>Question</span><span>→ Find</span><span>→ Read</span><span>→ Understand</span><span>→ Apply</span><span>→ Calculate</span><span>→ Verify</span><span>→ Explain</span><span>→ Practice</span><span>→ Review</span><span>→ Teach</span><span>→ Repeat</span></div>
+<div class="card"><p>Not "congratulations, you've memorized the NEC." Instead: <b>you now know how to keep learning the NEC.</b></p></div>`},
+
+{title:"🎓 Final Project", kicker:"Capstone", body:`
+<h1>Final Course Project</h1>
+<p>Not a normal multiple-choice test. You'll receive 5–10 NEC problems covering different skills. For each one, provide:</p>
+<div class="projstep"><div class="n">1</div><p>Answer</p></div>
+<div class="projstep"><div class="n">2</div><p>Code reference</p></div>
+<div class="projstep"><div class="n">3</div><p>Calculation, if applicable</p></div>
+<div class="projstep"><div class="n">4</div><p>Explanation</p></div>
+<div class="projstep"><div class="n">5</div><p>Verification</p></div>
+<div class="card"><p>Then one completely unfamiliar question. The real test: <b>can you figure out where to start when you don't already know the answer?</b> That's the ultimate measure of whether you learned how to learn the NEC.</p></div>`}
+];
+
+let current = 0, done = [];
+function load(){ try{ done = JSON.parse(localStorage.getItem('jts-nec-progress')||'[]'); }catch(e){ done=[]; } }
+function save(){ try{ localStorage.setItem('jts-nec-progress', JSON.stringify(done)); }catch(e){} }
+
+function renderNav(){
+  const nl = document.getElementById('navlist'); nl.innerHTML='';
+  M.forEach((m,i)=>{
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.className = 'navbtn'+(i===current?' active':'')+(done.includes(i)?' done':'');
+    b.innerHTML = '<span class="dot">'+(done.includes(i)?'✓':(i+1))+'</span>'+m.title;
+    b.onclick = ()=>{ current=i; render(); };
+    li.appendChild(b); nl.appendChild(li);
+  });
+  const pct = Math.round((done.length/M.length)*100);
+  document.getElementById('pfill').style.width = pct+'%';
+  document.getElementById('plabel').textContent = done.length+' of '+M.length+' complete';
+}
+
+function render(){
+  const m = M[current];
+  let html = '<div class="kicker">'+m.kicker+'</div>' + m.body;
+  if(m.quiz){
+    html += '<div class="quiz" id="qz"><div class="qhead">Knowledge check</div><p><b>'+m.quiz.q+'</b></p>';
+    m.quiz.opts.forEach((o,i)=>{ html += '<button class="opt" data-i="'+i+'">'+o+'</button>'; });
+    html += '<div class="feedback"></div></div>';
+  }
+  document.getElementById('content').innerHTML = html;
+  if(m.quiz){
+    const qz = document.getElementById('qz');
+    const opts = qz.querySelectorAll('.opt');
+    const fb = qz.querySelector('.feedback');
+    opts.forEach(o=>{
+      o.onclick = ()=>{
+        if(o.dataset.locked) return;
+        opts.forEach(x=>x.dataset.locked='1');
+        opts.forEach(x=>{
+          if(Number(x.dataset.i)===m.quiz.correct) x.classList.add('correct');
+          else if(x===o) x.classList.add('wrong');
+        });
+        fb.classList.add('show');
+        if(Number(o.dataset.i)===m.quiz.correct){ fb.classList.add('good'); fb.textContent="That's right."; }
+        else{ fb.classList.add('bad'); fb.textContent="Not quite — the highlighted option is correct."; }
+      };
+    });
+  }
+  document.getElementById('prevBtn').disabled = current===0;
+  document.getElementById('nextBtn').disabled = current===M.length-1;
+  document.getElementById('completeBtn').textContent = done.includes(current) ? '✓ Completed' : 'Mark module complete';
+  renderNav();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+document.getElementById('prevBtn').onclick = ()=>{ if(current>0){current--; render();} };
+document.getElementById('nextBtn').onclick = ()=>{ if(current<M.length-1){current++; render();} };
+document.getElementById('completeBtn').onclick = ()=>{ if(!done.includes(current)){done.push(current); save();} render(); };
+
+load(); render();
+</script>
+</body>
+</html>

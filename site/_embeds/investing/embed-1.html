@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparky's Investing Terminal</title>
+<style>
+:root{--bg:#0b0d10;--card:#14181f;--line:#2a313d;--text:#e9edf3;--yellow:#FFE600;--blue:#00B3FF;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto}
+h1{color:var(--yellow);font:700 26px/1.2 var(--mono);margin:0}
+h2{color:var(--blue);font:700 16px var(--mono);margin:0 0 10px}
+h3{color:var(--yellow);font-size:15px;margin:16px 0 6px}
+a{color:var(--blue);overflow-wrap:anywhere}
+.disc{border-left:4px solid var(--yellow);padding:6px 10px;margin:12px 0;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:6px}
+button,input,select{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:8px 12px}
+button{cursor:pointer;border-color:var(--blue)}
+button[aria-selected=true],button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#000}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+label{display:block;font-size:14px}
+label input,label select{display:block;width:100%}
+.out{font-size:17px;margin-top:12px}
+.note{font-size:13px;opacity:.8}
+.big{font:700 24px var(--mono)}
+svg{width:100%;height:180px;display:block}
+img{max-width:100%;background:#fff;border-radius:6px}
+li{margin:4px 0}
+footer{font-size:13px;text-align:center;margin-top:20px;opacity:.85}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff;color:#000}h1,h2,h3,a{color:#000}.card,.disc{background:#fff;border-color:#999}
+  [role=tablist],.widget,button{display:none!important}
+  [role=tabpanel]{display:block!important}
+  input,select{background:#fff;color:#000}
+  a[href^=http]::after{content:" (" attr(href) ")";font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>⚡ Sparky's Investing Terminal</h1>
+  <div>Personal learning log · Not financial advice</div>
+  <p class="disc">This is my personal learning journal and library, not financial advice. I'm not a financial advisor. Do your own research.</p>
+</header>
+<noscript><p class="card">This terminal needs JavaScript turned on.</p></noscript>
+<nav role="tablist" aria-label="Log sections" id="tabs"></nav>
+
+<section role="tabpanel" id="markets" data-tab="Markets">
+  <div class="card">
+    <h2>LOG <span class="today"></span> // CRYPTO</h2>
+    <div class="grid" id="prices">Loading…</div>
+    <p>
+      <button data-coin="bitcoin" aria-pressed="true">Bitcoin</button>
+      <button data-coin="ethereum" aria-pressed="false">Ethereum</button>
+      <button data-days="7" aria-pressed="false">7D</button>
+      <button data-days="30" aria-pressed="true">30D</button>
+      <button data-days="365" aria-pressed="false">1Y</button>
+    </p>
+    <div id="chart">Loading…</div>
+    <p class="note" id="updated"></p>
+    <p class="note">Source: <a href="https://www.coingecko.com/">CoinGecko</a></p>
+  </div>
+  <div class="card">
+    <h2>LOG // INDEXES</h2>
+    <div class="widget" id="indexes"></div>
+    <p class="note">The widget tracks look-alike contracts (CFDs), so numbers can differ from the official index. If it's blank, live data is unavailable right now. Check <a href="https://www.investing.com/indices/us-spx-500">S&amp;P 500</a>, <a href="https://www.investing.com/indices/nasdaq-composite">Nasdaq</a> or <a href="https://www.investing.com/indices/us-30">Dow</a>.</p>
+  </div>
+  <div class="card">
+    <h2>LOG // RATES, INFLATION, COPPER (FRED)</h2>
+    <div class="grid" id="fred"></div>
+  </div>
+</section>
+
+<section role="tabpanel" id="calc" data-tab="Calculators">
+  <form class="card" id="ci">
+    <h2>LOG // COMPOUND INTEREST</h2>
+    <p class="note">In words: each period, the balance earns the yearly rate divided by the periods per year, and contributions are added along the way (end of each month).</p>
+    <div class="grid">
+      <label>Starting amount ($)<input name="start" type="number" min="0" value="1000"></label>
+      <label>Monthly contribution ($)<input name="monthly" type="number" min="0" value="100"></label>
+      <label>Yearly rate (%, assumption)<input name="rate" type="number" step="0.1" value="6"></label>
+      <label>Years<input name="years" type="number" min="1" max="70" value="20"></label>
+      <label>Compounding<select name="n"><option value="12">Monthly</option><option value="4">Quarterly</option><option value="1">Yearly</option><option value="365">Daily</option></select></label>
+    </div>
+    <div class="out" aria-live="polite"></div>
+    <p class="note">Example numbers, not mine. An illustration based on the numbers entered. Returns aren't guaranteed.</p>
+  </form>
+  <form class="card" id="match">
+    <h2>LOG // 401(K) MATCH</h2>
+    <p class="note">In words: my contribution is salary × my percent. The employer adds the match rate on my contribution, up to the cap percent of salary.</p>
+    <div class="grid">
+      <label>Salary ($)<input name="salary" type="number" min="0" value="50000"></label>
+      <label>My contribution (%)<input name="pct" type="number" min="0" max="100" value="4"></label>
+      <label>Match rate (%)<input name="rate" type="number" min="0" value="50"></label>
+      <label>On the first (% of salary)<input name="cap" type="number" min="0" value="6"></label>
+      <label>Yearly limit ($, optional)<input name="limit" type="number" min="0"></label>
+    </div>
+    <div class="out" aria-live="polite"></div>
+    <p class="note">Check current limits at the <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500">IRS</a>. An illustration based on the numbers entered. Plan rules vary, and returns aren't guaranteed.</p>
+  </form>
+  <form class="card" id="dca">
+    <h2>LOG // DOLLAR-COST AVERAGING</h2>
+    <p class="note">In words: the same amount goes in every period, and each deposit grows at the assumed rate for the time left. Real prices move up and down. <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging">What DCA means</a></p>
+    <div class="grid">
+      <label>Amount per period ($)<input name="amount" type="number" min="0" value="50"></label>
+      <label>How often<select name="per"><option value="52">Weekly</option><option value="26">Every 2 weeks</option><option value="12">Monthly</option></select></label>
+      <label>Number of periods<input name="count" type="number" min="1" max="5000" value="104"></label>
+      <label>Yearly rate (%, assumption)<input name="rate" type="number" step="0.1" value="6"></label>
+    </div>
+    <div class="out" aria-live="polite"></div>
+    <p class="note">An illustration based on the numbers entered. Returns aren't guaranteed, and you can lose money.</p>
+  </form>
+</section>
+
+<section role="tabpanel" id="list" data-tab="Sparky List">
+  <div class="card">
+    <h2>LOG // SPARKY LIST WATCHLIST</h2>
+    <p class="disc">Educational only, not buy recommendations, do your own research.</p>
+    <div class="widget" id="quotes"></div>
+    <p class="note">Some symbols may not show in the free widget. Every name below links to its quote page. Southwire and Graybar aren't publicly traded.</p>
+    <div id="tickers"></div>
+  </div>
+</section>
+
+<section role="tabpanel" id="links" data-tab="Library">
+  <div class="card"><h2>LOG // LINKS &amp; SOURCES</h2><ul id="sources"></ul></div>
+  <div class="card"><h2>LOG // LEARN MORE</h2><div id="learn"></div></div>
+  <div class="card"><h2>LOG // MY DIVISIONS</h2><ul id="divisions"></ul></div>
+</section>
+
+<footer>
+  <p>Part of the JoshTheSparky network · <a href="https://www.joshthesparky.com">https://www.joshthesparky.com</a> · Found a bug or wrong answer? Email <a href="mailto:ask@joshthesparky.com?subject=HELP">ask@joshthesparky.com</a> with HELP in the subject.</p>
+  <p>This is my personal learning journal and library, not financial advice. I'm not a financial advisor. Do your own research.</p>
+</footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const money = n => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: n < 100 ? 2 : 0 });
+$$(".today").forEach(e => e.textContent = new Date().toLocaleDateString("en-CA"));
+
+/* ---------- TABS (click or arrow keys) ---------- */
+const panels = $$("[role=tabpanel]");
+const tabs = panels.map((p, i) => {
+  const b = document.createElement("button");
+  b.textContent = p.dataset.tab;
+  b.setAttribute("role", "tab");
+  b.setAttribute("aria-controls", p.id);
+  b.onclick = () => show(i);
+  b.onkeydown = e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { const n = (i + step + panels.length) % panels.length; show(n); tabs[n].focus(); }
+  };
+  $("#tabs").append(b);
+  return b;
+});
+function show(n) {
+  panels.forEach((p, i) => { p.hidden = i !== n; tabs[i].setAttribute("aria-selected", i === n); tabs[i].tabIndex = i === n ? 0 : -1; });
+  if (panels[n].id === "list") loadQuotes();
+}
+
+/* ---------- DATA LOADING: CoinGecko ---------- */
+const API = "https://api.coingecko.com/api/v3";
+const cache = {};                       // last good data, kept in memory only
+let coin = "bitcoin", days = 30;
+
+// Reuse an answer for 60 seconds. If a request fails, fall back to the last good one.
+async function getJSON(url) {
+  const hit = cache[url];
+  if (hit && Date.now() - hit.at < 60000) return hit;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(res.status);
+    return cache[url] = { at: Date.now(), data: await res.json() };
+  } catch (err) {
+    if (hit) return { ...hit, stale: true };
+    throw err;
+  }
+}
+
+/* ---------- FALLBACK: never show made-up numbers ---------- */
+const DOWN = 'Live data unavailable right now. See <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> or <a href="https://www.investing.com/crypto" target="_blank" rel="noopener">Investing.com</a>.';
+
+async function loadPrices() {
+  try {
+    const r = await getJSON(API + "/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true");
+    $("#prices").innerHTML = ["bitcoin", "ethereum"].map(id => {
+      const d = r.data[id], change = d.usd_24h_change;
+      return `<div><div>${id === "bitcoin" ? "Bitcoin" : "Ethereum"}</div><div class="big">${money(d.usd)}</div><div>${change >= 0 ? "▲" : "▼"} ${Math.abs(change).toFixed(2)}% (24h)</div></div>`;
+    }).join("");
+    $("#updated").textContent = "Last updated " + new Date(r.at).toLocaleString() + (r.stale ? " (refresh failed, showing older data)" : "");
+  } catch { $("#prices").innerHTML = DOWN; $("#updated").textContent = ""; }
+}
+
+/* ---------- CHARTS (plain SVG, no library) ---------- */
+function line(values, label) {
+  const min = Math.min(...values), max = Math.max(...values), span = max - min || 1;
+  const pts = values.map((v, i) => `${(i / (values.length - 1 || 1)) * 600},${170 - ((v - min) / span) * 160}`).join(" ");
+  return `<svg viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="${label}"><polyline points="${pts}" fill="none" stroke="#00B3FF" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="note">Low ${money(min)} · High ${money(max)}</div>`;
+}
+async function loadChart() {
+  const want = coin + days;
+  try {
+    const r = await getJSON(`${API}/coins/${coin}/market_chart?vs_currency=usd&days=${days}`);
+    if (want !== coin + days) return;   // a newer button was pressed
+    $("#chart").innerHTML = line(r.data.prices.map(p => p[1]), `${coin} price, last ${days} days`);
+  } catch { if (want === coin + days) $("#chart").innerHTML = DOWN; }
+}
+$$("[data-coin],[data-days]").forEach(b => b.onclick = () => {
+  const key = b.dataset.coin ? "coin" : "days";
+  if (key === "coin") coin = b.dataset.coin; else days = +b.dataset.days;
+  $$(`[data-${key}]`).forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("#chart").textContent = "Loading…";
+  loadChart();
+});
+
+/* ---------- FRED chart pictures ---------- */
+[["CPIAUCSL", "Inflation (CPI)"], ["FEDFUNDS", "Fed funds rate"], ["DGS10", "10-year Treasury"], ["MORTGAGE30US", "30-year mortgage"], ["PCOPPUSDM", "Copper price"]].forEach(([id, name]) => {
+  const box = document.createElement("div");
+  box.innerHTML = `<h3>${name}</h3><img alt="${name} chart from FRED" loading="lazy"><div><a href="https://fred.stlouisfed.org/series/${id}">View on FRED</a></div>`;
+  const img = box.querySelector("img");
+  img.onerror = () => img.replaceWith("Live data unavailable right now.");
+  img.src = "https://fred.stlouisfed.org/graph/fredgraph.png?id=" + id;
+  $("#fred").append(box);
+});
+
+/* ---------- CALCULATORS ---------- */
+const num = (form, name) => Math.max(0, parseFloat(form.elements[name].value) || 0);
+function calc(id, fn) {
+  const form = $("#" + id), out = form.querySelector(".out");
+  const run = () => out.innerHTML = fn(form);
+  form.oninput = run;
+  form.onsubmit = e => e.preventDefault();
+  run();
+}
+const result = (rows) => "<b>Illustration based on the numbers entered:</b><br>" + rows.join("<br>");
+
+calc("ci", f => {
+  const start = num(f, "start"), monthly = num(f, "monthly"), years = Math.min(70, Math.max(1, Math.round(num(f, "years"))));
+  const n = num(f, "n"), rate = (parseFloat(f.elements.rate.value) || 0) / 100;
+  // turn the chosen compounding into the matching monthly growth
+  const m = Math.pow(1 + rate / n, n / 12);
+  let balance = start; const points = [start];
+  for (let i = 1; i <= years * 12; i++) { balance = balance * m + monthly; if (i % 12 === 0) points.push(balance); }
+  const put = start + monthly * years * 12;
+  return result([`Ending balance: <b>${money(balance)}</b>`, `Total contributed: ${money(put)}`, `Growth: ${money(balance - put)}`]) + line(points, "Balance by year");
+});
+
+calc("match", f => {
+  const salary = num(f, "salary"), pct = num(f, "pct"), cap = num(f, "cap"), limit = num(f, "limit");
+  let mine = salary * pct / 100;
+  if (limit) mine = Math.min(mine, limit);
+  const theirs = Math.min(mine, salary * cap / 100) * num(f, "rate") / 100;
+  const full = mine >= salary * cap / 100;
+  return result([`My contribution: <b>${money(mine)}</b> a year`, `Employer match: <b>${money(theirs)}</b> a year`,
+    full ? "✅ Full match reached" : `Full match not reached. It takes ${money(salary * cap / 100)} a year (${cap}% of salary).`]);
+});
+
+calc("dca", f => {
+  const amount = num(f, "amount"), per = num(f, "per"), count = Math.min(5000, Math.round(num(f, "count")));
+  const r = (parseFloat(f.elements.rate.value) || 0) / 100 / per;
+  let value = 0;
+  for (let i = 0; i < count; i++) value = value * (1 + r) + amount;
+  return result([`Total invested: ${money(amount * count)}`, `Illustrated value: <b>${money(value)}</b>`]);
+});
+
+/* ---------- WIDGETS: TradingView (loaded only when needed) ---------- */
+function widget(box, name, config) {
+  const s = document.createElement("script");
+  s.src = `https://s3.tradingview.com/external-embedding/embed-widget-${name}.js`;
+  s.async = true;
+  s.textContent = JSON.stringify({ colorTheme: "dark", isTransparent: true, locale: "en", width: "100%", ...config });
+  s.onerror = () => box.innerHTML = 'Live data unavailable right now. See <a href="https://www.investing.com/" target="_blank" rel="noopener">Investing.com</a>.';
+  box.append(s);
+}
+const groups = [
+  ["Metals & commodities", "AMEX:CPER AMEX:COPX AMEX:SLV AMEX:URA COMEX:HG1! COMEX:ALI1!"],
+  ["Grid, utilities & infrastructure ETFs", "AMEX:XLU NASDAQ:GRID AMEX:PAVE AMEX:NLR NASDAQ:ICLN"],
+  ["Electrical equipment makers", "NYSE:ETN NYSE:HUBB NYSE:NVT EURONEXT:SU SIX:ABBN XETR:SIE NYSE:GNRC NYSE:VRT"],
+  ["Wire & cable", "MIL:PRY"],
+  ["Electrical contractors & services", "NYSE:PWR NASDAQ:MYRG NYSE:EME NYSE:FIX NASDAQ:IESC"],
+  ["Distributors", "NYSE:WCC"],
+  ["Tool brand parent companies", "HKEX:669 NYSE:SWK NYSE:SNA TSE:6586"],
+  ["Data centers, AI power & EV charging", "NASDAQ:EQIX NYSE:DLR NASDAQ:CEG NYSE:CHPT"],
+  ["Massachusetts utilities", "NYSE:ES NYSE:NGG"]
+];
+const quoteURL = s => "https://www.tradingview.com/symbols/" + s.replace(":", "-") + "/";
+$("#tickers").innerHTML = groups.map(([g, list]) => `<h3>${g}</h3><p>${list.split(" ").map(s => `<a href="${quoteURL(s)}">${s}</a>`).join(" · ")}</p>`).join("");
+let quotesLoaded = false;
+function loadQuotes() {
+  if (quotesLoaded) return;
+  quotesLoaded = true;
+  widget($("#quotes"), "market-quotes", { height: 600, symbolsGroups: groups.map(([name, list]) => ({ name, symbols: list.split(" ").map(s => ({ name: s })) })) });
+}
+
+/* ---------- LIBRARY PANELS ---------- */
+const item = ([name, url, note]) => `<li><a href="${url}">${name}</a>${note ? " — " + note : ""}</li>`;
+$("#sources").innerHTML = [
+  ["Investor.gov (SEC)", "https://www.investor.gov/"], ["FINRA Investor Education", "https://www.finra.org/investors"], ["FINRA BrokerCheck", "https://brokercheck.finra.org/"],
+  ["CFPB", "https://www.consumerfinance.gov/"], ["IRS Retirement Plans", "https://www.irs.gov/retirement-plans/traditional-and-roth-iras"], ["DOL EBSA", "https://www.dol.gov/agencies/ebsa"],
+  ["FRED", "https://fred.stlouisfed.org/"], ["Mass.gov DOR", "https://www.mass.gov/dor"], ["Investopedia", "https://www.investopedia.com/"],
+  ["Investing.com", "https://www.investing.com/"], ["CoinGecko", "https://www.coingecko.com/"], ["CoinDesk", "https://www.coindesk.com/"]
+].map(item).join("");
+const learn = {
+  "Getting started & community": [
+    ["Bogleheads Wiki", "https://www.bogleheads.org/wiki/Getting_started", "free community roadmap for new investors"],
+    ["Bogleheads forum", "https://www.bogleheads.org/forum/index.php", "community Q&A"],
+    ["Three-fund portfolio", "https://www.bogleheads.org/wiki/Three-fund_portfolio", "simple index-fund approach"],
+    ["Morningstar", "https://www.morningstar.com/", "independent fund and stock research"],
+    ["NerdWallet: How to start investing", "https://www.nerdwallet.com/article/investing/how-to-start-investing", "beginner walkthrough"],
+    ["NerdWallet: How to make a budget", "https://www.nerdwallet.com/article/finance/how-to-budget", "step-by-step budgeting"]],
+  "Podcasts": [
+    ["Planet Money", "https://www.npr.org/podcasts/510289/planet-money", "economics stories"],
+    ["The Indicator", "https://www.npr.org/podcasts/510325/the-indicator-from-planet-money", "short daily explainers"],
+    ["Afford Anything", "https://affordanything.com/podcast/", "money and financial independence"],
+    ["The Rational Reminder", "https://rationalreminder.ca/podcast", "evidence-based investing"],
+    ["Bogleheads on Investing", "https://bogleheads.podbean.com/", "long-term, low-cost investing interviews"]],
+  "YouTube": [
+    ["Ben Felix", "https://www.youtube.com/@BenFelixCSI", "research-backed investing"],
+    ["The Plain Bagel", "https://www.youtube.com/@ThePlainBagel", "calm market explainers"],
+    ["The Money Guy Show", "https://www.youtube.com/@MoneyGuyShow", "personal finance and retirement"],
+    ["Two Cents (PBS)", "https://www.youtube.com/@TwoCentsPBS", "short money basics"]],
+  "Crypto": [
+    ["Coin Bureau", "https://www.youtube.com/@CoinBureau", "crypto explainers; cross-check opinions"],
+    ["Andreas Antonopoulos", "https://www.youtube.com/@aantonop", "Bitcoin education; no new uploads since Dec 2024"],
+    ["bitcoin.org Getting started", "https://bitcoin.org/en/getting-started"],
+    ["ethereum.org Learn", "https://ethereum.org/en/learn/"]]
+};
+$("#learn").innerHTML = Object.entries(learn).map(([g, l]) => `<h3>${g}</h3><ul>${l.map(item).join("")}</ul>`).join("");
+const base = "https://www.joshthesparky.com/learn/investment-learning";
+$("#divisions").innerHTML = [["Hub", ""], ["Money Basics & Budgeting", "/finance"], ["401(k), IRA & Retirement", "/401k"], ["Stocks & ETFs", "/stocks"], ["Taxes & Accounts", "/taxes"],
+  ["Real Estate", "/realestate"], ["Crypto", "/crypto"], ["Tools & Calculators", "/tools"], ["The Sparky List", "/sparky-list"], ["Business", "/business"],
+  ["Brand", "/business/branding"], ["Alternative Investing", "/alternative"]].map(([n, p]) => item([n, base + p])).join("");
+
+/* ---------- START ---------- */
+$$("a[href^=http]").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+show(0);
+widget($("#indexes"), "market-overview", { height: 320, showChart: false, tabs: [{ title: "US", symbols: [
+  { s: "FOREXCOM:SPXUSD", d: "S&P 500" }, { s: "FOREXCOM:NSXUSD", d: "Nasdaq 100" }, { s: "FOREXCOM:DJI", d: "Dow" }] }] });
+loadPrices(); loadChart();
+setInterval(() => { if (!document.hidden) { loadPrices(); loadChart(); } }, 60000);
+</script>
+</body>
+</html>

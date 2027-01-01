@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 NEC Brain Busters (25) | JoshTheSparky</title>
+<!--
+  EMBED: host this file on your site and drop it in with:
+  <iframe src="/path/JoshTheSparky-NEC-Brain-Busters-25.html" style="width:100%;border:0;min-height:700px" id="jts-quiz25" title="2026 NEC Brain Busters"></iframe>
+  Optional auto-resize (paste on the parent page):
+  <script>addEventListener('message',function(e){if(e.data&&e.data.type==='jts-quiz-height'){document.getElementById('jts-quiz25').style.height=e.data.height+'px'}})</script>
+-->
+<style>
+:root{
+  --bg:#000036; --panel:#06065e; --line:#3a3aff;
+  --gold:#ffd400; --cyan:#00e5ff; --text:#f2f4ff; --muted:#9fa6e8;
+  --good:#39ff14; --bad:#ff5a5a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:Verdana,Tahoma,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+body{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 3px)}
+.mono{font-family:"Courier New",Courier,monospace}
+#app{max-width:760px;margin:0 auto;padding:12px}
+.window{border:3px solid var(--gold);background:var(--panel);box-shadow:6px 6px 0 #00001a}
+.titlebar{background:linear-gradient(90deg,#1a1aff,#000036);color:var(--gold);padding:8px 12px;
+  font-family:"Courier New",Courier,monospace;font-weight:700;letter-spacing:1px;font-size:15px;
+  border-bottom:3px solid var(--gold);display:flex;justify-content:space-between;gap:8px}
+.titlebar span:last-child{color:var(--cyan);white-space:nowrap}
+.body{padding:14px}
+h1,h2{font-family:"Courier New",Courier,monospace;color:var(--gold);margin:0 0 8px;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:24px;text-align:center;text-shadow:3px 3px 0 #000}
+h2{font-size:18px}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.sub{color:var(--cyan);font-family:"Courier New",monospace;text-align:center;margin:0 0 14px}
+
+.btn{font-family:"Courier New",Courier,monospace;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:1px;
+  background:var(--gold);color:#000036;border:3px outset #fff27a;padding:10px 16px;min-height:46px;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:#ffe84d}
+.btn:active{border-style:inset;transform:translate(1px,1px)}
+.btn.alt{background:#1a1aff;color:#fff;border-color:#6d6dff}
+.btn.alt:hover{background:#3030ff}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.row.split{justify-content:space-between}
+.row.split .btn{flex:1 1 0;min-width:110px}
+
+.prog{margin-bottom:12px}
+.prog-top{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:14px;color:var(--cyan);margin-bottom:4px}
+.bar{height:20px;background:#000020;border:2px solid var(--gold);padding:2px;display:flex;gap:2px}
+.seg{flex:1;background:#14145a}
+.seg.on{background:var(--gold)}
+.seg.good{background:var(--good)}
+.seg.bad{background:var(--bad)}
+
+.tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:14px}
+.tile{font-family:"Courier New",monospace;font-weight:700;font-size:15px;padding:0;min-height:40px;
+  background:#14145a;color:var(--text);border:2px solid var(--line);cursor:pointer;touch-action:manipulation}
+.tile.ans{background:#2a2ad0;border-color:var(--cyan)}
+.tile.cur{outline:3px solid var(--gold);outline-offset:1px;color:var(--gold)}
+.tile.good{background:#0d5a0d;border-color:var(--good)}
+.tile.bad{background:#6a0f0f;border-color:var(--bad)}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(5,1fr)}.tile{min-height:44px}}
+
+.qlabel{font-family:"Courier New",monospace;color:var(--gold);font-weight:700;font-size:15px;letter-spacing:1px;margin-bottom:6px}
+.qtext{font-size:17px;margin:0 0 14px;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:#0f0f8f;color:var(--text);border:3px outset #5a5aff;padding:11px 12px;font:inherit;font-size:16px;
+  cursor:pointer;min-height:52px;touch-action:manipulation}
+.opt:hover{background:#1c1cb8}
+.opt .ltr{flex:0 0 32px;height:32px;display:flex;align-items:center;justify-content:center;
+  background:var(--gold);color:#000036;font-family:"Courier New",monospace;font-weight:700;font-size:17px}
+.opt.sel{background:#2a2ad0;border:3px solid var(--gold)}
+.opt.sel .ltr{background:var(--cyan)}
+.opt.locked{cursor:default}
+.opt.right{background:#0d5a0d;border:3px solid var(--good)}
+.opt.wrong{background:#6a0f0f;border:3px solid var(--bad)}
+.hint{margin-top:12px;border:2px dashed var(--cyan);padding:10px 12px;color:var(--cyan);background:#00002a}
+.explain{margin-top:14px;border:3px solid var(--gold);background:#00002a;padding:12px}
+.explain b.k{color:var(--gold);font-family:"Courier New",monospace;letter-spacing:1px}
+.verdict{font-family:"Courier New",monospace;font-weight:700;font-size:18px;margin-bottom:6px}
+.verdict.good{color:var(--good)}.verdict.bad{color:var(--bad)}
+.warn{margin-top:12px;border:3px solid var(--bad);background:#2a0000;padding:10px 12px}
+
+.score{font-family:"Courier New",monospace;font-size:56px;font-weight:700;color:var(--gold);text-align:center;text-shadow:4px 4px 0 #000;line-height:1.1}
+.rating{text-align:center;color:var(--cyan);font-family:"Courier New",monospace;font-size:18px;margin:6px 0 14px}
+.footer{text-align:center;color:var(--gold);font-family:"Courier New",monospace;margin:14px 0 6px;letter-spacing:1px;font-size:14px}
+.footer small{color:var(--muted);display:block}
+
+#printSheet{display:none}
+@media print{
+  body{background:#fff;color:#000;background-image:none}
+  #app{display:none}
+  #printSheet{display:block;font-family:Arial,sans-serif;padding:0 8px}
+  #printSheet h1{color:#000;text-shadow:none;font-size:20px;text-align:left}
+  #printSheet .pq{margin:0 0 12px;page-break-inside:avoid}
+  #printSheet .po{margin-left:18px}
+  #printSheet .line{display:inline-block;width:80px;border-bottom:1px solid #000}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="printSheet"></div>
+
+<script>
+(function(){
+"use strict";
+
+var QUESTIONS = [
+ {q:"A 1200-ampere electrical service is supplied by three 600 kcmil THWN conductors in parallel per phase.\n\nWhat size main bonding jumper is required for the service?",
+  o:["250 kcmil Cu","4/0 AWG Cu","2/0 AWG Cu","1/0 AWG Cu"], a:0,
+  hint:"For parallel service conductors, determine the equivalent area first. If that equivalent area exceeds the table range, look for the rule that follows the table.",
+  ex:"Three 600 kcmil conductors in parallel give an equivalent area of 1,800 kcmil per phase. That is above the 1,100 kcmil limit of Table 250.102(C)(1), so the rule after the table applies: the bonding jumper must be at least 12.5% of the area of the ungrounded conductors. 1,800 x 0.125 = 225 kcmil, so the next standard size up is 250 kcmil Cu.",
+  ref:"250.102(C)(1), Table 250.102(C)(1)"},
+ {q:"A multifamily dwelling project contains four dwelling units and is being calculated using the standard method.\n\nAccording to the applicable dwelling-unit demand factor, what percentage is applied to the portion of the general lighting, small-appliance, and laundry load remaining after the first 3,000 VA?",
+  o:["35%","50%","43%","45%"], a:0,
+  hint:"Look at the dwelling-unit demand factors rather than trying to invent a percentage from the number of units.",
+  ex:"The dwelling-unit lighting demand factors are: first 3,000 VA at 100%, 3,001 to 120,000 VA at 35%, and the remainder over 120,000 VA at 25%. The number of units does not change the percentage in this table.",
+  ref:"Table 120.42 (formerly Table 220.42)"},
+ {q:"An electrician needs to install the following copper THHN/THWN-2 conductors in one raceway:\n- 8 x #2 AWG\n- 12 x #6 AWG\n- 10 x #10 AWG\n\nNo equipment grounding conductor is included, and the raceway is RMC.\n\nWhat is the minimum RMC trade size required?",
+  o:["3 in.","2½ in.","3½ in.","3¼ in."], a:1,
+  hint:"This is a mixed-conductor raceway-fill problem. Don't try to use one conductor size for the entire calculation.",
+  ex:"Conductor areas (Chapter 9, Table 5, THHN): #2 = 0.1158 sq in., #6 = 0.0507, #10 = 0.0211. Total = 8(0.1158) + 12(0.0507) + 10(0.0211) = 0.9264 + 0.6084 + 0.2110 = 1.746 sq in. With more than two conductors the fill limit is 40%. RMC 2 in. allows about 1.36 sq in. (too small), and RMC 2½ in. allows about 1.95 sq in., so 2½ in. is the minimum. (There is no 3¼ in. trade size.)",
+  ref:"Chapter 9 Notes, Table 1, Table 4 (RMC), Table 5"},
+ {q:"A box with a flush-type cover is recessed in a noncombustible surface.\n\nWhat is the maximum permitted gap at the edge of the box before the gap must be repaired?",
+  o:["1/16 in.","1/8 in.","1/4 in.","1/2 in."], a:1,
+  hint:"The question asks for the maximum gap at the edge, not the permitted recess depth.",
+  ex:"In walls or ceilings of concrete, tile, or other noncombustible material, a box may be set back no more than 6 mm (¼ in.) from the finished surface, and any gap at the edge of the box or fitting must be repaired so it is no greater than 3 mm (1/8 in.).",
+  ref:"314.20, 314.21"},
+ {q:"A pool pump motor is supplied directly by a branch circuit and is hardwired rather than connected by a receptacle.\n\nIs GFCI protection still required for the pool pump motor circuit?",
+  o:["Yes, GFCI protection is required whether the pump is cord-and-plug connected or hardwired.","No, GFCI protection is required only when a receptacle is used.","No, hardwired pool motors are exempt from GFCI requirements.","Yes, but only when the motor is within 6 ft of the pool."], a:0,
+  hint:"Don't let the word \"receptacle\" make you overlook what the GFCI requirement is actually protecting.",
+  ex:"Outlets supplying pool pump motors on 15 A or 20 A, 120 V through 240 V single-phase branch circuits require GFCI protection whether the motor is connected by a receptacle or by direct (hardwired) connection. The protection is for the circuit and motor, not just the receptacle.",
+  ref:"680.21(C)"},
+ {q:"A cable tray contains 600-volt-rated MC cable and medium-voltage cable rated over 1,000 volts.\n\nIs a physical barrier automatically required between the two types of cable?",
+  o:["Yes, a barrier is always required between all voltage classes.","No, the 600-volt-rated MC cable may be installed with the medium-voltage cable without a barrier under the applicable NEC conditions.","Yes, unless both cables have the same conductor size.","No, because cable tray installations never require separation."], a:1,
+  hint:"Pay very close attention to the fact that the MC cable is specifically stated to be 600V rated and to the voltage rating of the other cable.",
+  ex:"Cables rated 1,000 V or less and cables rated over 1,000 V generally need a solid fixed barrier between them in a cable tray. The Code makes an exception where Type MC cable is involved, so a barrier is not automatically required. It is not true that all voltage classes always need a barrier, and trays are not exempt from separation rules.",
+  ref:"392.20(B)"},
+ {q:"A tray cable is intended to leave the cable tray and make an exposed run to utilization equipment.\n\nWhich designation is important for this type of exposed run?",
+  o:["Type NM","Type SE","Type TC-ER","Type UF"], a:2,
+  hint:"Think about the \"-ER\" designation and UL 1277.",
+  ex:"Type TC-ER (exposed run) is Type TC power and control tray cable that is also listed to UL 1277 for exposed runs, so it may leave the tray in an exposed run (limited to 6 ft in many cases) to utilization equipment when it meets the conditions of 336.10(7).",
+  ref:"336.10, 336.2 (TC-ER)"},
+ {q:"A 480-volt motor has its frame connected to the branch-circuit equipment grounding conductor. The installer also connects the motor frame to an equipotential bonding grid.\n\nWhich statement is most accurate?",
+  o:["The additional bonding connection is prohibited because it creates circulating current.","The additional bonding connection may be permitted, but it does not replace the required equipment grounding conductor.","The connection is permitted only when the motor is GFCI protected.","The motor frame may be connected to the bonding grid instead of the equipment grounding conductor."], a:1,
+  hint:"Separate the purpose of the required EGC from supplemental bonding.",
+  ex:"Supplemental bonding to a grid is permitted for purposes such as equipotential bonding, but it does not take the place of the equipment grounding conductor. The EGC is required as the effective ground-fault current path back to the source.",
+  ref:"250.4(A)(5), 250.122, 250.96"},
+ {q:"A single-family dwelling has 2,000 square feet of floor area.\n\nUsing the 2026 NEC standard method, calculate the dwelling's general load consisting of:\n- General lighting\n- Two required small-appliance branch circuits\n- One laundry circuit\n\nWhat is the calculated demand load?",
+  o:["4,925 VA","5,250 VA","6,300 VA","8,500 VA"], a:0,
+  hint:"Use the 2026 dwelling general-lighting value, add the required 1,500-VA loads, and then apply the applicable demand factor.",
+  ex:"General lighting: 2,000 sq ft x 2 VA = 4,000 VA (2026 feeder/service value). Small-appliance circuits: 2 x 1,500 = 3,000 VA. Laundry: 1,500 VA. Total = 8,500 VA. Demand: first 3,000 VA at 100% = 3,000, plus (8,500 - 3,000) x 35% = 1,925. 3,000 + 1,925 = 4,925 VA. (8,500 VA is the total before demand.)",
+  ref:"120.41, 120.42, 120.14"},
+ {q:"A single-phase, 240-volt motor has a table full-load current of 28 amperes. It is protected by an inverse-time circuit breaker for branch-circuit short-circuit and ground-fault protection.\n\nAssuming the calculated breaker size allows the motor to start, what is the maximum standard breaker size permitted?",
+  o:["40 A","50 A","60 A","70 A"], a:3,
+  hint:"Start with Table 430.52 and the percentage permitted for an inverse-time circuit breaker.",
+  ex:"Table 430.52 allows an inverse-time breaker up to 250% of the full-load current. 28 A x 2.50 = 70 A, which is a standard size in 240.6(A), so the maximum is 70 A. Because the question says the motor will start, no increase is needed.",
+  ref:"430.52(C)(1), Table 430.52, 240.6(A)"},
+ {q:"A dwelling-unit kitchen has the two required 20-ampere small-appliance branch circuits.\n\nA 1,200-watt cord-and-plug-connected countertop microwave is plugged into one of those circuits.\n\nThe appliance listing and manufacturer's instructions do not require an individual branch circuit.\n\nDoes the 2026 NEC require this microwave to have an individual branch circuit?",
+  o:["Yes. All microwaves require an individual branch circuit.","Yes. Any cord-and-plug appliance over 1,000 watts requires an individual circuit.","No. It may be supplied by a required 20-ampere small-appliance branch circuit unless another NEC requirement or the manufacturer's instructions require an individual circuit.","Yes. Small-appliance branch circuits may supply only countertop receptacles and nothing else."], a:2,
+  hint:"The NEC does not create a blanket \"over 1,000 watts = dedicated circuit\" rule.",
+  ex:"There is no blanket Code rule that a microwave, or any cord-and-plug appliance over 1,000 W, needs its own circuit. Cord-and-plug appliances may be plugged into a required small-appliance circuit unless the listing, the manufacturer's instructions, or another Code rule calls for an individual circuit.",
+  ref:"210.11(C)(1), 210.23"},
+ {q:"A dwelling-unit garage has a 125-volt, 20-ampere receptacle installed in the ceiling to supply a garage door opener.\n\nIs GFCI protection required?",
+  o:["Yes, because the receptacle is a 125-volt, 15- or 20-ampere receptacle in a garage.","No, because the receptacle is mounted on the ceiling.","No, because it supplies a dedicated garage door opener.","Only if the receptacle is within 6 ft of a sink."], a:0,
+  hint:"The location of the receptacle matters more than the fact that it supplies a garage door opener.",
+  ex:"GFCI protection applies to all 125 V through 250 V, 15 A and 20 A receptacles in dwelling-unit garages and accessory buildings. Ceiling mounting and a dedicated garage-door-opener load do not create an exception.",
+  ref:"210.8(A)"},
+ {q:"The following conductors are installed in one RMC raceway:\n- 12 ungrounded #12 AWG THHN copper conductors\n- 1 grounded #12 AWG conductor\n- 1 equipment grounding conductor\n\nThe ambient temperature is 87°F.\n\nWhat is the minimum RMC trade size identified by the applicable calculation?",
+  o:["½ in.","¾ in.","1 in.","1¼ in."], a:1,
+  hint:"Don't stop at raceway fill. The conductor count also raises an ampacity-adjustment question.",
+  ex:"All 14 conductors count for conduit fill: #12 THHN = 0.0133 sq in. each, so 14 x 0.0133 = 0.186 sq in. At 40% fill, RMC ½ in. allows about 0.125 sq in. (too small) and RMC ¾ in. allows about 0.22 sq in., so ¾ in. is the minimum. Ampacity adjustment is a separate issue: with 12 or more current-carrying conductors, the adjustment factor (50% for 10-20 conductors) must also be applied.",
+  ref:"Chapter 9 Table 1, Table 4 (RMC), Table 5; 310.15(C)(1)"},
+ {q:"A 120/240-volt, single-phase dwelling service is being calculated using the 2026 NEC.\n\nThe dwelling general load consists of:\n- General lighting = 3,000 VA\n- Three small-appliance circuits = 3 x 1,500 VA\n- One laundry circuit = 1,500 VA\n- Dryer = 5,000 VA\n- Range = 8,000 VA\n\nUsing the applicable standard-method demand factors, what is the minimum calculated service load before converting to amperes?",
+  o:["16,500 VA","18,500 VA","20,000 VA","23,000 VA"], a:1,
+  hint:"Apply the dwelling demand factor to the general load first. Then handle the dryer and range according to their applicable rules.",
+  ex:"General load: 3,000 + 4,500 + 1,500 = 9,000 VA. Demand: first 3,000 at 100% = 3,000, plus 6,000 x 35% = 2,100, for 5,100 VA. Dryer (5,000 VA minimum, Table 120.54, 1 dryer at 100%) = 5,000 VA. 8 kW range (Table 120.55, Column C) = 8,000 VA. Sum = 5,100 + 5,000 + 8,000 = 18,100 VA. The closest listed answer is 18,500 VA.",
+  ref:"120.41, Table 120.42, Table 120.54, Table 120.55"},
+ {q:"A feeder supplies two motor-operated loads:\n- 30 A air compressor\n- 24 A dust collector\n\nThe equipment is listed and designed so only one load can operate at a time.\n\nAccording to the 2026 NEC, what is the minimum calculated load for this feeder?",
+  o:["30 A","37.5 A","54 A","67.5 A"], a:1,
+  hint:"First recognize that the loads are noncoincident. Then determine how the motor load is treated under the applicable motor rule.",
+  ex:"Noncoincident loads: only the larger load is included, so the 24 A dust collector is omitted. The remaining load is a motor, and the motor rule requires the largest motor at 125%: 30 A x 1.25 = 37.5 A. (54 A is the simple sum of both loads, and 67.5 A is that sum at 125%.)",
+  ref:"120.7 (noncoincident loads), 430.24"},
+ {q:"A 120/240-volt dwelling service uses two 8-ft ground rods driven 6 ft apart. A grounding electrode conductor runs from the service equipment to the first rod and then to the second rod.\n\nThe measured resistance of the first rod to earth is 38 ohms.\n\nAccording to the applicable grounding-electrode requirements, what is required?",
+  o:["No additional action is required because two rods are already installed.","A supplemental grounding electrode is required because the resistance exceeds 25 ohms.","The rods must be replaced because ground rods cannot be installed in pairs.","The grounding electrode conductor must be increased to reduce the rod resistance."], a:0,
+  hint:"Pay attention to the rule concerning a single rod's resistance to earth and the exception involving the installation of a second electrode.",
+  ex:"A single rod that measures more than 25 ohms must be supplemented by an additional electrode. Here the second rod is that additional electrode, and it is installed at least 6 ft from the first, so the requirement is already satisfied. Conductor size does not lower earth resistance.",
+  ref:"250.53(A)(2), 250.53(A)(3)"},
+ {q:"A restaurant feeder supplies the following kitchen equipment:\n- Electric range\n- Deep fryer\n- Ice machine\n- Dishwasher\n\nUnder 2026 NEC Article 120.56, which statement is most accurate concerning commercial kitchen demand factors?",
+  o:["Only electric cooking appliances qualify.","Only cooking appliances and dishwashers qualify.","The ice machine and dishwasher are automatically excluded.","None of the listed items is automatically excluded solely by its name; the applicable requirements of 120.56 determine what qualifying kitchen equipment may be included."], a:3,
+  hint:"Don't answer based only on the equipment's name. The important phrase is the Code's treatment of qualifying kitchen equipment.",
+  ex:"Section 120.56 lets you apply the kitchen-equipment demand factors to commercial electric cooking equipment, dishwasher booster heaters, water heaters (now including instantaneous water heaters), and other qualifying kitchen equipment. Equipment is not excluded just because of its name, and space heating, ventilation, and air conditioning are not included.",
+  ref:"120.56, Table 120.56"},
+ {q:"A restaurant has the following kitchen equipment connected to a feeder:\n- Electric range = 12 kW\n- Deep fryer = 8 kW\n- Griddle = 10 kW\n- Convection oven = 15 kW\n\nUsing the applicable 2026 NEC commercial kitchen demand factors, what is the calculated demand load?",
+  o:["33.75 kW","36.00 kW","40.50 kW","45.00 kW"], a:1,
+  hint:"Don't simply total the nameplate ratings. Determine the applicable commercial-kitchen demand factor.",
+  ex:"Connected load: 12 + 8 + 10 + 15 = 45 kW. Table 120.56 gives 100% for 1-2 units, 90% for 3, 80% for 4, 70% for 5, and 65% for 6 or more. Four units = 80%: 45 x 0.80 = 36.00 kW. The result may never be less than the sum of the two largest loads (15 + 12 = 27 kW), so 36 kW stands.",
+  ref:"Table 120.56"},
+ {q:"A hermetic refrigerant motor-compressor has a nameplate-rated load current and/or branch-circuit selection current marked on its nameplate.\n\nWhen determining the ampere rating of the hermetic refrigerant motor-compressor itself, which percentage is required to be applied to the nameplate current or branch-circuit selection current?",
+  o:["125%","150%","110%","100%"], a:3,
+  hint:"Be careful about what the question is asking. Don't automatically apply the 125% rule used for branch-circuit conductor sizing.",
+  ex:"The ampere rating of the motor-compressor itself is the marked rated-load current or branch-circuit selection current, used at 100% with no multiplier. Percentages come later for other purposes: 125% for branch-circuit conductors, 115% for the disconnecting means, and a higher percentage for short-circuit and ground-fault protection.",
+  ref:"440.6, 440.12, 440.32"},
+ {q:"A 5 HP, 230-volt, single-phase motor is rated for continuous duty and has a service factor of 1.15. The motor nameplate indicates a full-load current of 22 amperes.\n\nThe branch-circuit conductors are copper THHN, and the terminals are rated 75°C.\n\nWhat are the minimum branch-circuit conductor size and maximum initial overload setting permitted under 430.32(A)(1)?",
+  o:["#12 AWG Cu THHN and 25.3 A","#10 AWG Cu THHN and 27.5 A","#10 AWG Cu THHN and 35 A","#8 AWG Cu THHN and 27.5 A"], a:1,
+  hint:"Don't use the motor nameplate current alone to size the branch-circuit conductors.",
+  ex:"Conductors use the Table 430.248 FLC: a 5 HP, 230 V single-phase motor is 28 A. 28 A x 125% = 35 A, which is #10 AWG Cu at 75°C. The overload uses the nameplate: service factor of 1.15 or more allows 125%, so 22 A x 1.25 = 27.5 A.",
+  ref:"430.6(A)(1), Table 430.248, 430.22, 430.32(A)(1)"},
+ {q:"The 2026 NEC recognizes 10-ampere branch circuits.\n\nWhich application is permitted under the specific 2026 branch-circuit rules?",
+  o:["General-purpose receptacle outlets throughout a dwelling","Any receptacle circuit where the calculated load is less than 10 amperes","Lighting outlets and certain dwelling-unit exhaust fans installed on bathroom or laundry-room lighting circuits","Any circuit supplying LED lighting and receptacle outlets"], a:2,
+  hint:"The 2026 change is intentionally narrow. A 10-ampere circuit is not a replacement for an ordinary 15- or 20-ampere general-purpose branch circuit.",
+  ex:"Section 210.23(A) limits 10-ampere branch circuits to lighting outlets and dwelling-unit exhaust fans on bathroom or laundry-room lighting circuits. Receptacle outlets are not permitted on them.",
+  ref:"210.23(A)"},
+ {q:"An electrical conductor has been subjected to severe overheating. Inspection determines that the conductor insulation has actually been damaged.\n\nAn electrician proposes wrapping the damaged area with electrical tape and returning the conductor to service.\n\nAccording to the 2026 NEC provisions concerning damaged wiring methods and conductors, which statement is correct?",
+  o:["The conductor may remain in service if the tape restores the insulation thickness.","The conductor may remain in service if a GFCI protects the circuit.","The conductor is considered no longer suitable for continued use and must be replaced.","The conductor may remain in service if less than 6 inches of insulation is damaged."], a:2,
+  hint:"The key distinction is between a superficial mark and actual damage.",
+  ex:"Under the 2026 rule on damaged conductors, once insulation damage from overheating is confirmed, the conductor is no longer suitable and must be replaced. Taping or patching the damaged area is not an accepted repair, and GFCI protection or a short damaged length does not change that.",
+  ref:"300.4(C)"},
+ {q:"A single-family dwelling has 2,400 square feet of floor area, calculated from the outside dimensions and excluding open porches, garages, and unfinished spaces.\n\nUnder the 2026 NEC, which pair of values is correct when determining the minimum number of branch circuits and when performing the standard feeder/service load calculation?",
+  o:["2 VA/ft² for both","3 VA/ft² for both","2 VA/ft² for branch circuits and 3 VA/ft² for feeder/service","3 VA/ft² for branch circuits and 2 VA/ft² for feeder/service"], a:3,
+  hint:"The 2026 NEC did not eliminate the 3 VA/ft² value. Ask yourself what calculation you're performing.",
+  ex:"2026 split the two values. The minimum number of branch circuits is still figured at 3 VA/ft² (new 120.13 with 210.11(A)): 2,400 x 3 = 7,200 VA. The feeder/service general lighting and general-use receptacle load is now 2 VA/ft² (120.41): 2,400 x 2 = 4,800 VA.",
+  ref:"120.13, 120.41, 210.11(A)"},
+ {q:"An electrician is installing raceways or cable assemblies above a suspended ceiling.\n\nThe electrician proposes attaching the wiring directly to the existing wires that support the suspended-ceiling grid.\n\nAccording to the 2026 NEC, which statement is correct?",
+  o:["The wiring may be attached if it is lightweight.","The wiring may be attached if the ceiling-support wires are secured at both ends.","Wiring cannot be secured to or supported by the ceiling grid system or its support wires, although independent support wires may be permitted when installed in accordance with the NEC.","Wiring above a suspended ceiling must always be supported exclusively by threaded rod connected directly to the building structure."], a:2,
+  hint:"Don't confuse the ceiling-grid support wires with properly installed independent support wires.",
+  ex:"Wiring methods may not be supported by or secured to the ceiling grid or its support wires. Independent support wires, identified for the purpose and attached to the building structure, are permitted when installed per the NEC. Threaded rod is one option, not the only one.",
+  ref:"300.11(A)"},
+ {q:"A 2026 NEC exam question gives you a large amount of information about an electrical installation, including conductor types, equipment ratings, environmental conditions, and installation details.\n\nAfter reading the question carefully, you determine that only one of those facts is actually necessary to answer the question being asked.\n\nWhat is the best exam-preparation approach?",
+  o:["Use every fact provided because exam questions never include unnecessary information.","Memorize the answer from a previous practice test rather than rechecking the NEC.","Identify exactly what the question is asking, determine the minimum Code requirement, and eliminate information that is irrelevant to the question.","Choose the answer with the largest numerical value because exam questions usually favor the most conservative option."], a:2,
+  hint:"This is the \"misdirection\" trap. Read, dissect, verify. Don't let extra information pull you away from the actual question.",
+  ex:"Read the question, work out exactly what it asks, find the specific Code rule, and set aside facts that do not affect the answer. Extra information is a common exam distraction, and answers should always be verified in the Code book rather than memorized.",
+  ref:"Exam strategy"}
+];
+
+var N = QUESTIONS.length, LTR = ["A","B","C","D","E"];
+var KEY = "jts_nec_bb25_2026_v1";
+var app = document.getElementById("app");
+var S = {view:"start", cur:0, ans:[], submitted:false, hints:{}, warn:false};
+for (var i=0;i<N;i++) S.ans.push(null);
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({view:S.view,cur:S.cur,ans:S.ans,submitted:S.submitted})); }catch(e){} }
+function load(){
+  try{
+    var d = JSON.parse(localStorage.getItem(KEY)||"null");
+    if(d && d.ans && d.ans.length===N){ S.ans=d.ans; S.cur=d.cur||0; S.submitted=!!d.submitted; S.view=d.view||"start"; }
+  }catch(e){}
+}
+function resize(){ try{ parent.postMessage({type:"jts-quiz-height", height:document.documentElement.scrollHeight},"*"); }catch(e){} }
+function answered(){ var c=0; S.ans.forEach(function(a){ if(a!==null) c++; }); return c; }
+function score(){ var c=0; S.ans.forEach(function(a,i){ if(a===QUESTIONS[i].a) c++; }); return c; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function frame(title, right, inner){
+  return '<div class="window"><div class="titlebar"><span>&#9889; '+title+' &#9889;</span><span>'+right+'</span></div><div class="body">'+inner+'</div></div>'+
+    '<div class="footer">&#9889; ALWAYS LEARNING. &#9889;<small>JoshTheSparky.com &middot; Based on the 2026 NEC</small></div>';
+}
+function progress(){
+  var h='<div class="prog"><div class="prog-top"><span>ANSWERED: '+answered()+'/'+N+'</span><span>'+(S.submitted?'REVIEW MODE':'EXAM MODE')+'</span></div><div class="bar">';
+  for(var i=0;i<N;i++){
+    var c="seg";
+    if(S.submitted){ c += (S.ans[i]===QUESTIONS[i].a)?" good":" bad"; }
+    else if(S.ans[i]!==null){ c+=" on"; }
+    h+='<div class="'+c+'"></div>';
+  }
+  return h+'</div></div>';
+}
+function tiles(){
+  var h='<div class="tiles">';
+  for(var i=0;i<N;i++){
+    var c="tile";
+    if(S.submitted) c += (S.ans[i]===QUESTIONS[i].a)?" good":" bad";
+    else if(S.ans[i]!==null) c+=" ans";
+    if(i===S.cur && S.view==="quiz") c+=" cur";
+    h+='<button class="'+c+'" data-go="'+i+'" aria-label="Question '+(i+1)+'">'+(i+1)+'</button>';
+  }
+  return h+'</div>';
+}
+
+function renderStart(){
+  var resume = answered()>0 && !S.submitted;
+  var inner =
+   '<h1>2026 NEC<br>Brain Busters</h1>'+
+   '<p class="sub">'+N+' QUESTIONS &middot; BASED ON THE 2026 NEC</p>'+
+   '<p>Ready to test yourself? Work through all '+N+' questions before checking the Explanation Key.</p>'+
+   '<p>Choose the answer you believe is correct. Use the hint if you need it, but try to solve the problem yourself first.</p>'+
+   '<p class="muted">Tap the numbered boxes to jump between questions. You can change answers any time before you submit.</p>'+
+   '<div class="row">'+
+   '<button class="btn" data-act="start">'+(resume?'&#9654; RESUME EXAM':(S.submitted?'&#9654; VIEW RESULTS':'&#9654; START EXAM'))+'</button>'+
+   (resume||S.submitted?'<button class="btn ghost" data-act="reset">RESTART</button>':'')+
+   '<button class="btn alt" data-act="print">&#128424; STUDY SHEET</button>'+
+   '</div>';
+  app.innerHTML = frame("NEC BRAIN BUSTERS","v2026",inner);
+}
+
+function renderQuiz(){
+  var q = QUESTIONS[S.cur], sel = S.ans[S.cur], i;
+  var inner = progress()+tiles();
+  inner += '<div class="qlabel">&#9889; BRAIN BUSTER #'+(S.cur+1)+' OF '+N+' &#9889;</div>';
+  inner += '<p class="qtext">'+esc(q.q)+'</p><div class="opts">';
+  for(i=0;i<q.o.length;i++){
+    var c="opt";
+    if(S.submitted){
+      c+=" locked";
+      if(i===q.a) c+=" right";
+      else if(i===sel) c+=" wrong";
+    } else if(sel===i) c+=" sel";
+    inner += '<button class="'+c+'" data-pick="'+i+'"'+(S.submitted?' disabled':'')+'><span class="ltr">'+LTR[i]+'</span><span>'+esc(q.o[i])+'</span></button>';
+  }
+  inner += '</div>';
+
+  if(!S.submitted){
+    inner += '<div class="row" style="justify-content:flex-start"><button class="btn ghost" data-act="hint">&#128161; '+(S.hints[S.cur]?'HIDE':'SHOW')+' HINT</button></div>';
+    if(S.hints[S.cur]) inner += '<div class="hint">&#128161; '+esc(q.hint)+'</div>';
+  } else {
+    var ok = sel===q.a;
+    inner += '<div class="explain"><div class="verdict '+(ok?'good':'bad')+'">'+
+      (ok?'&#10004; CORRECT':(sel===null?'&#10008; NOT ANSWERED':'&#10008; INCORRECT'))+
+      ' &mdash; ANSWER: '+LTR[q.a]+'</div>'+
+      '<p style="margin:0 0 8px">'+esc(q.ex)+'</p>'+
+      '<p class="muted mono" style="margin:0"><b class="k">NEC REF:</b> '+esc(q.ref)+'</p></div>';
+  }
+
+  if(S.warn && !S.submitted){
+    var un = N-answered();
+    inner += '<div class="warn"><b>'+un+' question'+(un===1?'':'s')+' unanswered.</b> Unanswered questions count as incorrect.'+
+      '<div class="row" style="justify-content:flex-start"><button class="btn alt" data-act="firstun">GO TO FIRST UNANSWERED</button><button class="btn" data-act="forcesubmit">SUBMIT ANYWAY</button></div></div>';
+  }
+
+  inner += '<div class="row split"><button class="btn alt" data-act="prev"'+(S.cur===0?' disabled':'')+'>&#9664; PREV</button>';
+  if(S.cur<N-1) inner += '<button class="btn" data-act="next">NEXT &#9654;</button>';
+  else if(S.submitted) inner += '<button class="btn" data-act="results">RESULTS &#9654;</button>';
+  else inner += '<button class="btn" data-act="submit">SUBMIT &#9654;</button>';
+  inner += '</div>';
+
+  if(!S.submitted && S.cur<N-1 && answered()===N){
+    inner += '<div class="row"><button class="btn" data-act="submit">&#10004; SUBMIT ALL ANSWERS</button></div>';
+  }
+  if(S.submitted){
+    inner += '<div class="row"><button class="btn ghost" data-act="results">BACK TO SCORE</button></div>';
+  }
+  app.innerHTML = frame("BRAIN BUSTER", (S.cur+1)+"/"+N, inner);
+}
+
+function renderResults(){
+  var sc = score(), pct = Math.round(sc/N*100), msg;
+  if(pct===100) msg="MASTER ELECTRICIAN STATUS!";
+  else if(pct>=80) msg="SOLID WORK, JOURNEYMAN!";
+  else if(pct>=70) msg="PASSING. KEEP STUDYING!";
+  else msg="HIT THE CODE BOOK AND TRY AGAIN!";
+  var inner = '<h2 class="center">EXAM COMPLETE</h2><div class="score">'+sc+' / '+N+'</div>'+
+    '<div class="rating">'+pct+'% &mdash; '+msg+'</div>'+
+    progress()+
+    '<p class="muted center">Tap a number to review that question and its explanation.</p>'+tiles()+
+    '<div class="row"><button class="btn" data-act="review">&#128270; EXPLANATION KEY</button>'+
+    '<button class="btn alt" data-act="retake">&#8635; RETAKE</button>'+
+    '<button class="btn alt" data-act="print">&#128424; PRINT</button></div>';
+  app.innerHTML = frame("YOUR RESULTS","FINAL",inner);
+}
+
+function render(){
+  if(S.view==="start") renderStart();
+  else if(S.view==="results") renderResults();
+  else renderQuiz();
+  save();
+  resize();
+}
+
+function buildPrint(){
+  var h='<h1>2026 NEC Brain Busters (25) &mdash; JoshTheSparky.com</h1><p>Name: ________________________ &nbsp; Date: ____________ &nbsp; Score: ______ / '+N+'</p>';
+  QUESTIONS.forEach(function(q,i){
+    h+='<div class="pq"><b>#'+(i+1)+'.</b> '+esc(q.q).replace(/\n/g,'<br>');
+    q.o.forEach(function(o,j){ h+='<div class="po">'+LTR[j]+'. '+esc(o)+'</div>'; });
+    h+='<div class="po">My answer: <span class="line"></span></div></div>';
+  });
+  h+='<p style="page-break-before:always"><b>ANSWER KEY</b></p>';
+  QUESTIONS.forEach(function(q,i){
+    h+='<div class="pq"><b>#'+(i+1)+': '+LTR[q.a]+'</b> &mdash; '+esc(q.ex)+' <i>('+esc(q.ref)+')</i></div>';
+  });
+  document.getElementById("printSheet").innerHTML=h;
+}
+
+app.addEventListener("click", function(e){
+  var t = e.target.closest("button"); if(!t) return;
+  if(t.hasAttribute("data-go")){ S.cur=+t.getAttribute("data-go"); S.view="quiz"; S.warn=false; render(); return; }
+  if(t.hasAttribute("data-pick")){
+    if(S.submitted) return;
+    S.ans[S.cur]=+t.getAttribute("data-pick"); S.warn=false; render(); return;
+  }
+  var a = t.getAttribute("data-act"); if(!a) return;
+  switch(a){
+    case "start": S.view = S.submitted ? "results" : "quiz"; break;
+    case "reset": case "retake":
+      S.ans=[]; for(var i=0;i<N;i++) S.ans.push(null);
+      S.cur=0; S.submitted=false; S.hints={}; S.warn=false; S.view="quiz"; break;
+    case "print": buildPrint(); window.print(); return;
+    case "hint": S.hints[S.cur]=!S.hints[S.cur]; break;
+    case "prev": if(S.cur>0) S.cur--; S.warn=false; break;
+    case "next": if(S.cur<N-1) S.cur++; S.warn=false; break;
+    case "submit":
+      if(answered()<N){ S.warn=true; } else { S.submitted=true; S.view="results"; S.warn=false; }
+      break;
+    case "forcesubmit": S.submitted=true; S.view="results"; S.warn=false; break;
+    case "firstun":
+      for(var k=0;k<N;k++){ if(S.ans[k]===null){ S.cur=k; break; } }
+      S.warn=false; break;
+    case "review": S.cur=0; S.view="quiz"; break;
+    case "results": S.view="results"; break;
+  }
+  render();
+  try{ window.scrollTo(0,0); }catch(e2){}
+});
+
+window.addEventListener("resize", resize);
+load();
+if(S.view==="quiz" && S.submitted) S.view="results";
+render();
+})();
+</script>
+</body>
+</html>

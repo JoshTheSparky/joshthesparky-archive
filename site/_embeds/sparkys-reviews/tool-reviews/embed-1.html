@@ -1,0 +1,814 @@
+<div id="jts-tools-app">
+
+  <style>
+    #jts-tools-app {
+      font-family: "Courier New", Courier, monospace;
+      background: #02031a;
+      color: #ffffff;
+      border: 5px double #ffff00;
+      padding: 12px;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* CRT scanlines */
+    #jts-tools-app:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      opacity: .25;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,.08) 0px,
+        rgba(255,255,255,.08) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    }
+
+    #jts-tools-app * { box-sizing: border-box; }
+
+    .jts-terminal {
+      position: relative;
+      z-index: 2;
+      border: 2px solid #00ff00;
+      background: #000000;
+      padding: 12px;
+    }
+
+    .jts-header {
+      text-align: center;
+      border-bottom: 2px dashed #ffff00;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .jts-header h1 {
+      color: #ffff00;
+      font-size: 28px;
+      margin: 0;
+      text-shadow: 2px 2px #774400;
+    }
+
+    .jts-header p {
+      color: #00ff00;
+      margin: 8px 0 0;
+      font-size: 13px;
+    }
+
+    .jts-status {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px;
+      margin-bottom: 15px;
+      color: #00ffff;
+      border: 1px solid #333399;
+      background: #05051a;
+      font-size: 12px;
+    }
+
+    .jts-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 10px;
+      border: 1px solid #ffff00;
+      background: #05051a;
+    }
+
+    .jts-controls input,
+    .jts-controls select {
+      background: #000000;
+      color: #00ff00;
+      border: 1px solid #00ff00;
+      padding: 9px;
+      font-family: "Courier New", monospace;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .jts-controls button {
+      background: #000033;
+      color: #ffff00;
+      border: 1px solid #ffff00;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+    }
+
+    .jts-controls button:hover {
+      background: #ffff00;
+      color: #000000;
+    }
+
+    #jts-tool-count {
+      color: #00ffff;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    #jts-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .jts-tool-card {
+      background: #02031a;
+      border: 2px solid #00ff00;
+      padding: 12px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .jts-tool-card:hover {
+      border-color: #ffff00;
+      box-shadow: 0 0 12px rgba(255,255,0,.35);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- Clickable image ---------- */
+    .jts-image-wrap {
+      position: relative;
+      display: block;
+      margin-bottom: 10px;
+      border: 1px solid #333399;
+      background: #000000;
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .jts-tool-image {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      transition: transform .25s ease, filter .25s ease;
+    }
+
+    .jts-image-wrap:hover .jts-tool-image,
+    .jts-image-wrap:focus .jts-tool-image {
+      transform: scale(1.06);
+      filter: brightness(.55);
+    }
+
+    .jts-image-badge {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #ffff00;
+      color: #000000;
+      font-size: 12px;
+      font-weight: bold;
+      text-align: center;
+      padding: 7px;
+      transform: translateY(100%);
+      transition: transform .2s ease;
+    }
+
+    .jts-image-wrap:hover .jts-image-badge,
+    .jts-image-wrap:focus .jts-image-badge {
+      transform: translateY(0);
+    }
+
+    /* On touch screens there is no hover, so always show the badge */
+    @media (hover: none) {
+      .jts-image-badge { transform: translateY(0); }
+    }
+
+    /* ---------- Clickable info area ---------- */
+    .jts-info-click {
+      cursor: pointer;
+      flex: 1;
+      padding: 4px;
+      margin: -4px -4px 8px;
+      border: 1px dashed transparent;
+      transition: border-color .15s ease, background .15s ease;
+    }
+
+    .jts-info-click:hover,
+    .jts-info-click:focus {
+      border-color: #00ffff;
+      background: #05051a;
+      outline: none;
+    }
+
+    .jts-category {
+      color: #00ffff;
+      font-size: 11px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .jts-tool-name {
+      color: #ffff00;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .jts-priority {
+      display: inline-block;
+      color: #000000;
+      background: #ffff00;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .jts-description {
+      color: #ffffff;
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .jts-more-hint {
+      color: #00ff00;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .jts-info-click:hover .jts-more-hint {
+      color: #ffff00;
+    }
+
+    /* ---------- Card buttons ---------- */
+    .jts-card-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .jts-btn {
+      flex: 1;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #000000;
+      color: #00ff00;
+      border: 1px solid #00ff00;
+      padding: 9px 6px;
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .jts-btn:hover {
+      background: #00ff00;
+      color: #000000;
+    }
+
+    .jts-btn-shop {
+      color: #ffff00;
+      border-color: #ffff00;
+    }
+
+    .jts-btn-shop:hover {
+      background: #ffff00;
+      color: #000000;
+    }
+
+    .jts-empty,
+    .jts-loading,
+    .jts-error {
+      grid-column: 1 / -1;
+      border: 1px dashed #ffff00;
+      padding: 25px;
+      text-align: center;
+      color: #ffff00;
+    }
+
+    /* ---------- Pop-out modal ---------- */
+    #jts-tool-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background: rgba(0,0,0,.88);
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    #jts-tool-modal.active {
+      display: block;
+    }
+
+    .jts-modal-box {
+      max-width: 850px;
+      margin: 30px auto;
+      background: #02031a;
+      border: 4px double #ffff00;
+      color: #ffffff;
+      padding: 16px;
+      position: relative;
+      animation: jts-pop .18s ease-out;
+    }
+
+    @keyframes jts-pop {
+      from { opacity: 0; transform: scale(.94); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .jts-close {
+      float: right;
+      background: #000000;
+      color: #ff3333;
+      border: 1px solid #ff3333;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-family: "Courier New", monospace;
+    }
+
+    .jts-close:hover {
+      background: #ff3333;
+      color: #000000;
+    }
+
+    .jts-modal-title {
+      color: #ffff00;
+      font-size: 26px;
+      margin: 0 0 15px;
+    }
+
+    .jts-modal-image-wrap {
+      display: block;
+      position: relative;
+      margin-bottom: 14px;
+      border: 1px solid #333399;
+      background: #000000;
+      overflow: hidden;
+    }
+
+    .jts-modal-image {
+      display: block;
+      width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      background: #000000;
+    }
+
+    a.jts-modal-image-wrap:hover .jts-image-badge {
+      transform: translateY(0);
+    }
+
+    .jts-detail-section {
+      border-top: 1px dashed #333399;
+      padding: 12px 0;
+    }
+
+    .jts-detail-section h3 {
+      color: #00ff00;
+      margin: 0 0 7px;
+      font-size: 15px;
+    }
+
+    .jts-detail-section p {
+      margin: 0;
+      white-space: pre-line;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .jts-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+      border-top: 2px dashed #ffff00;
+      padding-top: 15px;
+    }
+
+    .jts-buy-link {
+      display: inline-block;
+      padding: 12px 16px;
+      border: 1px solid #ffff00;
+      background: #ffff00;
+      color: #000000;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .jts-buy-link:hover {
+      background: #000000;
+      color: #ffff00;
+    }
+
+    .jts-back-link {
+      display: inline-block;
+      padding: 12px 16px;
+      border: 1px solid #00ff00;
+      background: #000000;
+      color: #00ff00;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .jts-back-link:hover {
+      background: #00ff00;
+      color: #000000;
+    }
+
+    @media (max-width: 600px) {
+      .jts-header h1 { font-size: 20px; }
+      #jts-tools-grid { grid-template-columns: 1fr; }
+      .jts-status { justify-content: flex-start; }
+      .jts-modal-box { margin: 10px auto; }
+    }
+  </style>
+
+
+  <div class="jts-terminal">
+
+    <div class="jts-header">
+      <h1>JOSHTHESPARKY TOOL LIST</h1>
+      <p>[ ELECTRICAL TOOL DATABASE // RIGHT TOOL // RIGHT JOB ]</p>
+    </div>
+
+    <div class="jts-status">
+      <span>DATABASE: ONLINE</span>
+      <span>TOOL LIST: LIVE</span>
+      <span>UPDATED FROM MASTER DATABASE</span>
+    </div>
+
+    <div class="jts-controls">
+      <input type="text" id="jts-tool-search" placeholder="SEARCH TOOL DATABASE...">
+      <select id="jts-category-filter">
+        <option value="">ALL CATEGORIES</option>
+      </select>
+      <select id="jts-priority-filter">
+        <option value="">ALL PRIORITIES</option>
+      </select>
+      <button id="jts-clear-filters">RESET</button>
+    </div>
+
+    <div id="jts-tool-count">LOADING TOOL DATABASE...</div>
+
+    <div id="jts-tools-grid">
+      <div class="jts-loading">CONNECTING TO TOOL DATABASE...</div>
+    </div>
+
+  </div>
+
+
+  <div id="jts-tool-modal">
+    <div class="jts-modal-box" role="dialog" aria-modal="true">
+      <button class="jts-close" id="jts-close-modal">[ CLOSE ]</button>
+      <div id="jts-modal-content"></div>
+    </div>
+  </div>
+
+
+  <script>
+    (function () {
+
+      /* GOOGLE SHEET DATA SOURCE */
+      const SHEET_ID = "1kV6KbKvWGeEN-wdVqqCN1SaI3gqVY3ikSinOLaDxIh0";
+      const SHEET_NAME = "Tool List";
+
+      const DATA_URL =
+        "https://docs.google.com/spreadsheets/d/" +
+        SHEET_ID +
+        "/gviz/tq?tqx=out:json&sheet=" +
+        encodeURIComponent(SHEET_NAME);
+
+      let tools = [];
+      let filtered = [];
+
+      const grid = document.getElementById("jts-tools-grid");
+      const count = document.getElementById("jts-tool-count");
+      const search = document.getElementById("jts-tool-search");
+      const categoryFilter = document.getElementById("jts-category-filter");
+      const priorityFilter = document.getElementById("jts-priority-filter");
+      const modal = document.getElementById("jts-tool-modal");
+      const modalContent = document.getElementById("jts-modal-content");
+
+
+      function cell(row, index) {
+        if (!row.c || !row.c[index]) return "";
+        return (row.c[index].v || row.c[index].f || "").toString();
+      }
+
+
+      /* Only allow http(s) links so a bad cell value can't inject javascript: URLs */
+      function safeUrl(value) {
+        const url = String(value || "").trim();
+        return /^https?:\/\//i.test(url) ? url : "";
+      }
+
+
+      function loadTools() {
+
+        fetch(DATA_URL)
+          .then(function (response) {
+            if (!response.ok) throw new Error("Unable to load database");
+            return response.text();
+          })
+          .then(function (text) {
+
+            const json = text.substring(
+              text.indexOf("{"),
+              text.lastIndexOf("}") + 1
+            );
+
+            const data = JSON.parse(json);
+            const rows = data.table.rows || [];
+
+            tools = rows
+              .map(function (row) {
+                return {
+                  id: cell(row, 0),
+                  category: cell(row, 1),
+                  name: cell(row, 2),
+                  priority: cell(row, 3),
+                  status: cell(row, 4),
+                  shortDescription: cell(row, 5),
+                  purpose: cell(row, 6),
+                  applications: cell(row, 7),
+                  safety: cell(row, 8),
+                  buyingRecommendation: cell(row, 9),
+                  brand: cell(row, 10),
+                  productLink: safeUrl(cell(row, 11)),
+                  practicalTips: cell(row, 12),
+                  image: safeUrl(cell(row, 13)),
+                  notes: cell(row, 14),
+                  lastUpdated: cell(row, 15)
+                };
+              })
+              /* Only published tools appear on the site */
+              .filter(function (tool) {
+                return tool.status.toLowerCase().trim() === "published";
+              });
+
+            buildFilters();
+            renderTools();
+          })
+          .catch(function (error) {
+            console.error(error);
+            grid.innerHTML =
+              '<div class="jts-error">' +
+              'DATABASE CONNECTION ERROR.<br><br>' +
+              'CHECK GOOGLE SHEET SHARING SETTINGS.' +
+              '</div>';
+            count.textContent = "TOOL DATABASE OFFLINE";
+          });
+      }
+
+
+      function buildFilters() {
+
+        const categories = [...new Set(
+          tools.map(function (t) { return t.category; }).filter(Boolean)
+        )].sort();
+
+        const priorities = [...new Set(
+          tools.map(function (t) { return t.priority; }).filter(Boolean)
+        )].sort();
+
+        categoryFilter.innerHTML =
+          '<option value="">ALL CATEGORIES</option>' +
+          categories.map(function (c) {
+            return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>';
+          }).join("");
+
+        priorityFilter.innerHTML =
+          '<option value="">ALL PRIORITIES</option>' +
+          priorities.map(function (p) {
+            return '<option value="' + escapeHtml(p) + '">' + escapeHtml(p) + '</option>';
+          }).join("");
+      }
+
+
+      function renderTools() {
+
+        const searchValue = search.value.toLowerCase().trim();
+        const categoryValue = categoryFilter.value;
+        const priorityValue = priorityFilter.value;
+
+        filtered = tools.filter(function (tool) {
+
+          const searchable = [
+            tool.name,
+            tool.category,
+            tool.shortDescription,
+            tool.purpose,
+            tool.brand
+          ].join(" ").toLowerCase();
+
+          return (
+            (!searchValue || searchable.includes(searchValue)) &&
+            (!categoryValue || tool.category === categoryValue) &&
+            (!priorityValue || tool.priority === priorityValue)
+          );
+        });
+
+        count.textContent =
+          filtered.length + " TOOL" + (filtered.length === 1 ? "" : "S") + " FOUND";
+
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="jts-empty">NO TOOLS FOUND IN DATABASE.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (tool, index) {
+
+          /* IMAGE: click goes straight to the store page.
+             If a tool has no store link, clicking the image opens the pop-out instead. */
+          let imageBlock = "";
+
+          if (tool.image) {
+            const img =
+              '<img class="jts-tool-image" src="' + escapeAttribute(tool.image) +
+              '" alt="' + escapeAttribute(tool.name) + '" loading="lazy">';
+
+            if (tool.productLink) {
+              imageBlock =
+                '<a class="jts-image-wrap" href="' + escapeAttribute(tool.productLink) +
+                '" target="_blank" rel="noopener sponsored" ' +
+                'aria-label="View ' + escapeAttribute(tool.name) + ' in the store">' +
+                img +
+                '<span class="jts-image-badge">[ SHOP THIS TOOL &#8599; ]</span>' +
+                '</a>';
+            } else {
+              imageBlock =
+                '<div class="jts-image-wrap" role="button" tabindex="0" data-open="' + index + '">' +
+                img +
+                '<span class="jts-image-badge">[ VIEW TOOL INFO ]</span>' +
+                '</div>';
+            }
+          }
+
+          /* INFO AREA: clicking name/description pops out the full details */
+          const info =
+            '<div class="jts-info-click" role="button" tabindex="0" ' +
+            'data-open="' + index + '" ' +
+            'aria-label="Open details for ' + escapeAttribute(tool.name) + '">' +
+
+              '<div class="jts-category">' + escapeHtml(tool.category) + '</div>' +
+              '<div class="jts-tool-name">' + escapeHtml(tool.name) + '</div>' +
+
+              (tool.priority
+                ? '<div class="jts-priority">' + escapeHtml(tool.priority) + '</div>'
+                : "") +
+
+              '<div class="jts-description">' + escapeHtml(tool.shortDescription) + '</div>' +
+              '<div class="jts-more-hint">&#9658; CLICK FOR FULL DETAILS</div>' +
+
+            '</div>';
+
+          const buttons =
+            '<div class="jts-card-buttons">' +
+              '<a href="#" class="jts-btn" data-open="' + index + '">[ LEARN MORE ]</a>' +
+              (tool.productLink
+                ? '<a class="jts-btn jts-btn-shop" href="' + escapeAttribute(tool.productLink) +
+                  '" target="_blank" rel="noopener sponsored">[ SHOP &#8599; ]</a>'
+                : "") +
+            '</div>';
+
+          return '<div class="jts-tool-card">' + imageBlock + info + buttons + '</div>';
+
+        }).join("");
+      }
+
+
+      /* One delegated listener handles every card click / keypress */
+      grid.addEventListener("click", function (event) {
+        const trigger = event.target.closest("[data-open]");
+        if (!trigger || !grid.contains(trigger)) return;
+        event.preventDefault();
+        openTool(filtered[Number(trigger.dataset.open)]);
+      });
+
+      grid.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        const trigger = event.target.closest('[data-open][role="button"]');
+        if (!trigger) return;
+        event.preventDefault();
+        openTool(filtered[Number(trigger.dataset.open)]);
+      });
+
+
+      function openTool(tool) {
+
+        if (!tool) return;
+
+        let imageBlock = "";
+
+        if (tool.image) {
+          const img =
+            '<img class="jts-modal-image" src="' + escapeAttribute(tool.image) +
+            '" alt="' + escapeAttribute(tool.name) + '">';
+
+          imageBlock = tool.productLink
+            ? '<a class="jts-modal-image-wrap" href="' + escapeAttribute(tool.productLink) +
+              '" target="_blank" rel="noopener sponsored">' + img +
+              '<span class="jts-image-badge">[ SHOP THIS TOOL &#8599; ]</span></a>'
+            : '<div class="jts-modal-image-wrap">' + img + '</div>';
+        }
+
+        modalContent.innerHTML =
+
+          '<div class="jts-category">' + escapeHtml(tool.category) + '</div>' +
+          '<h2 class="jts-modal-title">' + escapeHtml(tool.name) + '</h2>' +
+
+          imageBlock +
+
+          detail("TOOL DESCRIPTION", tool.shortDescription) +
+          detail("PURPOSE / WHAT IT DOES", tool.purpose) +
+          detail("COMMON APPLICATIONS", tool.applications) +
+          detail("SAFETY CONSIDERATIONS", tool.safety) +
+          detail("BUYING RECOMMENDATION", tool.buyingRecommendation) +
+          detail("RECOMMENDED BRAND / MODEL", tool.brand) +
+          detail("PRACTICAL TIPS / REAL-WORLD EXPERIENCE", tool.practicalTips) +
+
+          '<div class="jts-modal-actions">' +
+            (tool.productLink
+              ? '<a class="jts-buy-link" href="' + escapeAttribute(tool.productLink) +
+                '" target="_blank" rel="noopener sponsored">[ VIEW RECOMMENDED PRODUCT &#8599; ]</a>'
+              : "") +
+            '<span class="jts-back-link" id="jts-back-link" role="button" tabindex="0">[ BACK TO TOOL LIST ]</span>' +
+          '</div>';
+
+        modal.classList.add("active");
+        modal.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+
+        const back = document.getElementById("jts-back-link");
+        back.addEventListener("click", closeModal);
+        back.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); closeModal(); }
+        });
+      }
+
+
+      function closeModal() {
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+
+      function detail(title, value) {
+        if (!value) return "";
+        return (
+          '<div class="jts-detail-section">' +
+            '<h3>' + escapeHtml(title) + '</h3>' +
+            '<p>' + escapeHtml(value) + '</p>' +
+          '</div>'
+        );
+      }
+
+
+      function escapeHtml(value) {
+        return String(value || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function escapeAttribute(value) {
+        return escapeHtml(value);
+      }
+
+
+      search.addEventListener("input", renderTools);
+      categoryFilter.addEventListener("change", renderTools);
+      priorityFilter.addEventListener("change", renderTools);
+
+      document.getElementById("jts-clear-filters").addEventListener("click", function () {
+        search.value = "";
+        categoryFilter.value = "";
+        priorityFilter.value = "";
+        renderTools();
+      });
+
+      document.getElementById("jts-close-modal").addEventListener("click", closeModal);
+
+      modal.addEventListener("click", function (event) {
+        if (event.target.id === "jts-tool-modal") closeModal();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && modal.classList.contains("active")) closeModal();
+      });
+
+      loadTools();
+
+    })();
+  </script>
+
+</div>
