@@ -1,0 +1,47 @@
+[Image: Cover image] https://substack-post-media.s3.amazonaws.com/public/images/73625f6d-3bc5-4f46-895e-3ed63480b811_1920x1080.png
+
+Happy Monday, crew! ⚡ Week 40 is in the books, and Bay Path Module 5 is officially done. This report covers my study update, an ampacity adjustment Question of the Week, a full recap of NECA’s Code Questions, what’s next for BAAJA, the Jingle Jam final total for SpecialEffect, my new role as NECChat Forum Moderator, and every post from the week. Everything links back to www.joshthesparky.com (https://www.joshthesparky.com). Missed last week? Read #39 here (https://joshthesparky.substack.com/p/sparky-weekly-39).
+
+--------------------
+
+Study Progress
+
+- Bay Path Module 5: complete ✅
+- Module 6: signed up, with a January start
+- After Module 6: a new instructor, then the grind for hours and cycle refreshers
+- Webinar: I attended NFPA 70B and the Qualified Electrical Worker (EC&M) on Dec 17. The agenda covered qualified personnel in 70B programs, training vs. qualification vs. certification, and competency-driven maintenance programs. The recording is on demand for six months.
+
+[300 Questions Completed, and 3-4 Hours a day studied.]
+
+--------------------
+
+Trade & Industry News
+
+BAAJA: from signing to implementation. The law was signed Dec. 3 and the work is now rulemaking.
+
+- Scale of the problem: NEMA SmartBrief reports average interconnection waits reached 61 months by 2025, with nearly 8,000 generation and storage projects in queues. FERC faces initial rulemaking deadlines within 180 days.
+- Section 2106: It directs FERC to have grid operators unify transmission planning and generator interconnection. Aurora Energy Research says it builds on Southwest Power Pool’s consolidated process, whose first study is still underway.
+- Foreign grid equipment: A coalition including NEMA and SEIA is urging DOE to use transition periods and avoid blanket bans as it writes rules on foreign-sourced grid equipment.
+
+Data centers and power.
+
+- Engineers now plan for temporary commissioning power, on-site generation and eventual grid service. Quanta’s Power Engineering Services calls temporary generation “a project inside the project.”
+- Chevron and Joulent: Project Kilby, a 2.7 GW Permian gas plant serving a Microsoft data center, got Texas air permits. Power is expected in 2028, with full operation by 2031.
+- FERC: It approved the 17.8-mile Green Chile pipeline for Project Jupiter, Oracle’s New Mexico campus for OpenAI.
+- AEP and Google: They’re advancing a $4 billion, 702 MW fuel-cell project for Cheyenne data centers.
+- Proposed tax: Sens. Warren and Blunt Rochester and Rep. Schneider introduced a 10 or 20 cent per kWh tax on large AI data centers. Yale Budget Lab estimates it would raise over $440 billion in 10 years.
+
+Market and manufacturing.
+
+- The S&P Global US flash manufacturing PMI slipped to 52.2 in December from 53.8. The output index fell to 49.2, the first contraction since May 2025.
+- Valar Atomics got DOE clearance to run its Ward 250 research reactor in Utah independently. It is not a commercial license.
+
+Workforce.
+
+- The State of America’s Skilled Trades report from Jobs for the Future projects 3.9% to 17.8% employment growth through 2035 for six trades. Median pay runs from $50,620 to $64,520.
+- The Line Contractor issue of Electrical Contractor covers grid resilience, transmission rebuilds and bucket truck safety.
+
+Code and safety reading.
+
+- EC&M covered the 2026 NEC’s EV power transfer updates: qualified installation, field markings, disconnecting means and connection standards for permanent EVSE and WPTE. This is a good companion to my Article 625 journal entry.
+- EC&M also posted Key Revisions to Chapters 5 and 6 of the 2026 NEC, Moving Violations No. 373 (NM cable support) and its Top Safety-Related Articles of 2026.
